@@ -1,22 +1,49 @@
 name: Synthetic anonymization tests
 on:
   push:
-  pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: Synthetic tests on ${{ matrix.runner }}
+    runs-on: ${{ matrix.labels }}
+    timeout-minutes: 25
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ['3.10', '3.11', '3.12']
+        include:
+          - runner: Orange Pi 5 (ARM64)
+            labels: [self-hosted, Linux, ARM64, orangepi5-ci]
+          - runner: PC (X64)
+            labels: [self-hosted, Linux, X64, court-monitor-ci]
     env:
       REQUIRE_NER: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-      - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -v
+          persist-credentials: false
+      - name: Install dependencies and run tests in isolated venv
+        shell: bash
+        run: |
+          set -euo pipefail
+          python_bin=""
+          for candidate in python3.12 python3.11 python3.10; do
+            if command -v "$candidate" >/dev/null 2>&1; then
+              python_bin="$candidate"
+              break
+            fi
+          done
+          if [ -z "$python_bin" ]; then
+            echo "::error::Install Python 3.10, 3.11 or 3.12 on this runner."
+            exit 1
+          fi
+          venv="$(mktemp -d "$RUNNER_TEMP/anon-venv.XXXXXX")"
+          trap 'rm -rf -- "$venv"' EXIT
+          "$python_bin" -m venv "$venv"
+          "$venv/bin/python" --version
+          "$venv/bin/python" -m pip install -r requirements.txt
+          "$venv/bin/python" -m pip check
+          "$venv/bin/python" -m unittest discover -s tests -v
