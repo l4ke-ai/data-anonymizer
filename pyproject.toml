@@ -1,0 +1,48 @@
+[project]
+name = "data-anonymizer"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "A", "C4", "C90", "PL", "PTH", "RUF", "S", "SIM", "T20"]
+# RUF001-003 срабатывают на обычную кириллицу.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"anonymizer/cli.py" = ["T201"]
+"anonymizer/detectors/patterns.py" = ["E501"]
+"anonymizer/privacy.py" = ["E501"]
+"tests/*" = ["S101", "PT", "PLR2004"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["anonymize.py", "anonymizer", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["natasha"]
+ignore_missing_imports = true
+
+# Тесты на unittest не аннотируются.
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["anonymizer"]
+branch = true
+omit = ["anonymizer/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90

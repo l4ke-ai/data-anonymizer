@@ -62,6 +62,8 @@ python anonymize.py input output
 
 ## Что удаляется
 
+Часть форматов идентификаторов программа пропускает: см. [известные ограничения](doc/limitations.md).
+
 Программа ищет ФИО, адреса, телефоны, электронную почту, паспортные данные и другие идентификаторы. В переписке Telegram имена участников заменяются условными номерами, а исходные ID и прочие метаданные не копируются.
 
 Пример:
@@ -163,10 +165,15 @@ python anonymize.py input output
 
 ## Для разработчиков
 
-Используются Natasha и регулярные выражения. Тесты содержат только синтетические данные.
-
 ```bash
-python -m unittest discover -s tests -v
+make venv    # .venv с рабочими и dev-зависимостями
+make check   # ruff, mypy --strict, тесты с покрытием
 ```
 
-[CI](https://github.com/l4ke-ai/data-anonymizer/actions) выполняется на локальных ARM64 и X64 runner’ах. 
+- [Архитектура и разбор по SOLID/GRASP](doc/architecture.md)
+- [Разработка: проверки, pre-commit, CI, расширение](doc/development.md)
+- [Известные пропуски и ограничения](doc/limitations.md)
+
+Тесты содержат только синтетические данные.
+
+[CI](https://github.com/l4ke-ai/data-anonymizer/actions) выполняется на локальных ARM64 и X64 runner’ах.

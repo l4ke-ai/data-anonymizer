@@ -1,0 +1,108 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from anonymizer.readers import default_registry
+from tests.fakes import offline_redactor
+
+
+class FormatTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.clean = offline_redactor().clean
+        self.readers = default_registry()
+
+    def process(self, name, content):
+        path = self.root / name
+        path.write_text(content, encoding="utf-8")
+        return self.readers[path.suffix.lower()].read(path, self.clean)
+
+    def test_txt_and_markdown(self):
+        for extension in ("txt", "md"):
+            with self.subTest(extension=extension):
+                self.assertEqual(
+                    self.process(f"input.{extension}", "Анна Петрова\nКак подать заявление?"),
+                    "[PER]\nКак подать заявление?",
+                )
+
+    def test_json_nested_private_fields(self):
+        data = {
+            "email": "not-a-real-email",
+            "answer": {"phone": "private-number", "text": "Анна Петрова"},
+            "ids": [1234567890, 21],
+        }
+        output = json.loads(self.process("input.json", json.dumps(data)))
+        self.assertEqual(output["email"], "[PII]")
+        self.assertEqual(output["answer"]["phone"], "[PII]")
+        self.assertEqual(output["answer"]["text"], "[PER]")
+        self.assertNotIn("1234567890", str(output["ids"]))
+
+    def test_jsonl(self):
+        output = self.process(
+            "input.jsonl",
+            "\n".join(
+                json.dumps(x) for x in [{"text": "Анна Петрова"}, {"text": "Как подать заявление?"}]
+            ),
+        )
+        self.assertNotIn("Анна Петрова", output)
+        self.assertIn("Как подать заявление?", output)
+
+    def test_telegram_author_mapping_and_metadata(self):
+        def message(author_id, text):
+            return {
+                "type": "message",
+                "from": "SECRET_AUTHOR",
+                "from_id": author_id,
+                "date": "SECRET_DATE",
+                "file": "SECRET_FILE",
+                "text": text,
+            }
+
+        data = {
+            "name": "SECRET_CHAT",
+            "id": 999999999,
+            "messages": [
+                message(
+                    "user123456789", ["Здравствуйте, ", {"type": "bold", "text": "Анна Петрова"}]
+                ),
+                message("user987654321", "Как подать заявление?"),
+                message("user123456789", "Спасибо."),
+                {"type": "service", "text": "SECRET_SERVICE"},
+                message("user123456789", ""),
+            ],
+        }
+        output = self.process("result.json", json.dumps(data))
+        self.assertEqual(
+            output,
+            "Участник 1: Здравствуйте, [PER]\n\n"
+            "Участник 2: Как подать заявление?\n\nУчастник 1: Спасибо.",
+        )
+        for secret in ("SECRET_", "123456789", "987654321", "999999999", "Анна Петрова"):
+            self.assertNotIn(secret, output)
+
+    def test_csv_known_private_columns(self):
+        output = self.process(
+            "data.csv", "name;email;question\nSECRET_NAME;SECRET_EMAIL;Как подать заявление?\n"
+        )
+        self.assertNotIn("SECRET_", output)
+        self.assertIn("Как подать заявление?", output)
+        self.assertIn("[PII] | [PII]", output)
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx not installed")
+    def test_docx_extract_paragraph_and_table_without_metadata(self):
+        from docx import Document  # noqa: PLC0415
+
+        document = Document()
+        document.core_properties.author = "SECRET_METADATA"
+        document.add_paragraph("Анна Петрова")
+        document.add_table(rows=1, cols=1).cell(0, 0).text = "Как подать заявление?"
+        path = self.root / "document.docx"
+        document.save(str(path))
+        output = self.readers[".docx"].read(path, self.clean)
+        self.assertNotIn("SECRET_METADATA", output)
+        self.assertNotIn("Анна Петрова", output)
+        self.assertIn("Как подать заявление?", output)
