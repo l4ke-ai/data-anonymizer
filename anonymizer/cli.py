@@ -1,0 +1,66 @@
+"""Локальное обезличивание текстов и Telegram JSON для передачи третьим лицам.
+
+Установка (Python 3.10–3.12):
+    python -m pip install natasha python-docx
+Запуск:
+    python anonymize.py input output
+input — файл или папка с исходниками; output — новая папка.
+Результат: пронумерованные TXT без исходных имён файлов и метаданных.
+Поддержка: TXT, MD, CSV, JSON (включая экспорт Telegram), JSONL, DOCX.
+Автоматическая обработка не гарантирует анонимность. Перед передачей
+просмотрите результаты вручную. PDF, изображения и вложения не обрабатываются.
+"""
+
+import argparse
+import sys
+from collections.abc import Callable, Sequence
+from pathlib import Path
+
+from anonymizer.pipeline import collect_files, process_files
+from anonymizer.readers import default_registry
+from anonymizer.redactor import Redactor, build_redactor
+from anonymizer.selfcheck import verify_detector
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("input", type=Path, help="файл или папка")
+    parser.add_argument("output", type=Path, help="новая папка для результатов")
+    return parser
+
+
+def report_error(number: int, error: Exception) -> None:
+    # Только тип ошибки: текст исключения может содержать персональные данные.
+    print(f"Файл #{number}: ошибка {type(error).__name__}", file=sys.stderr)
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    redactor_factory: Callable[[], Redactor] = build_redactor,
+) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    source, destination = args.input.resolve(), args.output.resolve()
+    if not source.exists() or not (source.is_file() or source.is_dir()):
+        parser.error("Не найден источник.")
+    if destination.exists() or (source.is_dir() and destination.is_relative_to(source)):
+        parser.error("Выходная папка должна быть новой и вне исходной папки.")
+    readers = default_registry()
+    files, skipped = collect_files(source, readers)
+    if not files:
+        parser.error("Нет поддерживаемых файлов.")
+    try:
+        redact = redactor_factory().clean
+        verify_detector(redact)
+    except Exception as error:
+        print(
+            f"Не удалось запустить детектор ({type(error).__name__}). Результаты не созданы.",
+            file=sys.stderr,
+        )
+        return 1
+    report = process_files(files, destination, readers, redact, report_error)
+    print(f"Обработано: {report.processed}; ошибок: {report.failed}; пропущено: {skipped}.")
+    print("Перед передачей проверьте каждый результат вручную; исходники не отправляйте.")
+    return int(bool(report.failed or skipped))

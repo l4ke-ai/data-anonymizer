@@ -44,6 +44,10 @@ jobs:
           trap 'rm -rf -- "$venv"' EXIT
           "$python_bin" -m venv "$venv"
           "$venv/bin/python" --version
-          "$venv/bin/python" -m pip install -r requirements.txt
+          "$venv/bin/python" -m pip install -r requirements-dev.txt
           "$venv/bin/python" -m pip check
-          "$venv/bin/python" -m unittest discover -s tests -v
+          "$venv/bin/python" -m ruff check .
+          "$venv/bin/python" -m ruff format --check .
+          "$venv/bin/python" -m mypy
+          "$venv/bin/python" -m pytest --cov
+          "$venv/bin/python" -m pip_audit -r requirements.txt
