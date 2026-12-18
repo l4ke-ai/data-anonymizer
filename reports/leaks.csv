@@ -82,8 +82,6 @@ rubert-pii,synthetic,synthetic-telegram-0008,PASSPORT,0037038265,".05.2022 18:32
 pipeline,hard,hard-passport-lowercase,PASSPORT,ab1234567,Паспорт «ab1234567» выдан в 2019 году.
 pipeline,hard,hard-email-at-obfuscated,EMAIL,petrov.test (at) example.com,Пишите на «petrov.test (at) example.com».
 pipeline,hard,hard-email-at-brackets,EMAIL,petrov.test[at]example[dot]com,Почта «petrov.test[at]example[dot]com»
-pipeline,hard,hard-phone-zero-width,PHONE,+7​900​123​45​67,Тел. «+7​900​123​45​67»
-pipeline,hard,hard-inn-zero-width,INN,7712​345​678​90,ИНН «7712​345​678​90»
 pipeline,hard,hard-address-pr-short,STREET,пр. 5,"Живу на «пр. 5», рядом с парком."
 pipeline,hard,hard-name-lowercase,FIRST_NAME,иван,пишет «иван» петров из чата
 pipeline,hard,hard-name-lowercase,LAST_NAME,петров,пишет иван «петров» из чата
@@ -107,8 +105,6 @@ natasha,hard,hard-card-dashes,CREDIT_CARD,2200-1234-5678-9012,Карта «2200-
 regex,hard,hard-passport-lowercase,PASSPORT,ab1234567,Паспорт «ab1234567» выдан в 2019 году.
 regex,hard,hard-email-at-obfuscated,EMAIL,petrov.test (at) example.com,Пишите на «petrov.test (at) example.com».
 regex,hard,hard-email-at-brackets,EMAIL,petrov.test[at]example[dot]com,Почта «petrov.test[at]example[dot]com»
-regex,hard,hard-phone-zero-width,PHONE,+7​900​123​45​67,Тел. «+7​900​123​45​67»
-regex,hard,hard-inn-zero-width,INN,7712​345​678​90,ИНН «7712​345​678​90»
 regex,hard,hard-address-pr-short,STREET,пр. 5,"Живу на «пр. 5», рядом с парком."
 regex,hard,hard-name-line-break,FIRST_NAME,Иван,Заявитель «Иван» Петров просит...
 regex,hard,hard-name-line-break,LAST_NAME,Петров,Заявитель Иван «Петров» просит...
@@ -125,6 +121,8 @@ regex,hard,hard-initials-before,FIRST_NAME,И.,«И.» П. Соколов про
 regex,hard,hard-initials-before,MIDDLE_NAME,П.,И. «П.» Соколов против.
 regex,hard,hard-initials-before,LAST_NAME,Соколов,И. П. «Соколов» против.
 regex,hard,hard-name-lowercase,FIRST_NAME,иван,пишет «иван» петров из чата
+regex,hard,hard-name-lowercase,LAST_NAME,петров,пишет иван «петров» из чата
+regex,hard,hard-name-caps,LAST_NAME,ВОЛКОВА,ФИО ПОЛУЧАТЕЛЯ «ВОЛКОВА» ЕЛЕНА
 rubert-pii,hard,hard-initials-after,MIDDLE_NAME,П.,Подписал Соколов И.«П.»
 rubert-pii,hard,hard-initials-before,FIRST_NAME,И.,«И.» П. Соколов против.
 rubert-pii,hard,hard-initials-before,MIDDLE_NAME,П.,И. «П.» Соколов против.
