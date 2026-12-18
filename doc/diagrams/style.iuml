@@ -1,0 +1,22 @@
+skinparam backgroundColor white
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam ArrowColor #5B6B7F
+skinparam ArrowThickness 1.3
+skinparam ActivityBackgroundColor #E8F1FF
+skinparam ActivityBorderColor #3B82F6
+skinparam ActivityDiamondBackgroundColor #FFF4D6
+skinparam ActivityDiamondBorderColor #D99A00
+skinparam PartitionBorderColor #94A3B8
+skinparam NoteBackgroundColor #FEFCE8
+skinparam NoteBorderColor #CA8A04
+skinparam ClassBackgroundColor #F0FDF4
+skinparam ClassBorderColor #16A34A
+skinparam ClassHeaderBackgroundColor #DCFCE7
+skinparam InterfaceBackgroundColor #EDE9FE
+skinparam StereotypeCBackgroundColor #A78BFA
+skinparam StereotypeIBackgroundColor #A78BFA
+skinparam PackageBorderColor #94A3B8
+skinparam PackageBackgroundColor #F8FAFC

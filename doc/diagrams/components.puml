@@ -1,0 +1,50 @@
+@startuml components
+!include style.iuml
+title Из чего состоит программа
+hide empty members
+left to right direction
+
+package "readers/  — форматы" {
+  interface Reader {
+    suffixes
+    read(path, redact) : str
+  }
+  class PlainTextReader <<.txt .md>>
+  class CsvReader <<.csv>>
+  class JsonReader <<.json>>
+  class JsonLinesReader <<.jsonl>>
+  class DocxReader <<.docx>>
+  class "Telegram" as Telegram <<экспорт чата>>
+}
+
+package "detectors/  — поиск ПДн" {
+  interface Detector {
+    detect(text) : Span[]
+  }
+  class NatashaDetector <<ФИО, места, организации>>
+  class RegexDetector <<телефоны, документы, адреса…>>
+  class Ipv6Detector <<IPv6>>
+}
+
+class Redactor {
+  clean(text) : str
+}
+class "spans.py" as spans {
+  merge_spans()
+  apply_spans()
+}
+
+Reader <|.. PlainTextReader
+Reader <|.. CsvReader
+Reader <|.. JsonReader
+Reader <|.. JsonLinesReader
+Reader <|.. DocxReader
+JsonReader --> Telegram : если это экспорт
+Detector <|.. NatashaDetector
+Detector <|.. RegexDetector
+Detector <|.. Ipv6Detector
+
+Reader ..> Redactor : весь текст\nчерез redact
+Redactor o--> "1..*" Detector
+Redactor --> spans
+@enduml
