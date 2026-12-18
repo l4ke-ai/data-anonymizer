@@ -70,12 +70,15 @@ class LeakTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertNotIn(secret, self.clean(source))
 
-    def test_email_rule_is_fast_on_long_input(self):
-        email = re.compile(dict(PATTERNS)["EMAIL"])
-        started = time.monotonic()
-        for source in ("a-" * 20000 + "@ b", "a." * 20000 + "@b", "a @ " + "b." * 20000):
-            list(email.finditer(source))
-        self.assertLess(time.monotonic() - started, 1.0)
+    def test_rules_are_fast_on_long_input(self):
+        sources = ("a-" * 20000 + "@ b", "a." * 20000 + "@b", "a @ " + "b." * 20000)
+        for label in ("EMAIL", "URL"):
+            rule = re.compile(dict(PATTERNS)[label])
+            started = time.monotonic()
+            for source in sources:
+                list(rule.finditer(source))
+            with self.subTest(label=label):
+                self.assertLess(time.monotonic() - started, 1.0)
 
     def test_url_glued_to_previous_word(self):
         self.assertNotIn("example", self.clean("см123https://example.invalid/x"))
