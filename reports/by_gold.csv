@@ -88,11 +88,11 @@ pipeline,hard,CREDIT_CARD,1,0.0,1.0,1.0
 pipeline,hard,EMAIL,2,1.0,0.0,0.0
 pipeline,hard,FIRST_NAME,8,0.25,0.75,0.75
 pipeline,hard,HOUSE,1,0.0,1.0,1.0
-pipeline,hard,INN,1,1.0,0.0,0.0
+pipeline,hard,INN,1,0.0,1.0,1.0
 pipeline,hard,LAST_NAME,9,0.2222,0.7778,0.7778
 pipeline,hard,MIDDLE_NAME,2,0.0,1.0,1.0
 pipeline,hard,PASSPORT,1,1.0,0.0,0.0
-pipeline,hard,PHONE,2,0.5,0.5,0.5
+pipeline,hard,PHONE,2,0.0,1.0,1.0
 pipeline,hard,SNILS,1,0.0,1.0,1.0
 pipeline,hard,STREET,2,0.5,0.5,0.5
 natasha,hard,CREDIT_CARD,1,1.0,0.0,0.0
@@ -110,11 +110,11 @@ regex,hard,CREDIT_CARD,1,0.0,1.0,1.0
 regex,hard,EMAIL,2,1.0,0.0,0.0
 regex,hard,FIRST_NAME,8,0.875,0.0,0.0
 regex,hard,HOUSE,1,0.0,1.0,1.0
-regex,hard,INN,1,1.0,0.0,0.0
+regex,hard,INN,1,0.0,1.0,1.0
 regex,hard,LAST_NAME,9,1.0,0.0,0.0
 regex,hard,MIDDLE_NAME,2,1.0,0.0,0.0
 regex,hard,PASSPORT,1,1.0,0.0,0.0
-regex,hard,PHONE,2,0.5,0.5,0.5
+regex,hard,PHONE,2,0.0,1.0,1.0
 regex,hard,SNILS,1,0.0,1.0,1.0
 regex,hard,STREET,2,0.5,0.5,0.5
 rubert-pii,hard,CREDIT_CARD,1,0.0,1.0,1.0
