@@ -31,6 +31,11 @@ class RealNERTests(unittest.TestCase):
         text = "Как подать заявление? Срок составляет 30 дней."
         self.assertEqual(self.redactor.clean(text), text)
 
+    def test_real_ner_finds_upper_case_name(self):
+        output = self.redactor.clean("Заявитель: ПЕТРОВА АННА СЕРГЕЕВНА, проживает в городе.")
+        self.assertNotIn("ПЕТРОВА", output)
+        self.assertIn("проживает в городе", output)
+
 
 if __name__ == "__main__":
     unittest.main()

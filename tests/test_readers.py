@@ -106,3 +106,45 @@ class FormatTests(unittest.TestCase):
         self.assertNotIn("SECRET_METADATA", output)
         self.assertNotIn("Анна Петрова", output)
         self.assertIn("Как подать заявление?", output)
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx not installed")
+    def test_docx_header_and_footer_read_once(self):
+        from docx import Document  # noqa: PLC0415
+
+        document = Document()
+        document.add_paragraph("Текст")
+        document.sections[0].header.paragraphs[0].text = "Исполнитель: Анна Петрова"
+        document.sections[0].footer.paragraphs[0].text = "Как подать заявление?"
+        document.add_section()  # колонтитулы второго раздела связаны с первым
+        path = self.root / "document.docx"
+        document.save(str(path))
+        output = self.readers[".docx"].read(path, self.clean)
+        self.assertNotIn("Анна Петрова", output)
+        self.assertEqual(output.count("Исполнитель"), 1)
+        self.assertEqual(output.count("Как подать заявление?"), 1)
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx not installed")
+    def test_docx_first_page_header_and_header_table(self):
+        from docx import Document  # noqa: PLC0415
+        from docx.shared import Inches  # noqa: PLC0415
+
+        document = Document()
+        document.add_paragraph("Текст")
+        section = document.sections[0]
+        section.different_first_page_header_footer = True
+        section.first_page_header.paragraphs[0].text = "Исполнитель: Анна Петрова"
+        section.even_page_footer.add_table(1, 1, Inches(6)).cell(0, 0).text = "Москва"
+        path = self.root / "document.docx"
+        document.save(str(path))
+        output = self.readers[".docx"].read(path, self.clean)
+        self.assertEqual(output, "Текст\nИсполнитель: [PER]\n[LOC]")
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx not installed")
+    def test_docx_without_headers_adds_nothing(self):
+        from docx import Document  # noqa: PLC0415
+
+        document = Document()
+        document.add_paragraph("Текст")
+        path = self.root / "document.docx"
+        document.save(str(path))
+        self.assertEqual(self.readers[".docx"].read(path, self.clean), "Текст")

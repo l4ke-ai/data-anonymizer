@@ -144,15 +144,14 @@ pipeline,pii_benchmark,pii-benchmark-0032,STREET,ул . Жуковского,В�
 pipeline,pii_benchmark,pii-benchmark-0037,CITY,hIgh mEadow,"onship with place. In the settlement of «hIgh mEadow», three different signposts disagree: “"
 pipeline,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"
 pipeline,pii_benchmark,pii-benchmark-0037,CITY,HiGH MedDOw,"nt signposts disagree: “ Hig Medow, ” “ «HiGH MedDOw», ” and the supposedly correct “High Mea"
-pipeline,pii_benchmark,pii-benchmark-0037,REGION,ВОЛОГОДСКАЯ,"nd the supposedly correct “High Meadow, «ВОЛОГОДСКАЯ» 95631. ” An elder with a cracked phone"
 pipeline,pii_benchmark,pii-benchmark-0037,STREET,Mountain Rd,"remain, and so does a ghost address “63 «Mountain Rd», ” which city records insist never exis"
 pipeline,pii_benchmark,pii-benchmark-0045,IP_ADDRESS,f54a:d0a2:e874:66d7:ad66:a1be:9367:6a02,Логин: elena@pochta.ru Source:«f54a:d0a2:e874:66d7:ad66:a1be:9367:6a02».
-pipeline,pii_benchmark,pii-benchmark-0046,PHONE,+,77 14 номер 987654. Контактный телефон «+» 7 ( 916 ) 123 - 45 - 67. Заказ № 555 -
-pipeline,pii_benchmark,pii-benchmark-0048,DISTRICT,ТУГУРО-ЧУМИКАНСКОМУ району,Административно относится к «ТУГУРО-ЧУМИКАНСКОМУ району» Хабаровского края.
 pipeline,pii_benchmark,pii-benchmark-0053,LAST_NAME,Cromwell,"нести в договор данные нового водителя: «Cromwell» Langford Чернецкий Лев Вениаминович, да"
+pipeline,pii_benchmark,pii-benchmark-0053,LAST_NAME,Langford,"оговор данные нового водителя: Cromwell «Langford» Чернецкий Лев Вениаминович, дата рожден"
+pipeline,pii_benchmark,pii-benchmark-0053,DRIVER_LICENSE,77 18,"0, а также реквизиты его удостоверения: «77 18», номер 123456. Это позволит нам ускорит"
+pipeline,pii_benchmark,pii-benchmark-0057,PASSPORT,45хх12хх123456,"Охрана требует указывать паспорт «45хх12хх123456», иначе не пустят."
 natasha,pii_benchmark,pii-benchmark-0000,HOUSE,"дом 10, офис 15","онт и Обслуживание » УЛ. РОКОССОВСКОГО, «дом 10, офис 15», ВОЛЬСК, 191023, Танзания ТЕЛ. : +7 ( 8"
 natasha,pii_benchmark,pii-benchmark-0000,PHONE,+7 ( 812 ) 987 6543,"фис 15, ВОЛЬСК, 191023, Танзания ТЕЛ. : «+7 ( 812 ) 987 6543», www.REMONT-I-OBSLUZHIVANIE.RU"
-natasha,pii_benchmark,pii-benchmark-0000,URL,www.REMONT-I-OBSLUZHIVANIE.RU,"3, Танзания ТЕЛ. : +7 ( 812 ) 987 6543, «www.REMONT-I-OBSLUZHIVANIE.RU»"
 natasha,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
 natasha,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,АВ 123456,редъявить свидительство о рождении II - «АВ 123456».
 natasha,pii_benchmark,pii-benchmark-0003,IP_ADDRESS,166.98.65.23,Сервер на IP-адресе «166.98.65.23» сегодня утром был недоступен из-за техн
@@ -170,6 +169,7 @@ natasha,pii_benchmark,pii-benchmark-0011,PASSPORT,112233,"номер 765432, п�
 natasha,pii_benchmark,pii-benchmark-0012,BIRTH_CERTIFICATE,II+АВ+123456,а визу указано свидетельство о рождении «II+АВ+123456» .
 natasha,pii_benchmark,pii-benchmark-0014,IP_ADDRESS,e81e:694:3dbc:3a72:5f79:da0b:b901:cd92,"роизошел сбой в соединении с IP-адресом «e81e:694:3dbc:3a72:5f79:da0b:b901:cd92», что вызвало задержки."
 natasha,pii_benchmark,pii-benchmark-0015,BIRTH_CERTIFICATE,012345,"и Чернышовой Власты — I - МЮ, а номер — «012345». Это необходимо для оформления документ"
+natasha,pii_benchmark,pii-benchmark-0016,DRIVER_LICENSE,11 22 333444,"Подтверждаю, что водительсие права «11 22 333444» были получены мной лично в отделении."
 regex,pii_benchmark,pii-benchmark-0001,REGION,Курганской области,погода «Курганской области» сегодня
 regex,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
 regex,pii_benchmark,pii-benchmark-0006,FIRST_NAME,Елисей,"Уважаемый «Елисей» Леонтьевич, согласно нашим договореннос"

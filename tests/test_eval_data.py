@@ -2,13 +2,16 @@ import importlib.util
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
+from anonymizer.readers.docx_reader import DocxReader
 from anonymizer.spans import Span
 from eval.hard_cases import build_docx, docx_lost_values, hard_cases
 from eval.labels import LABEL_MAP
 from eval.loaders import bio_spans, load_nerel, load_pii_benchmark
 from eval.synthetic import inflect
+from tests.fakes import offline_redactor
 
 HAS_FAKER = importlib.util.find_spec("faker") is not None
 
@@ -60,14 +63,26 @@ class HardCaseTests(unittest.TestCase):
         self.assertEqual([split.text[s.start : s.end] for s in split.gold], ["Иван", "Петров"])
         self.assertIn("\u200b", docs["hard-phone-zero-width"].text)
 
-    def test_docx_reader_loses_header_footer_and_footnote(self):
+    def test_docx_reader_keeps_header_footer_and_footnote(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "case.docx"
             build_docx(path)
             lost = docx_lost_values(path)
-        self.assertEqual(lost["footer"], ["kuznetsov.test@example.com"])
-        self.assertEqual(lost["footnote"], ["4512 345678"])
-        self.assertEqual(len(lost["header"]), 3)
+        self.assertEqual(lost, {"header": [], "footer": [], "footnote": []})
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx not installed")
+    def test_docx_reader_keeps_endnote(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, path = Path(tmp) / "foot.docx", Path(tmp) / "end.docx"
+            build_docx(source)
+            # Тот же файл, но сноска стала концевой: footnote → endnote во всех частях.
+            with zipfile.ZipFile(source) as src, zipfile.ZipFile(path, "w") as dst:
+                for item in src.namelist():
+                    data = src.read(item).decode().replace("footnote", "endnote")
+                    dst.writestr(item.replace("footnote", "endnote"), data)
+            output = DocxReader().read(path, offline_redactor().clean)
+        self.assertIn("предъявлен лично", output)
+        self.assertNotIn("4512 345678", output)
 
 
 class LoaderTests(unittest.TestCase):
