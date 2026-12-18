@@ -7,7 +7,7 @@
 ```text
 cli.main
  ├─ pipeline.collect_files      какие файлы брать
- ├─ redactor.build_redactor     NatashaDetector + RegexDetector + Ipv6Detector
+ ├─ redactor.build_redactor     NatashaDetector + RegexDetector + Ipv6Detector (+ RubertDetector с --rubert)
  ├─ selfcheck.verify_detector   без этого результаты не создаются
  └─ pipeline.process_files
       └─ Reader.read(path, redact)
@@ -33,7 +33,7 @@ cli.main
 | `pipeline.py` | отбор файлов, запись результатов, учёт ошибок |
 | `redactor.py` | объединение детекторов |
 | `spans.py` | пересечения интервалов и замена на метки |
-| `detectors/` | контракт `Detector`, NER, регулярные выражения, IPv6, нормализация пробелов и тире, таблица правил |
+| `detectors/` | контракт `Detector`, NER (Natasha; rubert по флагу), регулярные выражения, IPv6, нормализация пробелов и тире, таблица правил |
 | `readers/` | контракт `Reader`, по модулю на формат, реестр |
 | `privacy.py` | список приватных полей и метка скрытия |
 | `selfcheck.py` | контрольная проверка детектора |

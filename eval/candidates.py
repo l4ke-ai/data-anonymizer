@@ -1,4 +1,4 @@
-"""Кандидаты: текущая сборка, абляция по детекторам, rubert-pii, кэшированные ответы LLM."""
+"""Кандидаты: текущая сборка, абляция по детекторам, rubert, кэшированные ответы LLM."""
 
 import hashlib
 import json
@@ -6,13 +6,18 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from anonymizer.detectors import Detector, Ipv6Detector, NatashaDetector, RegexDetector
+from anonymizer.detectors import (
+    Detector,
+    Ipv6Detector,
+    NatashaDetector,
+    RegexDetector,
+    RubertDetector,
+)
 from anonymizer.spans import Span
 from eval.metrics import Candidate
 
 # Внешним моделям отдаём только синтетику, реальные документы — никогда.
 EXTERNAL_ALLOWED = frozenset({"synthetic", "hard"})
-RUBERT_MODEL = "redmadrobot-rnd/rubert-base-pii-ner"
 LLM_LABELS = (
     "FIRST_NAME LAST_NAME MIDDLE_NAME DATE_OF_BIRTH COUNTRY REGION DISTRICT CITY STREET HOUSE "
     "APARTMENT EMAIL PHONE URL IP_ADDRESS TELEGRAM PASSPORT INN SNILS OMS CREDIT_CARD "
@@ -39,33 +44,21 @@ def _from_detectors(name: str, detectors: Iterable[Detector]) -> Candidate:
     return Candidate(name, lambda text: [s for d in chosen for s in d.detect(text)])
 
 
-def pipeline_candidates() -> list[Candidate]:
-    """Сборка как в build_redactor() и её части по отдельности."""
+def pipeline_candidates(rubert: RubertDetector | None = None) -> list[Candidate]:
+    """Сборка как в build_redactor() и её части; с rubert — ещё build_redactor(rubert=True)."""
     natasha, regex, ipv6 = NatashaDetector(), RegexDetector(), Ipv6Detector()
-    return [
+    chosen = [
         _from_detectors("pipeline", [natasha, regex, ipv6]),
         _from_detectors("natasha", [natasha]),
         _from_detectors("regex", [regex, ipv6]),
     ]
+    if rubert:
+        chosen.append(_from_detectors("pipeline+rubert", [natasha, regex, ipv6, rubert]))
+    return chosen
 
 
-def rubert_candidate(model: str = RUBERT_MODEL) -> Candidate:
-    from transformers import pipeline  # noqa: PLC0415  (тяжёлая зависимость только для оценки)
-
-    ner = pipeline("token-classification", model=model, aggregation_strategy="first", device=-1)
-
-    def detect(text: str) -> list[Span]:
-        # Построчно, как NatashaDetector: строки короче окна модели в 512 токенов.
-        spans, offset = [], 0
-        for line in text.splitlines(keepends=True):
-            if line.strip():
-                for found in ner(line, stride=64):
-                    start, end = int(found["start"]), int(found["end"])
-                    spans.append(Span(offset + start, offset + end, str(found["entity_group"])))
-            offset += len(line)
-        return spans
-
-    return Candidate("rubert-pii", detect)
+def rubert_candidate(rubert: RubertDetector) -> Candidate:
+    return _from_detectors("rubert-pii", [rubert])
 
 
 def cache_key(model: str, text: str) -> str:

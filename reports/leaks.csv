@@ -59,6 +59,14 @@ regex,synthetic,synthetic-power_of_attorney-0002,MIDDLE_NAME,Рубеновна,
 regex,synthetic,synthetic-power_of_attorney-0002,LAST_NAME,Панфиловой,: 8 270 107 98 19. Доверенность выдана «Панфиловой» П.О. сроком на один год.
 regex,synthetic,synthetic-power_of_attorney-0002,MIDDLE_NAME,О.,8 19. Доверенность выдана Панфиловой П.«О.» сроком на один год.
 regex,synthetic,synthetic-telegram-0003,FIRST_NAME,Евпраксия,[24.09.2022 12:29] «Евпраксия» Евсеева: Пиши лучше в телегу @karp_2008
+pipeline+rubert,synthetic,synthetic-telegram-0018,FIRST_NAME,Любим,"[27.12.2023 22:49] «Любим» Журавлев: Привет! Это Любим, мой номер"
+pipeline+rubert,synthetic,synthetic-contract-0111,CITY,Вытегра,"ДОГОВОР № 245/23 г. «Вытегра» 19.05.2023 ООО «Вектор», в лице ген"
+pipeline+rubert,synthetic,synthetic-telegram-0238,FIRST_NAME,Олимпиада,"[01.10.2024 21:04] «Олимпиада» Фомичева: Передай Олимпиаде Фомичевой,"
+pipeline+rubert,synthetic,synthetic-contract-0266,FIRST_NAME,И.,179) 398-35-84 Заказчик ________ Туров «И.»И.
+pipeline+rubert,synthetic,synthetic-contract-0471,CITY,Кажим,"ДОГОВОР № 800/21 г. «Кажим» 14.07.2022 ООО «Альфа-Сервис», в ли"
+pipeline+rubert,synthetic,synthetic-power_of_attorney-0492,CITY,Гагарин,"ДОВЕРЕННОСТЬ «Гагарин», 24.08.2023 Я, Колесников Герасим Троф"
+pipeline+rubert,synthetic,synthetic-contract-0746,CITY,Вытегра,"ДОГОВОР № 607/20 г. «Вытегра» 28.11.2026 ООО «Вектор», в лице ген"
+pipeline+rubert,synthetic,synthetic-telegram-0793,FIRST_NAME,Любим,"[10.06.2024 13:56] «Любим» Поляков: Передай Любиму Полякову, что в"
 rubert-pii,synthetic,synthetic-statement-0000,MIDDLE_NAME,С.,055761698). 14.06.2024 ________ / Л.«С.» Ковалева
 rubert-pii,synthetic,synthetic-contract-0001,INN,836573224669,"д. 9, кв. 57. Реквизиты Заказчика: ИНН «836573224669», e-mail oleg1994@hotmail.com, тел. +700"
 rubert-pii,synthetic,synthetic-contract-0001,MIDDLE_NAME,Ю.,0029787534 Заказчик ________ Андреев П.«Ю.»
@@ -187,6 +195,26 @@ regex,pii_benchmark,pii-benchmark-0018,FIRST_NAME,Евгений,"«Евгени
 regex,pii_benchmark,pii-benchmark-0018,MIDDLE_NAME,Сергеевич,"Евгений «Сергеевич», вот номер 861-296-11-12"
 regex,pii_benchmark,pii-benchmark-0019,INN,7711,В выписке написали ИНН «7711» пробел 222 333 44.
 regex,pii_benchmark,pii-benchmark-0020,COUNTRY,Люксембург,Сравни «Люксембург» и Боливия по уровню жизни.
+pipeline+rubert,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
+pipeline+rubert,pii_benchmark,pii-benchmark-0029,SNILS,семь восемь девять - два три семь - три три два шесть ноль,"анные: тип документа — СНИЛС, значение: «семь восемь девять - два три семь - три три два шесть ноль» Подскажите, пожалуйста, какие документы"
+pipeline+rubert,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"
+pipeline+rubert,pii_benchmark,pii-benchmark-0037,CITY,HiGH MedDOw,"nt signposts disagree: “ Hig Medow, ” “ «HiGH MedDOw», ” and the supposedly correct “High Mea"
+pipeline+rubert,pii_benchmark,pii-benchmark-0053,LAST_NAME,Langford,"оговор данные нового водителя: Cromwell «Langford» Чернецкий Лев Вениаминович, дата рожден"
+pipeline+rubert,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,"ырёх предложенных ( 1 , 2 , 3 или 4 ) . «Yves» talks about his childhood : ' I loved r"
+pipeline+rubert,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,"Time passed very quickly . — Come on , «Yves» , said Mom , it ’ s time to go to sleep"
+pipeline+rubert,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,t to my pillow . ' A . In his childhood «Yves» loved to . . . 1 . Go shopping with his
+pipeline+rubert,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,th his dog . 4 . Riding a bicycle . B . «Yves» ' mother hesitated because . . 1 . She
+pipeline+rubert,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,poor and couldn ’ t afford a book . 4 . «Yves» had bad marks at school . C . his book
+pipeline+rubert,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,ories . 3 . Fantastic . 4 . Maths . D . «Yves» mother sent him to sleep because . . 1
+pipeline+rubert,pii_benchmark,pii-benchmark-0072,FIRST_NAME,Иван,Фильм « «Иван» Васильевич меняет профессию » — классик
+pipeline+rubert,pii_benchmark,pii-benchmark-0072,LAST_NAME,Васильевич,Фильм « Иван «Васильевич» меняет профессию » — классика
+pipeline+rubert,pii_benchmark,pii-benchmark-0283,DRIVER_LICENSE,пять два четыре три ноль шесть девять ноль три три,"ительское удостоверение, номер которого «пять два четыре три ноль шесть девять ноль три три» может быть временно приостановлено из‑з"
+pipeline+rubert,pii_benchmark,pii-benchmark-0287,OMS,пять шесть два девять три восемь семь ноль ноль пять один шесть два семь один пять,проанализировать мой полис ОМС. Номер: «пять шесть два девять три восемь семь ноль ноль пять один шесть два семь один пять»
+pipeline+rubert,pii_benchmark,pii-benchmark-0299,DRIVER_LICENSE,пять восемь девять один три пять два девять ноль девять,"я, то номер выглядит следующим образом: «пять восемь девять один три пять два девять ноль девять» Если потребуется дополнительная информа"
+pipeline+rubert,pii_benchmark,pii-benchmark-0305,DRIVER_LICENSE,девять два семь пять семь один девять два восемь пять,"оверения, где написан номер документа — «девять два семь пять семь один девять два восемь пять» и меня интересует, какие именно персона"
+pipeline+rubert,pii_benchmark,pii-benchmark-0366,DISTRICT,микрорайон соцгородок,": Продается большой дом в г . Валуйки ? «микрорайон соцгородок» . Дом большой 216 , 4 кв метра участок"
+pipeline+rubert,pii_benchmark,pii-benchmark-0423,FIRST_NAME,Konstantin,"нужно будет убрать - это Apr 24 , 2026 «Konstantin» Vlasov ' s avatar Merge branch ' NDW -"
+pipeline+rubert,pii_benchmark,pii-benchmark-0423,FIRST_NAME,Konstantin,' NDW - 3251 - analitycs ' into ' dev ' «Konstantin» Vlasov authored 3 days ago 4ed34cdd Kon
 rubert-pii,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
 rubert-pii,pii_benchmark,pii-benchmark-0029,SNILS,семь восемь девять - два три семь - три три два шесть ноль,"анные: тип документа — СНИЛС, значение: «семь восемь девять - два три семь - три три два шесть ноль» Подскажите, пожалуйста, какие документы"
 rubert-pii,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"
@@ -267,6 +295,26 @@ regex,nerel,nerel-1135,ORGANIZATION,ЦБ РФ,Глава департамент�
 regex,nerel,nerel-1135,COUNTRY,РФ,Глава департамента ЦБ «РФ» Надежда Иванова получила статус зампред
 regex,nerel,nerel-1135,COUNTRY,РФ,с 1995 года. Здание Центрального банка «РФ». Архив Директор сводного экономическог
 regex,nerel,nerel-1135,COUNTRY,РФ,ляющей экспертное управление президента «РФ». Ранее этот пост занимал Алексей Улюкае
+pipeline+rubert,nerel,nerel-1135,ORGANIZATION,Сводный экономический департамент,"ончания института, то есть с 1975 года. «Сводный экономический департамент» возглавляет почти 20 лет — с 1995 года."
+pipeline+rubert,nerel,nerel-1135,ORGANIZATION,Сводный экономический департамент,сь в департаменте банковского надзора. «Сводный экономический департамент» входит в блок денежно-кредитной политик
+pipeline+rubert,nerel,nerel-1135,ORGANIZATION,сводного экономического департамента,одит в совет директоров Центробанка. До «сводного экономического департамента» она трудилась в департаменте банковског
+pipeline+rubert,nerel,nerel-1135,ORGANIZATION,департаменте банковского надзора,омического департамента она трудилась в «департаменте банковского надзора». Сводный экономический департамент вхо
+pipeline+rubert,nerel,nerel-113534_text,ORGANIZATION,Трёхсторонняя комиссия,"аем и СССР во времена «холодной войны». «Трёхсторонняя комиссия», основанная Рокфеллером в 1973 году для"
+pipeline+rubert,nerel,nerel-113534_text,COUNTRY,иранскому,ить президента Джимми Картера позволить «иранскому» шаху приехать в США на лечение от лимфо
+pipeline+rubert,nerel,nerel-113534_text,ORGANIZATION,Forbes,марта 2017 года рейтинге миллиардеров ''«Forbes»'' Рокфеллер занял 581-е место с состоян
+pipeline+rubert,nerel,nerel-113534_text,CITY,ньюйоркцам,кую организацию помощи малообеспеченным «ньюйоркцам» New York City Partnership. Рокфеллер в
+pipeline+rubert,nerel,nerel-1136,ORGANIZATION,правительстве,абинета министров в обновлённом составе «правительстве» стала экс-глава Минздравсоцразвития Нин
+pipeline+rubert,nerel,nerel-1136,STATE_OR_PROVINCE,чувашского,"ерна Олег Макаров, который был во главе «чувашского» правительства около девяти месяцев. Обе"
+pipeline+rubert,nerel,nerel-1136,ORGANIZATION,чувашского правительства,"ерна Олег Макаров, который был во главе «чувашского правительства» около девяти месяцев. Обе отставки были"
+pipeline+rubert,nerel,nerel-1136,ORGANIZATION,правительства,"акаров, который был во главе чувашского «правительства» около девяти месяцев. Обе отставки были"
+pipeline+rubert,nerel,nerel-1136,ORGANIZATION,правительства,"были приняты ""по просьбе"" председателей «правительства». Напомним, за последний год в числе на"
+pipeline+rubert,nerel,nerel-113627_text,ORGANIZATION,Depeche Mode,«Depeche Mode» выпустил новый альбом Spirit Выступлен
+pipeline+rubert,nerel,nerel-113627_text,ORGANIZATION,Depeche Mode,пустил новый альбом Spirit Выступление «Depeche Mode» в Австрии в 2013 году 17 марта 2017 год
+pipeline+rubert,nerel,nerel-113627_text,ORGANIZATION,Depeche Mode,17 марта 2017 года британская группа ''«Depeche Mode»'' выпустила четырнадцатый студийный аль
+pipeline+rubert,nerel,nerel-113627_text,ORGANIZATION,Depeche Mode,"й тематике. Уже в первой песне лидер ''«Depeche Mode»'' Дейв Гаан объявляет, что мир катится"
+pipeline+rubert,nerel,nerel-113627_text,COUNTRY,британская,Австрии в 2013 году 17 марта 2017 года «британская» группа ''Depeche Mode'' выпустила четыр
+pipeline+rubert,nerel,nerel-113627_text,ORGANIZATION,Simian Mobile Disco,"ером альбома выступил участник группы ''«Simian Mobile Disco»'' Джеймс Форд (James Ford), уже работав"
+pipeline+rubert,nerel,nerel-113627_text,ORGANIZATION,Florence and The Machine,же работавший над дисками коллективов ''«Florence and The Machine»'' и ''Arctic Monkeys''. 17 марта 2017
 rubert-pii,nerel,nerel-1130,ORGANIZATION,Мику,"о в прошедшем сезоне Хорняк тренировал ""«Мику»"", которую привел к серебряным медалям ч"
 rubert-pii,nerel,nerel-1135,ORGANIZATION,ЦБ,Глава департамента «ЦБ» РФ Надежда Иванова получила статус замп
 rubert-pii,nerel,nerel-1135,ORGANIZATION,ЦБ,"т, всю свою жизнь проработала в системе «ЦБ». Сводный экономический департамент Банк"
