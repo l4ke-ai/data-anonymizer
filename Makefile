@@ -1,6 +1,8 @@
 PYTHON ?= .venv/bin/python
+PII_BENCHMARK ?= $(HOME)/data/pii_benchmark/test.csv
+NEREL ?= $(HOME)/data/nerel/NEREL-v1.1/test
 
-.PHONY: venv format lint types test audit check
+.PHONY: venv format lint types test audit check eval
 
 venv:
 	python3 -m venv .venv
@@ -24,3 +26,7 @@ audit:
 	$(PYTHON) -m pip_audit -r requirements.txt
 
 check: lint types test
+
+# Оценка качества: зависимости из requirements-eval.txt, данные вне репо (eval/README.md).
+eval:
+	$(PYTHON) -m eval --pii-benchmark $(PII_BENCHMARK) --nerel $(NEREL) --out reports

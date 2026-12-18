@@ -16,15 +16,18 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 "anonymizer/cli.py" = ["T201"]
 "anonymizer/detectors/patterns.py" = ["E501"]
 "anonymizer/privacy.py" = ["E501"]
+# Синтетика: генератор не криптографический; таблицы случаев и XML длинные.
+"eval/*" = ["S311"]
+"eval/hard_cases.py" = ["E501"]
 "tests/*" = ["S101", "PT", "PLR2004"]
 
 [tool.mypy]
 python_version = "3.10"
 strict = true
-files = ["anonymize.py", "anonymizer", "tests"]
+files = ["anonymize.py", "anonymizer", "eval", "tests"]
 
 [[tool.mypy.overrides]]
-module = ["natasha"]
+module = ["natasha", "faker", "transformers"]
 ignore_missing_imports = true
 
 # Тесты на unittest не аннотируются.

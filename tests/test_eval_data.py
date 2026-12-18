@@ -1,0 +1,109 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from anonymizer.spans import Span
+from eval.hard_cases import build_docx, docx_lost_values, hard_cases
+from eval.labels import LABEL_MAP
+from eval.loaders import bio_spans, load_nerel, load_pii_benchmark
+from eval.synthetic import inflect
+
+HAS_FAKER = importlib.util.find_spec("faker") is not None
+
+
+def assert_gold_consistent(test, docs):
+    for doc in docs:
+        for span in doc.gold:
+            test.assertIn(span.label, LABEL_MAP, doc.doc_id)
+            test.assertTrue(doc.text[span.start : span.end].strip(), doc.doc_id)
+
+
+class InflectionTests(unittest.TestCase):
+    def test_name_forms(self):
+        cases = [
+            (("Кузнецов", "gent", "last", False), "Кузнецова"),
+            (("Кузнецова", "datv", "last", True), "Кузнецовой"),
+            (("Кузнецова", "accs", "last", True), "Кузнецову"),
+            (("Красильников", "ablt", "last", False), "Красильниковым"),
+            (("Пётр", "datv", "first", False), "Пётру"),
+            (("Василий", "gent", "first", False), "Василия"),
+            (("Анастасия", "datv", "first", True), "Анастасии"),
+            (("Ольга", "gent", "first", True), "Ольги"),
+            (("Сергеевна", "ablt", "middle", True), "Сергеевной"),
+            (("Ильич", "accs", "middle", False), "Ильича"),
+            (("Любовь", "gent", "first", True), "Любовь"),
+        ]
+        for args, expected in cases:
+            with self.subTest(args=args):
+                self.assertEqual(inflect(*args), expected)
+
+
+@unittest.skipUnless(HAS_FAKER, "faker из requirements-eval.txt не установлен")
+class SyntheticTests(unittest.TestCase):
+    def test_deterministic_and_consistent(self):
+        from eval.synthetic import TEMPLATES, generate  # noqa: PLC0415
+
+        docs = generate(25, seed=7)
+        self.assertEqual(docs, generate(25, seed=7))
+        self.assertNotEqual(docs, generate(25, seed=8))
+        self.assertEqual({d.doc_id.split("-")[1] for d in docs}, set(TEMPLATES))
+        assert_gold_consistent(self, docs)
+
+
+class HardCaseTests(unittest.TestCase):
+    def test_cases_cover_limitations(self):
+        docs = {d.doc_id: d for d in hard_cases()}
+        assert_gold_consistent(self, docs.values())
+        split = docs["hard-name-line-break"]
+        self.assertEqual([split.text[s.start : s.end] for s in split.gold], ["Иван", "Петров"])
+        self.assertIn("\u200b", docs["hard-phone-zero-width"].text)
+
+    def test_docx_reader_loses_header_footer_and_footnote(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "case.docx"
+            build_docx(path)
+            lost = docx_lost_values(path)
+        self.assertEqual(lost["footer"], ["kuznetsov.test@example.com"])
+        self.assertEqual(lost["footnote"], ["4512 345678"])
+        self.assertEqual(len(lost["header"]), 3)
+
+
+class LoaderTests(unittest.TestCase):
+    def test_bio_alignment_ignores_token_case(self):
+        text = "Сайт www.example.ru, Иван Петров"
+        tokens = ["Сайт", "WWW", ".", "EXAMPLE", ".", "RU", ",", "Иван", "Петров"]
+        tags = ["O", "B-URL", "I-URL", "I-URL", "I-URL", "I-URL", "O"]
+        tags += ["B-FIRST_NAME", "B-LAST_NAME"]
+        spans = bio_spans(text, tokens, tags)
+        self.assertEqual(
+            spans, [Span(5, 19, "URL"), Span(21, 25, "FIRST_NAME"), Span(26, 32, "LAST_NAME")]
+        )
+        self.assertIsNone(bio_spans("abc", ["x"], ["O"]))
+
+    def test_pii_benchmark_csv(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.csv"
+            rows = [
+                ("Иван звонил", ["Иван", "звонил"], ["B-FIRST_NAME", "O"]),
+                ("сломано", ["нет"], ["O"]),
+            ]
+            lines = ["text,tokens,ner_tags"]
+            for text, tokens, tags in rows:
+                cells = [text, json.dumps(tokens), json.dumps(tags)]
+                lines.append(",".join('"' + c.replace('"', '""') + '"' for c in cells))
+            path.write_text("\n".join(lines), encoding="utf-8")
+            docs, skipped = load_pii_benchmark(path)
+        self.assertEqual(skipped, 1)
+        self.assertEqual(docs[0].gold, (Span(0, 4, "FIRST_NAME"),))
+
+    def test_nerel_brat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "1.txt").write_text("Жолт Хорняк из Еревана", encoding="utf-8")
+            ann = "T1\tPERSON 0 11\tЖолт Хорняк\nT2\tCITY 15 22\tЕревана\n"
+            ann += "T3\tPROFESSION 0 4\tЖолт\nT4\tPERSON 0 4;5 11\tЖолт Хорняк\n"
+            ann += "R1\tX Arg1:T1 Arg2:T2\n"
+            Path(tmp, "1.ann").write_text(ann, encoding="utf-8")
+            docs = load_nerel(Path(tmp))
+        self.assertEqual(docs[0].gold, (Span(0, 11, "PERSON"), Span(15, 22, "CITY")))

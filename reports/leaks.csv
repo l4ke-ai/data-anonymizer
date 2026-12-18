@@ -1,0 +1,292 @@
+candidate,dataset,doc_id,label,value,context
+pipeline,synthetic,synthetic-contract-0001,CITY,Аргаяш,"ДОГОВОР № 646/24 г. «Аргаяш» 02.11.2024 ООО «Альфа-Сервис», в ли"
+pipeline,synthetic,synthetic-contract-0001,PASSPORT,97 68,"Андреев Парамон Юльевич, паспорт серии «97 68» № 469788, именуемый в дальнейшем «Заказ"
+pipeline,synthetic,synthetic-power_of_attorney-0002,STREET,бул. Физкультурный,"регистрированный по адресу: г. Богучар, «бул. Физкультурный», д. 6/2, кв. 161, настоящей доверенност"
+pipeline,synthetic,synthetic-power_of_attorney-0002,HOUSE,6/2,"есу: г. Богучар, бул. Физкультурный, д. «6/2», кв. 161, настоящей доверенностью уполн"
+pipeline,synthetic,synthetic-power_of_attorney-0002,APARTMENT,161,"огучар, бул. Физкультурный, д. 6/2, кв. «161», настоящей доверенностью уполномочиваю"
+pipeline,synthetic,synthetic-statement-0005,STREET,ш. Прибрежное,"вовны проживающего по адресу: г. Витим, «ш. Прибрежное», д. 20, кв. 60 тел. 8 (568) 205-25-89"
+pipeline,synthetic,synthetic-statement-0005,HOUSE,20,"по адресу: г. Витим, ш. Прибрежное, д. «20», кв. 60 тел. 8 (568) 205-25-89 ЗАЯВЛЕН"
+pipeline,synthetic,synthetic-statement-0005,APARTMENT,60,"су: г. Витим, ш. Прибрежное, д. 20, кв. «60» тел. 8 (568) 205-25-89 ЗАЯВЛЕНИЕ Прош"
+pipeline,synthetic,synthetic-contract-0006,PASSPORT,24 41,"и Голубев Кузьма Жанович, паспорт серии «24 41» № 064600, именуемый в дальнейшем «Заказ"
+pipeline,synthetic,synthetic-statement-0010,CITY,Кашхатау,"ы Максимовны проживающего по адресу: г. «Кашхатау», пер. Сенной, д. 22 тел. 8 711 649 4157"
+pipeline,synthetic,synthetic-contract-0011,PASSPORT,55 69,"ева Октябрина Дмитриевна, паспорт серии «55 69» № 632792, именуемый в дальнейшем «Заказ"
+pipeline,synthetic,synthetic-contract-0011,CITY,Горячинск,"Уведомления направляются по адресу: г. «Горячинск», наб. Кирова, д. 7/7, кв. 18. Реквизит"
+pipeline,synthetic,synthetic-contract-0011,STREET,наб. Кирова,"я направляются по адресу: г. Горячинск, «наб. Кирова», д. 7/7, кв. 18. Реквизиты Заказчика:"
+pipeline,synthetic,synthetic-contract-0011,HOUSE,7/7,"о адресу: г. Горячинск, наб. Кирова, д. «7/7», кв. 18. Реквизиты Заказчика: ИНН 0371"
+pipeline,synthetic,synthetic-contract-0011,APARTMENT,18,"г. Горячинск, наб. Кирова, д. 7/7, кв. «18». Реквизиты Заказчика: ИНН 037175126648"
+pipeline,synthetic,synthetic-form-0014,CITY,Шумиха,"2005 Место жительства: Еврейская АО, г. «Шумиха», алл. Кооперативная, д. 4/4, кв. 23 Тел"
+pipeline,synthetic,synthetic-form-0014,STREET,алл. Кооперативная,"то жительства: Еврейская АО, г. Шумиха, «алл. Кооперативная», д. 4/4, кв. 23 Телефон: 8 882 834 72 8"
+pipeline,synthetic,synthetic-form-0014,HOUSE,4/4,"я АО, г. Шумиха, алл. Кооперативная, д. «4/4», кв. 23 Телефон: 8 882 834 72 85 Эл. по"
+pipeline,synthetic,synthetic-form-0014,APARTMENT,23,"Шумиха, алл. Кооперативная, д. 4/4, кв. «23» Телефон: 8 882 834 72 85 Эл. почта: ant"
+pipeline,synthetic,synthetic-contract-0016,PASSPORT,78 97,"рюков Епифан Ефстафьевич, паспорт серии «78 97» № 133115, именуемый в дальнейшем «Заказ"
+natasha,synthetic,synthetic-statement-0000,HOUSE,8/4,"о адресу: г. Кизилюрт, пер. Фадеева, д. «8/4» тел. +7 911 417 0753 ЗАЯВЛЕНИЕ Прошу"
+natasha,synthetic,synthetic-statement-0000,PHONE,+7 911 417 0753,"г. Кизилюрт, пер. Фадеева, д. 8/4 тел. «+7 911 417 0753» ЗАЯВЛЕНИЕ Прошу выдать мне справку о"
+natasha,synthetic,synthetic-statement-0000,PASSPORT,4556 815188,"выдать мне справку о членстве. Паспорт «4556 815188», выдан 03.06.2023. Ответ прошу направит"
+natasha,synthetic,synthetic-statement-0000,EMAIL,vjacheslav2019@rambler.ru,06.2023. Ответ прошу направить на почту «vjacheslav2019@rambler.ru». Документы передаю через Соломона Борис
+natasha,synthetic,synthetic-statement-0000,PHONE,84055761698,едаю через Соломона Бориславовича (тел. «84055761698»). 14.06.2024 ________ / Л.С. Ковале
+natasha,synthetic,synthetic-contract-0001,CITY,Аргаяш,"ДОГОВОР № 646/24 г. «Аргаяш» 02.11.2024 ООО «Альфа-Сервис», в ли"
+natasha,synthetic,synthetic-contract-0001,PASSPORT,97 68,"Андреев Парамон Юльевич, паспорт серии «97 68» № 469788, именуемый в дальнейшем «Заказ"
+natasha,synthetic,synthetic-contract-0001,PASSPORT,469788,"Парамон Юльевич, паспорт серии 97 68 № «469788», именуемый в дальнейшем «Заказчик», с д"
+natasha,synthetic,synthetic-contract-0001,CREDIT_CARD,2201 0819 6727 3171,оговор. 1. Оплата производится на карту «2201 0819 6727 3171» в течение 5 дней. 2. Уведомления направ
+natasha,synthetic,synthetic-contract-0001,STREET,пер. Короленко,"у: Ненецкий АО, г. Красногорск (Моск.), «пер. Короленко», д. 9, кв. 57. Реквизиты Заказчика: ИН"
+natasha,synthetic,synthetic-contract-0001,HOUSE,9,"Красногорск (Моск.), пер. Короленко, д. «9», кв. 57. Реквизиты Заказчика: ИНН 8365"
+natasha,synthetic,synthetic-contract-0001,APARTMENT,57,"орск (Моск.), пер. Короленко, д. 9, кв. «57». Реквизиты Заказчика: ИНН 836573224669"
+natasha,synthetic,synthetic-contract-0001,INN,836573224669,"д. 9, кв. 57. Реквизиты Заказчика: ИНН «836573224669», e-mail oleg1994@hotmail.com, тел. +700"
+natasha,synthetic,synthetic-contract-0001,EMAIL,oleg1994@hotmail.com,"иты Заказчика: ИНН 836573224669, e-mail «oleg1994@hotmail.com», тел. +70029787534 Заказчик ________ А"
+natasha,synthetic,synthetic-contract-0001,PHONE,+70029787534,"4669, e-mail oleg1994@hotmail.com, тел. «+70029787534» Заказчик ________ Андреев П.Ю."
+natasha,synthetic,synthetic-power_of_attorney-0002,DATE_OF_BIRTH,04.04.1914,"2.04.2025 Я, Шубина Пелагея Рубеновна, «04.04.1914» года рождения, паспорт 5717 847267, зар"
+natasha,synthetic,synthetic-power_of_attorney-0002,PASSPORT,5717 847267,"овна, 04.04.1914 года рождения, паспорт «5717 847267», зарегистрированный по адресу: г. Богуч"
+natasha,synthetic,synthetic-power_of_attorney-0002,STREET,бул. Физкультурный,"регистрированный по адресу: г. Богучар, «бул. Физкультурный», д. 6/2, кв. 161, настоящей доверенност"
+natasha,synthetic,synthetic-power_of_attorney-0002,HOUSE,6/2,"есу: г. Богучар, бул. Физкультурный, д. «6/2», кв. 161, настоящей доверенностью уполн"
+natasha,synthetic,synthetic-power_of_attorney-0002,APARTMENT,161,"огучар, бул. Физкультурный, д. 6/2, кв. «161», настоящей доверенностью уполномочиваю"
+regex,synthetic,synthetic-statement-0000,LAST_NAME,Ковалевой,Директору ООО «Гранит» от «Ковалевой» Ларисы Сергеевны проживающего по адресу
+regex,synthetic,synthetic-statement-0000,FIRST_NAME,Ларисы,Директору ООО «Гранит» от Ковалевой «Ларисы» Сергеевны проживающего по адресу: г. Ки
+regex,synthetic,synthetic-statement-0000,MIDDLE_NAME,Сергеевны,"ектору ООО «Гранит» от Ковалевой Ларисы «Сергеевны» проживающего по адресу: г. Кизилюрт, пе"
+regex,synthetic,synthetic-statement-0000,CITY,Кизилюрт,"сы Сергеевны проживающего по адресу: г. «Кизилюрт», пер. Фадеева, д. 8/4 тел. +7 911 417 0"
+regex,synthetic,synthetic-statement-0000,FIRST_NAME,Соломона,019@rambler.ru. Документы передаю через «Соломона» Бориславовича (тел. 84055761698). 14.0
+regex,synthetic,synthetic-statement-0000,MIDDLE_NAME,Бориславовича,er.ru. Документы передаю через Соломона «Бориславовича» (тел. 84055761698). 14.06.2024 ____
+regex,synthetic,synthetic-statement-0000,MIDDLE_NAME,С.,055761698). 14.06.2024 ________ / Л.«С.» Ковалева
+regex,synthetic,synthetic-statement-0000,LAST_NAME,Ковалева,761698). 14.06.2024 ________ / Л.С. «Ковалева»
+regex,synthetic,synthetic-contract-0001,CITY,Аргаяш,"ДОГОВОР № 646/24 г. «Аргаяш» 02.11.2024 ООО «Альфа-Сервис», в ли"
+regex,synthetic,synthetic-contract-0001,LAST_NAME,Андреев,"ерального директора, с одной стороны, и «Андреев» Парамон Юльевич, паспорт серии 97 68 №"
+regex,synthetic,synthetic-contract-0001,LAST_NAME,Андреев,"m, тел. +70029787534 Заказчик ________ «Андреев» П.Ю."
+regex,synthetic,synthetic-contract-0001,FIRST_NAME,Парамон,"о директора, с одной стороны, и Андреев «Парамон» Юльевич, паспорт серии 97 68 № 469788,"
+regex,synthetic,synthetic-contract-0001,MIDDLE_NAME,Юльевич,"ора, с одной стороны, и Андреев Парамон «Юльевич», паспорт серии 97 68 № 469788, именуемы"
+regex,synthetic,synthetic-contract-0001,PASSPORT,97 68,"Андреев Парамон Юльевич, паспорт серии «97 68» № 469788, именуемый в дальнейшем «Заказ"
+regex,synthetic,synthetic-contract-0001,REGION,Ненецкий АО,"2. Уведомления направляются по адресу: «Ненецкий АО», г. Красногорск (Моск.), пер. Короленко"
+regex,synthetic,synthetic-contract-0001,CITY,Красногорск (Моск.),"направляются по адресу: Ненецкий АО, г. «Красногорск (Моск.)», пер. Короленко, д. 9, кв. 57. Реквизи"
+regex,synthetic,synthetic-contract-0001,MIDDLE_NAME,Ю.,0029787534 Заказчик ________ Андреев П.«Ю.»
+regex,synthetic,synthetic-power_of_attorney-0002,CITY,Усть-Ордынский,"ДОВЕРЕННОСТЬ «Усть-Ордынский», 12.04.2025 Я, Шубина Пелагея Рубеновн"
+regex,synthetic,synthetic-power_of_attorney-0002,LAST_NAME,Шубина,"ЕННОСТЬ Усть-Ордынский, 12.04.2025 Я, «Шубина» Пелагея Рубеновна, 04.04.1914 года рожд"
+regex,synthetic,synthetic-power_of_attorney-0002,FIRST_NAME,Пелагея,"Усть-Ордынский, 12.04.2025 Я, Шубина «Пелагея» Рубеновна, 04.04.1914 года рождения, па"
+rubert-pii,synthetic,synthetic-statement-0000,MIDDLE_NAME,С.,055761698). 14.06.2024 ________ / Л.«С.» Ковалева
+rubert-pii,synthetic,synthetic-contract-0001,INN,836573224669,"д. 9, кв. 57. Реквизиты Заказчика: ИНН «836573224669», e-mail oleg1994@hotmail.com, тел. +700"
+rubert-pii,synthetic,synthetic-contract-0001,MIDDLE_NAME,Ю.,0029787534 Заказчик ________ Андреев П.«Ю.»
+rubert-pii,synthetic,synthetic-power_of_attorney-0002,DATE_OF_BIRTH,04.04.1914,"2.04.2025 Я, Шубина Пелагея Рубеновна, «04.04.1914» года рождения, паспорт 5717 847267, зар"
+rubert-pii,synthetic,synthetic-power_of_attorney-0002,PASSPORT,5717 847267,"овна, 04.04.1914 года рождения, паспорт «5717 847267», зарегистрированный по адресу: г. Богуч"
+rubert-pii,synthetic,synthetic-power_of_attorney-0002,SNILS,20893578402,"чиваю Панфилову Полину Оскаровну, СНИЛС «20893578402», представлять мои интересы. Связь с пре"
+rubert-pii,synthetic,synthetic-power_of_attorney-0002,MIDDLE_NAME,О.,8 19. Доверенность выдана Панфиловой П.«О.» сроком на один год.
+rubert-pii,synthetic,synthetic-telegram-0003,PASSPORT,9841 622948,".2024 18:45] Евпраксия Евсеева: Паспорт «9841 622948», прописка г. Приозерск, пр. Учительский"
+rubert-pii,synthetic,synthetic-form-0004,DATE_OF_BIRTH,15.06.1977,"мир Отчество: Даниилович Дата рождения: «15.06.1977» Место жительства: г. Братск, пер. Маркс"
+rubert-pii,synthetic,synthetic-form-0004,INN,695491021330,@hotmail.com СНИЛС: 456-720-676 06 ИНН: «695491021330» Полис ОМС: 1642524776472587
+rubert-pii,synthetic,synthetic-form-0004,OMS,1642524776472587,720-676 06 ИНН: 695491021330 Полис ОМС: «1642524776472587»
+rubert-pii,synthetic,synthetic-statement-0005,MIDDLE_NAME,С.,052 18 54). 25.11.2024 ________ / В.«С.» Зуева
+rubert-pii,synthetic,synthetic-contract-0006,INN,884890314086,"7/2, кв. 216. Реквизиты Заказчика: ИНН «884890314086», e-mail ekaterina_2025@hotmail.com, тел"
+rubert-pii,synthetic,synthetic-contract-0006,MIDDLE_NAME,Ж.,604 54 14 Заказчик ________ Голубев К.«Ж.»
+rubert-pii,synthetic,synthetic-power_of_attorney-0007,DATE_OF_BIRTH,08.09.1981,"024 Я, Комиссаров Панкратий Жоресович, «08.09.1981» года рождения, паспорт 2911028594, заре"
+rubert-pii,synthetic,synthetic-power_of_attorney-0007,PASSPORT,2911028594,"ович, 08.09.1981 года рождения, паспорт «2911028594», зарегистрированный по адресу: г. Арсен"
+rubert-pii,synthetic,synthetic-power_of_attorney-0007,SNILS,41243058936,"ваю Логинова Адриана Измаиловича, СНИЛС «41243058936», представлять мои интересы. Связь с пре"
+rubert-pii,synthetic,synthetic-power_of_attorney-0007,MIDDLE_NAME,И.,08 86. Доверенность выдана Логинову А.«И.» сроком на один год.
+rubert-pii,synthetic,synthetic-telegram-0008,CREDIT_CARD,2202577879432622,"] Ираклий Белозеров: Деньги переведу на «2202577879432622», карта на Азария Аверьяновича [19.05.20"
+rubert-pii,synthetic,synthetic-telegram-0008,PASSPORT,0037038265,".05.2022 18:32] Азарий Данилов: Паспорт «0037038265», прописка г. Кировск (Мурм.), пер. Томс"
+pipeline,hard,hard-passport-lowercase,PASSPORT,ab1234567,Паспорт «ab1234567» выдан в 2019 году.
+pipeline,hard,hard-phone-slashes,PHONE,8/900/123/45/67,Звоните: «8/900/123/45/67» после обеда.
+pipeline,hard,hard-email-at-obfuscated,EMAIL,petrov.test (at) example.com,Пишите на «petrov.test (at) example.com».
+pipeline,hard,hard-email-at-brackets,EMAIL,petrov.test[at]example[dot]com,Почта «petrov.test[at]example[dot]com»
+pipeline,hard,hard-phone-zero-width,PHONE,+7​900​123​45​67,Тел. «+7​900​123​45​67»
+pipeline,hard,hard-inn-zero-width,INN,7712​345​678​90,ИНН «7712​345​678​90»
+pipeline,hard,hard-address-pr-short,STREET,пр. 5,"Живу на «пр. 5», рядом с парком."
+pipeline,hard,hard-name-lowercase,FIRST_NAME,иван,пишет «иван» петров из чата
+pipeline,hard,hard-name-lowercase,LAST_NAME,петров,пишет иван «петров» из чата
+pipeline,hard,hard-name-caps,LAST_NAME,ВОЛКОВА,ФИО ПОЛУЧАТЕЛЯ «ВОЛКОВА» ЕЛЕНА
+pipeline,hard,hard-name-caps,FIRST_NAME,ЕЛЕНА,ФИО ПОЛУЧАТЕЛЯ ВОЛКОВА «ЕЛЕНА»
+natasha,hard,hard-passport-lowercase,PASSPORT,ab1234567,Паспорт «ab1234567» выдан в 2019 году.
+natasha,hard,hard-phone-slashes,PHONE,8/900/123/45/67,Звоните: «8/900/123/45/67» после обеда.
+natasha,hard,hard-email-at-obfuscated,EMAIL,petrov.test (at) example.com,Пишите на «petrov.test (at) example.com».
+natasha,hard,hard-email-at-brackets,EMAIL,petrov.test[at]example[dot]com,Почта «petrov.test[at]example[dot]com»
+natasha,hard,hard-phone-zero-width,PHONE,+7​900​123​45​67,Тел. «+7​900​123​45​67»
+natasha,hard,hard-inn-zero-width,INN,7712​345​678​90,ИНН «7712​345​678​90»
+natasha,hard,hard-address-pr-number,STREET,пр. 50 лет Октября,"Адрес: «пр. 50 лет Октября», д. 5"
+natasha,hard,hard-address-pr-number,HOUSE,5,"Адрес: пр. 50 лет Октября, д. «5»"
+natasha,hard,hard-address-pr-short,STREET,пр. 5,"Живу на «пр. 5», рядом с парком."
+natasha,hard,hard-name-lowercase,FIRST_NAME,иван,пишет «иван» петров из чата
+natasha,hard,hard-name-lowercase,LAST_NAME,петров,пишет иван «петров» из чата
+natasha,hard,hard-name-caps,LAST_NAME,ВОЛКОВА,ФИО ПОЛУЧАТЕЛЯ «ВОЛКОВА» ЕЛЕНА
+natasha,hard,hard-name-caps,FIRST_NAME,ЕЛЕНА,ФИО ПОЛУЧАТЕЛЯ ВОЛКОВА «ЕЛЕНА»
+natasha,hard,hard-snils-no-separators,SNILS,12345678901,снилс «12345678901»
+natasha,hard,hard-card-dashes,CREDIT_CARD,2200-1234-5678-9012,Карта «2200-1234-5678-9012»
+regex,hard,hard-passport-lowercase,PASSPORT,ab1234567,Паспорт «ab1234567» выдан в 2019 году.
+regex,hard,hard-phone-slashes,PHONE,8/900/123/45/67,Звоните: «8/900/123/45/67» после обеда.
+regex,hard,hard-email-at-obfuscated,EMAIL,petrov.test (at) example.com,Пишите на «petrov.test (at) example.com».
+regex,hard,hard-email-at-brackets,EMAIL,petrov.test[at]example[dot]com,Почта «petrov.test[at]example[dot]com»
+regex,hard,hard-phone-zero-width,PHONE,+7​900​123​45​67,Тел. «+7​900​123​45​67»
+regex,hard,hard-inn-zero-width,INN,7712​345​678​90,ИНН «7712​345​678​90»
+regex,hard,hard-address-pr-short,STREET,пр. 5,"Живу на «пр. 5», рядом с парком."
+regex,hard,hard-name-line-break,FIRST_NAME,Иван,Заявитель «Иван» Петров просит...
+regex,hard,hard-name-line-break,LAST_NAME,Петров,Заявитель Иван «Петров» просит...
+regex,hard,hard-name-hyphen-break,LAST_NAME,"Петро-
+вский",Ответственный: «Петро- вский» А. В.
+regex,hard,hard-name-genitive,LAST_NAME,Смирновой,От «Смирновой» Анны
+regex,hard,hard-name-genitive,FIRST_NAME,Анны,От Смирновой «Анны»
+regex,hard,hard-name-dative,LAST_NAME,Кузнецову,Выдать «Кузнецову» Петру
+regex,hard,hard-name-dative,FIRST_NAME,Петру,Выдать Кузнецову «Петру»
+regex,hard,hard-name-instrumental,LAST_NAME,Морозовым,Договор с «Морозовым» расторгнут.
+regex,hard,hard-initials-after,LAST_NAME,Соколов,Подписал «Соколов» И.П.
+regex,hard,hard-initials-after,MIDDLE_NAME,П.,Подписал Соколов И.«П.»
+regex,hard,hard-initials-before,FIRST_NAME,И.,«И.» П. Соколов против.
+regex,hard,hard-initials-before,MIDDLE_NAME,П.,И. «П.» Соколов против.
+regex,hard,hard-initials-before,LAST_NAME,Соколов,И. П. «Соколов» против.
+rubert-pii,hard,hard-initials-after,MIDDLE_NAME,П.,Подписал Соколов И.«П.»
+rubert-pii,hard,hard-initials-before,FIRST_NAME,И.,«И.» П. Соколов против.
+rubert-pii,hard,hard-initials-before,MIDDLE_NAME,П.,И. «П.» Соколов против.
+rubert-pii,hard,hard-snils-no-separators,SNILS,12345678901,снилс «12345678901»
+pipeline,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
+pipeline,pii_benchmark,pii-benchmark-0006,DRIVER_LICENSE,77 14,"анных данные моего удостоверения: серия «77 14», номер 345678. Это позволит нам коррект"
+pipeline,pii_benchmark,pii-benchmark-0009,PASSPORT,7518,"лите страницам с личными данными: серия «7518», номер 492137. Документ должен быть дей"
+pipeline,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
+pipeline,pii_benchmark,pii-benchmark-0011,PASSPORT,7810,"рия II - КЗ номер 765432, паспорт серия «7810» номер 112233."
+pipeline,pii_benchmark,pii-benchmark-0019,INN,7711,В выписке написали ИНН «7711» пробел 222 333 44.
+pipeline,pii_benchmark,pii-benchmark-0021,BIRTH_CERTIFICATE,III - АГ,"казано: свидетельство о рождении, серия «III - АГ», номер 112233."
+pipeline,pii_benchmark,pii-benchmark-0026,LAST_NAME,Сысоева,«Сысоева» Priscilla Леонтьевич Отдел кадров Зелен
+pipeline,pii_benchmark,pii-benchmark-0026,FIRST_NAME,Priscilla,Сысоева «Priscilla» Леонтьевич Отдел кадров Зеленодольск +8
+pipeline,pii_benchmark,pii-benchmark-0026,MIDDLE_NAME,Леонтьевич,Сысоева Priscilla «Леонтьевич» Отдел кадров Зеленодольск +81 96 2008 6
+pipeline,pii_benchmark,pii-benchmark-0028,LAST_NAME,Ефимов,| Заявитель | Район | Телефон | | «Ефимов» Данил Маратович | Василеостровский райо
+pipeline,pii_benchmark,pii-benchmark-0028,FIRST_NAME,Данил,Заявитель | Район | Телефон | | Ефимов «Данил» Маратович | Василеостровский район | 8-
+pipeline,pii_benchmark,pii-benchmark-0028,MIDDLE_NAME,Маратович,тель | Район | Телефон | | Ефимов Данил «Маратович» | Василеостровский район | 8-985-157-68
+pipeline,pii_benchmark,pii-benchmark-0029,SNILS,семь восемь девять - два три семь - три три два шесть ноль,"анные: тип документа — СНИЛС, значение: «семь восемь девять - два три семь - три три два шесть ноль» Подскажите, пожалуйста, какие документы"
+pipeline,pii_benchmark,pii-benchmark-0032,STREET,ул . Жуковского,Вход с торца здания на «ул . Жуковского»
+pipeline,pii_benchmark,pii-benchmark-0036,BIRTH_CERTIFICATE,IV - ОМ,копию свидетельства о рождении с серией «IV - ОМ» и номером 001234?
+pipeline,pii_benchmark,pii-benchmark-0037,CITY,hIgh mEadow,"onship with place. In the settlement of «hIgh mEadow», three different signposts disagree: “"
+pipeline,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"
+pipeline,pii_benchmark,pii-benchmark-0037,CITY,HiGH MedDOw,"nt signposts disagree: “ Hig Medow, ” “ «HiGH MedDOw», ” and the supposedly correct “High Mea"
+pipeline,pii_benchmark,pii-benchmark-0037,REGION,ВОЛОГОДСКАЯ,"nd the supposedly correct “High Meadow, «ВОЛОГОДСКАЯ» 95631. ” An elder with a cracked phone"
+natasha,pii_benchmark,pii-benchmark-0000,HOUSE,"дом 10, офис 15","онт и Обслуживание » УЛ. РОКОССОВСКОГО, «дом 10, офис 15», ВОЛЬСК, 191023, Танзания ТЕЛ. : +7 ( 8"
+natasha,pii_benchmark,pii-benchmark-0000,PHONE,+7 ( 812 ) 987 6543,"фис 15, ВОЛЬСК, 191023, Танзания ТЕЛ. : «+7 ( 812 ) 987 6543», www.REMONT-I-OBSLUZHIVANIE.RU"
+natasha,pii_benchmark,pii-benchmark-0000,URL,www.REMONT-I-OBSLUZHIVANIE.RU,"3, Танзания ТЕЛ. : +7 ( 812 ) 987 6543, «www.REMONT-I-OBSLUZHIVANIE.RU»"
+natasha,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
+natasha,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,АВ 123456,редъявить свидительство о рождении II - «АВ 123456».
+natasha,pii_benchmark,pii-benchmark-0003,IP_ADDRESS,166.98.65.23,Сервер на IP-адресе «166.98.65.23» сегодня утром был недоступен из-за техн
+natasha,pii_benchmark,pii-benchmark-0004,CREDIT_CARD,6271 - 8855 - 1122 - 3344,указывается номер вашей карты UnionPay «6271 - 8855 - 1122 - 3344». Цель злоумышленников – заставить вас п
+natasha,pii_benchmark,pii-benchmark-0005,IP_ADDRESS,d128:3c31:10d8:8ebf:4ec6:2cd3:6ef5:8079,ивал активность устройства с IP-адресом «d128:3c31:10d8:8ebf:4ec6:2cd3:6ef5:8079» в течение недели.
+natasha,pii_benchmark,pii-benchmark-0006,DRIVER_LICENSE,77 14,"анных данные моего удостоверения: серия «77 14», номер 345678. Это позволит нам коррект"
+natasha,pii_benchmark,pii-benchmark-0006,DRIVER_LICENSE,345678,"моего удостоверения: серия 77 14, номер «345678». Это позволит нам корректно оформить до"
+natasha,pii_benchmark,pii-benchmark-0007,PHONE,8-998-237-66-62,с филиалом в Белгородская обл. можно по «8-998-237-66-62».
+natasha,pii_benchmark,pii-benchmark-0009,PASSPORT,7518,"лите страницам с личными данными: серия «7518», номер 492137. Документ должен быть дей"
+natasha,pii_benchmark,pii-benchmark-0009,PASSPORT,492137,"ам с личными данными: серия 7518, номер «492137». Документ должен быть действителен на м"
+natasha,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
+natasha,pii_benchmark,pii-benchmark-0011,BIRTH_CERTIFICATE,765432,"тельство о рождении серия II - КЗ номер «765432», паспорт серия 7810 номер 112233."
+natasha,pii_benchmark,pii-benchmark-0011,PASSPORT,7810,"рия II - КЗ номер 765432, паспорт серия «7810» номер 112233."
+natasha,pii_benchmark,pii-benchmark-0011,PASSPORT,112233,"номер 765432, паспорт серия 7810 номер «112233»."
+natasha,pii_benchmark,pii-benchmark-0012,BIRTH_CERTIFICATE,II+АВ+123456,а визу указано свидетельство о рождении «II+АВ+123456» .
+natasha,pii_benchmark,pii-benchmark-0014,IP_ADDRESS,e81e:694:3dbc:3a72:5f79:da0b:b901:cd92,"роизошел сбой в соединении с IP-адресом «e81e:694:3dbc:3a72:5f79:da0b:b901:cd92», что вызвало задержки."
+natasha,pii_benchmark,pii-benchmark-0015,BIRTH_CERTIFICATE,012345,"и Чернышовой Власты — I - МЮ, а номер — «012345». Это необходимо для оформления документ"
+regex,pii_benchmark,pii-benchmark-0001,REGION,Курганской области,погода «Курганской области» сегодня
+regex,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
+regex,pii_benchmark,pii-benchmark-0006,FIRST_NAME,Елисей,"Уважаемый «Елисей» Леонтьевич, согласно нашим договореннос"
+regex,pii_benchmark,pii-benchmark-0006,MIDDLE_NAME,Леонтьевич,"Уважаемый Елисей «Леонтьевич», согласно нашим договоренностям, прошу"
+regex,pii_benchmark,pii-benchmark-0006,DRIVER_LICENSE,77 14,"анных данные моего удостоверения: серия «77 14», номер 345678. Это позволит нам коррект"
+regex,pii_benchmark,pii-benchmark-0007,REGION,Белгородская обл,Связаться с филиалом в «Белгородская обл». можно по 8-998-237-66-62.
+regex,pii_benchmark,pii-benchmark-0008,REGION,Ненецком крае,Переехал из «Ненецком крае» в Забайкальском крае.
+regex,pii_benchmark,pii-benchmark-0008,REGION,Забайкальском крае,Переехал из Ненецком крае в «Забайкальском крае».
+regex,pii_benchmark,pii-benchmark-0009,PASSPORT,7518,"лите страницам с личными данными: серия «7518», номер 492137. Документ должен быть дей"
+regex,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
+regex,pii_benchmark,pii-benchmark-0011,LAST_NAME,Стрельцов,"рассмотрению заявлений. Присутствовали: «Стрельцов» И. И. , Зубарева М. В. Рассмотрены доку"
+regex,pii_benchmark,pii-benchmark-0011,LAST_NAME,Зубарева,"ений. Присутствовали: Стрельцов И. И. , «Зубарева» М. В. Рассмотрены документы: свидетельс"
+regex,pii_benchmark,pii-benchmark-0011,BIRTH_CERTIFICATE,II - КЗ,"кументы: свидетельство о рождении серия «II - КЗ» номер 765432, паспорт серия 7810 номер"
+regex,pii_benchmark,pii-benchmark-0011,PASSPORT,7810,"рия II - КЗ номер 765432, паспорт серия «7810» номер 112233."
+regex,pii_benchmark,pii-benchmark-0013,REGION,Курганской области,«Курганской области» и Адыгее объединяют усилия .
+regex,pii_benchmark,pii-benchmark-0013,REGION,Адыгее,Курганской области и «Адыгее» объединяют усилия .
+regex,pii_benchmark,pii-benchmark-0015,LAST_NAME,Чернышовой,"серия свидетельства о рождении малышки «Чернышовой» Власты — I - МЮ, а номер — 012345. Это"
+regex,pii_benchmark,pii-benchmark-0015,FIRST_NAME,Власты,"етельства о рождении малышки Чернышовой «Власты» — I - МЮ, а номер — 012345. Это необход"
+regex,pii_benchmark,pii-benchmark-0015,BIRTH_CERTIFICATE,I - МЮ,"о рождении малышки Чернышовой Власты — «I - МЮ», а номер — 012345. Это необходимо для о"
+regex,pii_benchmark,pii-benchmark-0017,MIDDLE_NAME,Вениаминович,"— «Вениаминович», ты сделал документ?"
+rubert-pii,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
+rubert-pii,pii_benchmark,pii-benchmark-0029,SNILS,семь восемь девять - два три семь - три три два шесть ноль,"анные: тип документа — СНИЛС, значение: «семь восемь девять - два три семь - три три два шесть ноль» Подскажите, пожалуйста, какие документы"
+rubert-pii,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"
+rubert-pii,pii_benchmark,pii-benchmark-0037,CITY,HiGH MedDOw,"nt signposts disagree: “ Hig Medow, ” “ «HiGH MedDOw», ” and the supposedly correct “High Mea"
+rubert-pii,pii_benchmark,pii-benchmark-0053,LAST_NAME,Langford,"оговор данные нового водителя: Cromwell «Langford» Чернецкий Лев Вениаминович, дата рожден"
+rubert-pii,pii_benchmark,pii-benchmark-0059,LAST_NAME,Wakefield,Директор компании Добрыня гЕРМаНОвНа «Wakefield» направил заявку
+rubert-pii,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,"ырёх предложенных ( 1 , 2 , 3 или 4 ) . «Yves» talks about his childhood : ' I loved r"
+rubert-pii,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,"Time passed very quickly . — Come on , «Yves» , said Mom , it ’ s time to go to sleep"
+rubert-pii,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,t to my pillow . ' A . In his childhood «Yves» loved to . . . 1 . Go shopping with his
+rubert-pii,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,th his dog . 4 . Riding a bicycle . B . «Yves» ' mother hesitated because . . 1 . She
+rubert-pii,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,poor and couldn ’ t afford a book . 4 . «Yves» had bad marks at school . C . his book
+rubert-pii,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,ories . 3 . Fantastic . 4 . Maths . D . «Yves» mother sent him to sleep because . . 1
+rubert-pii,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,go to school on the next day . E . When «Yves» went to sleep his book was . . . 1 . Un
+rubert-pii,pii_benchmark,pii-benchmark-0064,CITY,СПБ,к задавать вопросы известному неврологу «СПБ»
+rubert-pii,pii_benchmark,pii-benchmark-0072,FIRST_NAME,Иван,Фильм « «Иван» Васильевич меняет профессию » — классик
+rubert-pii,pii_benchmark,pii-benchmark-0072,LAST_NAME,Васильевич,Фильм « Иван «Васильевич» меняет профессию » — классика
+rubert-pii,pii_benchmark,pii-benchmark-0118,INN,6312345678,", улица Кирова, дом 25, квартира 10 ИНН «6312345678» Место расчётов: sportivnyimir.ru"
+rubert-pii,pii_benchmark,pii-benchmark-0201,FIRST_NAME,Constance,Директор компании «Constance» ТАРАСОВНА аксёнов подготовил презентаци
+rubert-pii,pii_benchmark,pii-benchmark-0268,OMS,5555666677778888,"Подскажите, а полес омс «5555666677778888» действует по всей территории России или"
+rubert-pii,pii_benchmark,pii-benchmark-0283,DRIVER_LICENSE,пять два четыре три ноль шесть девять ноль три три,"ительское удостоверение, номер которого «пять два четыре три ноль шесть девять ноль три три» может быть временно приостановлено из‑з"
+pipeline,nerel,nerel-1135,PERSON,Иванова,"дежда Иванова получила статус зампреда «Иванова», которой 13 июня исполнилось 60 лет, вс"
+pipeline,nerel,nerel-1135,PERSON,Иванова,"еля ЦБ, сообщил в четверг регулятор. «Иванова», у которой 13 июня был 60-летний юбилей"
+pipeline,nerel,nerel-1135,PERSON,Иванова,озглавляет почти 20 лет — с 1995 года. «Иванова» входит в совет директоров Центробанка.
+pipeline,nerel,nerel-1135,ORGANIZATION,Сводный экономический департамент,"ончания института, то есть с 1975 года. «Сводный экономический департамент» возглавляет почти 20 лет — с 1995 года."
+pipeline,nerel,nerel-1135,ORGANIZATION,Сводный экономический департамент,сь в департаменте банковского надзора. «Сводный экономический департамент» входит в блок денежно-кредитной политик
+pipeline,nerel,nerel-1135,ORGANIZATION,сводного экономического департамента,одит в совет директоров Центробанка. До «сводного экономического департамента» она трудилась в департаменте банковског
+pipeline,nerel,nerel-1135,ORGANIZATION,департаменте банковского надзора,омического департамента она трудилась в «департаменте банковского надзора». Сводный экономический департамент вхо
+pipeline,nerel,nerel-113534_text,ORGANIZATION,Трёхсторонняя комиссия,"аем и СССР во времена «холодной войны». «Трёхсторонняя комиссия», основанная Рокфеллером в 1973 году для"
+pipeline,nerel,nerel-113534_text,PERSON,Рокфеллер,всего мира правительство. В 1979 году «Рокфеллер» оказался замешан в международном сканда
+pipeline,nerel,nerel-113534_text,PERSON,Рокфеллер,"7 года рейтинге миллиардеров ''Forbes'' «Рокфеллер» занял 581-е место с состоянием $3,3 млр"
+pipeline,nerel,nerel-113534_text,COUNTRY,иранскому,ить президента Джимми Картера позволить «иранскому» шаху приехать в США на лечение от лимфо
+pipeline,nerel,nerel-113534_text,ORGANIZATION,Forbes,марта 2017 года рейтинге миллиардеров ''«Forbes»'' Рокфеллер занял 581-е место с состоян
+pipeline,nerel,nerel-113534_text,CITY,ньюйоркцам,кую организацию помощи малообеспеченным «ньюйоркцам» New York City Partnership. Рокфеллер в
+pipeline,nerel,nerel-1136,ORGANIZATION,правительстве,абинета министров в обновлённом составе «правительстве» стала экс-глава Минздравсоцразвития Нин
+pipeline,nerel,nerel-1136,STATE_OR_PROVINCE,чувашского,"ерна Олег Макаров, который был во главе «чувашского» правительства около девяти месяцев. Обе"
+pipeline,nerel,nerel-1136,ORGANIZATION,чувашского правительства,"ерна Олег Макаров, который был во главе «чувашского правительства» около девяти месяцев. Обе отставки были"
+pipeline,nerel,nerel-1136,ORGANIZATION,правительства,"акаров, который был во главе чувашского «правительства» около девяти месяцев. Обе отставки были"
+pipeline,nerel,nerel-1136,ORGANIZATION,правительства,"были приняты ""по просьбе"" председателей «правительства». Напомним, за последний год в числе на"
+pipeline,nerel,nerel-113627_text,ORGANIZATION,Depeche Mode,«Depeche Mode» выпустил новый альбом Spirit Выступлен
+pipeline,nerel,nerel-113627_text,ORGANIZATION,Depeche Mode,пустил новый альбом Spirit Выступление «Depeche Mode» в Австрии в 2013 году 17 марта 2017 год
+natasha,nerel,nerel-1135,PERSON,Иванова,"дежда Иванова получила статус зампреда «Иванова», которой 13 июня исполнилось 60 лет, вс"
+natasha,nerel,nerel-1135,PERSON,Иванова,"еля ЦБ, сообщил в четверг регулятор. «Иванова», у которой 13 июня был 60-летний юбилей"
+natasha,nerel,nerel-1135,PERSON,Иванова,озглавляет почти 20 лет — с 1995 года. «Иванова» входит в совет директоров Центробанка.
+natasha,nerel,nerel-1135,ORGANIZATION,Сводный экономический департамент,"ончания института, то есть с 1975 года. «Сводный экономический департамент» возглавляет почти 20 лет — с 1995 года."
+natasha,nerel,nerel-1135,ORGANIZATION,Сводный экономический департамент,сь в департаменте банковского надзора. «Сводный экономический департамент» входит в блок денежно-кредитной политик
+natasha,nerel,nerel-1135,ORGANIZATION,сводного экономического департамента,одит в совет директоров Центробанка. До «сводного экономического департамента» она трудилась в департаменте банковског
+natasha,nerel,nerel-1135,ORGANIZATION,департаменте банковского надзора,омического департамента она трудилась в «департаменте банковского надзора». Сводный экономический департамент вхо
+natasha,nerel,nerel-113534_text,ORGANIZATION,Трёхсторонняя комиссия,"аем и СССР во времена «холодной войны». «Трёхсторонняя комиссия», основанная Рокфеллером в 1973 году для"
+natasha,nerel,nerel-113534_text,PERSON,Рокфеллер,всего мира правительство. В 1979 году «Рокфеллер» оказался замешан в международном сканда
+natasha,nerel,nerel-113534_text,PERSON,Рокфеллер,"7 года рейтинге миллиардеров ''Forbes'' «Рокфеллер» занял 581-е место с состоянием $3,3 млр"
+natasha,nerel,nerel-113534_text,COUNTRY,иранскому,ить президента Джимми Картера позволить «иранскому» шаху приехать в США на лечение от лимфо
+natasha,nerel,nerel-113534_text,ORGANIZATION,Forbes,марта 2017 года рейтинге миллиардеров ''«Forbes»'' Рокфеллер занял 581-е место с состоян
+natasha,nerel,nerel-113534_text,CITY,ньюйоркцам,кую организацию помощи малообеспеченным «ньюйоркцам» New York City Partnership. Рокфеллер в
+natasha,nerel,nerel-1136,ORGANIZATION,правительстве,абинета министров в обновлённом составе «правительстве» стала экс-глава Минздравсоцразвития Нин
+natasha,nerel,nerel-1136,STATE_OR_PROVINCE,чувашского,"ерна Олег Макаров, который был во главе «чувашского» правительства около девяти месяцев. Обе"
+natasha,nerel,nerel-1136,ORGANIZATION,чувашского правительства,"ерна Олег Макаров, который был во главе «чувашского правительства» около девяти месяцев. Обе отставки были"
+natasha,nerel,nerel-1136,ORGANIZATION,правительства,"акаров, который был во главе чувашского «правительства» около девяти месяцев. Обе отставки были"
+natasha,nerel,nerel-1136,ORGANIZATION,правительства,"были приняты ""по просьбе"" председателей «правительства». Напомним, за последний год в числе на"
+natasha,nerel,nerel-113627_text,ORGANIZATION,Depeche Mode,«Depeche Mode» выпустил новый альбом Spirit Выступлен
+natasha,nerel,nerel-113627_text,ORGANIZATION,Depeche Mode,пустил новый альбом Spirit Выступление «Depeche Mode» в Австрии в 2013 году 17 марта 2017 год
+regex,nerel,nerel-1130,PERSON,Жолт Хорняк,"Словацкий тренер «Жолт Хорняк» возглавил ""Бананц"" (Ереван) Словацкий"
+regex,nerel,nerel-1130,PERSON,Жолт Хорняк,"вил ""Бананц"" (Ереван) Словацкий тренер «Жолт Хорняк» стал новым главным тренером футбольного"
+regex,nerel,nerel-1130,ORGANIZATION,Бананц,"Словацкий тренер Жолт Хорняк возглавил ""«Бананц»"" (Ереван) Словацкий тренер Жолт Хорняк"
+regex,nerel,nerel-1130,ORGANIZATION,Бананц,"вым главным тренером футбольного клуба ""«Бананц»"" (Ереван). Контракт с 40 летним тренеро"
+regex,nerel,nerel-1130,CITY,Ереван,"тренер Жолт Хорняк возглавил ""Бананц"" («Ереван») Словацкий тренер Жолт Хорняк стал нов"
+regex,nerel,nerel-1130,CITY,Ереван,"ым тренером футбольного клуба ""Бананц"" («Ереван»). Контракт с 40 летним тренером был под"
+regex,nerel,nerel-1130,ORGANIZATION,Бананца,"Отметим, что на посту главного тренера ""«Бананца»"" Хорняк заменил украинского специалиста"
+regex,nerel,nerel-1130,PERSON,Хорняк,"что на посту главного тренера ""Бананца"" «Хорняк» заменил украинского специалиста Владими"
+regex,nerel,nerel-1130,PERSON,Хорняк,"енко. Напомним, что в прошедшем сезоне «Хорняк» тренировал ""Мику"", которую привел к сер"
+regex,nerel,nerel-1130,PERSON,Владимира Пятенко,"Хорняк заменил украинского специалиста «Владимира Пятенко». Напомним, что в прошедшем сезоне Хорн"
+regex,nerel,nerel-1130,ORGANIZATION,Мику,"о в прошедшем сезоне Хорняк тренировал ""«Мику»"", которую привел к серебряным медалям ч"
+regex,nerel,nerel-1130,COUNTRY,Армении,привел к серебряным медалям чемпионата «Армении».
+regex,nerel,nerel-1135,ORGANIZATION,ЦБ,Глава департамента «ЦБ» РФ Надежда Иванова получила статус замп
+regex,nerel,nerel-1135,ORGANIZATION,ЦБ,"т, всю свою жизнь проработала в системе «ЦБ». Сводный экономический департамент Банк"
+regex,nerel,nerel-1135,ORGANIZATION,ЦБ,"е на должность заместителя председателя «ЦБ», сообщил в четверг регулятор. Иванов"
+regex,nerel,nerel-1135,ORGANIZATION,ЦБ,дут назначения на пост первого зампреда «ЦБ» по вопросам денежно-кредитной политики
+regex,nerel,nerel-1135,ORGANIZATION,ЦБ РФ,Глава департамента «ЦБ РФ» Надежда Иванова получила статус зампред
+regex,nerel,nerel-1135,COUNTRY,РФ,Глава департамента ЦБ «РФ» Надежда Иванова получила статус зампред
+regex,nerel,nerel-1135,COUNTRY,РФ,с 1995 года. Здание Центрального банка «РФ». Архив Директор сводного экономическог
+regex,nerel,nerel-1135,COUNTRY,РФ,ляющей экспертное управление президента «РФ». Ранее этот пост занимал Алексей Улюкае
+rubert-pii,nerel,nerel-1130,ORGANIZATION,Мику,"о в прошедшем сезоне Хорняк тренировал ""«Мику»"", которую привел к серебряным медалям ч"
+rubert-pii,nerel,nerel-1135,ORGANIZATION,ЦБ,Глава департамента «ЦБ» РФ Надежда Иванова получила статус замп
+rubert-pii,nerel,nerel-1135,ORGANIZATION,ЦБ,"т, всю свою жизнь проработала в системе «ЦБ». Сводный экономический департамент Банк"
+rubert-pii,nerel,nerel-1135,ORGANIZATION,ЦБ,"е на должность заместителя председателя «ЦБ», сообщил в четверг регулятор. Иванов"
+rubert-pii,nerel,nerel-1135,ORGANIZATION,ЦБ,дут назначения на пост первого зампреда «ЦБ» по вопросам денежно-кредитной политики
+rubert-pii,nerel,nerel-1135,COUNTRY,РФ,Глава департамента ЦБ «РФ» Надежда Иванова получила статус зампред
+rubert-pii,nerel,nerel-1135,ORGANIZATION,Центрального банка,России возглавляет с 1995 года. Здание «Центрального банка» РФ. Архив Директор сводного экономичес
+rubert-pii,nerel,nerel-1135,ORGANIZATION,Сводный экономический департамент,"ончания института, то есть с 1975 года. «Сводный экономический департамент» возглавляет почти 20 лет — с 1995 года."
+rubert-pii,nerel,nerel-1135,ORGANIZATION,Сводный экономический департамент,сь в департаменте банковского надзора. «Сводный экономический департамент» входит в блок денежно-кредитной политик
+rubert-pii,nerel,nerel-1135,ORGANIZATION,совет директоров Центробанка,20 лет — с 1995 года. Иванова входит в «совет директоров Центробанка». До сводного экономического департамент
+rubert-pii,nerel,nerel-1135,ORGANIZATION,Центробанка,ода. Иванова входит в совет директоров «Центробанка». До сводного экономического департамент
+rubert-pii,nerel,nerel-1135,ORGANIZATION,Центробанка,ной на этом посту. Раньше в руководстве «Центробанка» преобладали мужчины. Эксперты ждут назн
+rubert-pii,nerel,nerel-1135,ORGANIZATION,сводного экономического департамента,одит в совет директоров Центробанка. До «сводного экономического департамента» она трудилась в департаменте банковског
+rubert-pii,nerel,nerel-1135,ORGANIZATION,департаменте банковского надзора,омического департамента она трудилась в «департаменте банковского надзора». Сводный экономический департамент вхо
+rubert-pii,nerel,nerel-1135,ORGANIZATION,экспертное управление президента РФ,"политики Ксении Юдаевой, возглавляющей «экспертное управление президента РФ». Ранее этот пост занимал Алексей Улюкае"
+rubert-pii,nerel,nerel-1135,ORGANIZATION,Минэкономразвития,оторый в понедельник стал руководителем «Минэкономразвития».
+rubert-pii,nerel,nerel-113534_text,ORGANIZATION,Стандарт Ойл,"а Джона Дэвисона Рокфеллера, основателя «Стандарт Ойл», младший брат 41-го вице-президента США"
+rubert-pii,nerel,nerel-113534_text,ORGANIZATION,Трёхсторонняя комиссия,"аем и СССР во времена «холодной войны». «Трёхсторонняя комиссия», основанная Рокфеллером в 1973 году для"
+rubert-pii,nerel,nerel-113534_text,LOCATION,Западной Европой,"ений между Северной Америкой, Японией и «Западной Европой», стала объектом регулярных нападок со с"
+rubert-pii,nerel,nerel-113534_text,LOCATION,Европой,"у Северной Америкой, Японией и Западной «Европой», стала объектом регулярных нападок со с"

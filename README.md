@@ -173,6 +173,7 @@ make check   # ruff, mypy --strict, тесты с покрытием
 - [Архитектура и разбор по SOLID/GRASP](doc/architecture.md)
 - [Разработка: проверки, pre-commit, CI, расширение](doc/development.md)
 - [Известные пропуски и ограничения](doc/limitations.md)
+- [Оценка качества обезличивания](eval/README.md)
 
 Тесты содержат только синтетические данные.
 
