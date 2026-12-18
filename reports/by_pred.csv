@@ -63,10 +63,12 @@ pipeline,hard,ADDRESS,1,1.0,1.0
 pipeline,hard,DOCUMENT,1,0.0,0.0
 pipeline,hard,ID,4,1.0,1.0
 pipeline,hard,PER,12,0.9167,0.9167
+pipeline,hard,PHONE,1,1.0,1.0
 natasha,hard,PER,12,0.9167,0.9167
 regex,hard,ADDRESS,1,1.0,1.0
 regex,hard,DOCUMENT,1,0.0,0.0
 regex,hard,ID,4,1.0,1.0
+regex,hard,PHONE,1,1.0,1.0
 rubert-pii,hard,CREDIT_CARD,1,1.0,1.0
 rubert-pii,hard,FIRST_NAME,6,1.0,1.0
 rubert-pii,hard,HOUSE,1,1.0,1.0
