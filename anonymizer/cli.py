@@ -4,6 +4,7 @@
     python -m pip install natasha python-docx
 Запуск:
     python anonymize.py input output
+    python anonymize.py --rubert input output   # плюс модель rubert, см. requirements-rubert.txt
 input — файл или папка с исходниками; output — новая папка.
 Результат: пронумерованные TXT без исходных имён файлов и метаданных.
 Поддержка: TXT, MD, CSV, JSON (включая экспорт Telegram), JSONL, DOCX.
@@ -12,6 +13,7 @@ input — файл или папка с исходниками; output — но�
 """
 
 import argparse
+import functools
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -28,6 +30,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("input", type=Path, help="файл или папка")
     parser.add_argument("output", type=Path, help="новая папка для результатов")
+    parser.add_argument(
+        "--rubert",
+        action="store_true",
+        help="добавить модель rubert-base-pii-ner: меньше пропусков, медленнее в 10–20 раз; "
+        "нужен pip install -r requirements-rubert.txt",
+    )
     return parser
 
 
@@ -51,6 +59,8 @@ def main(
     files, skipped = collect_files(source, readers)
     if not files:
         parser.error("Нет поддерживаемых файлов.")
+    if args.rubert:
+        redactor_factory = functools.partial(build_redactor, rubert=True)
     try:
         redactor = redactor_factory()
         redact, audit = redactor.clean, redactor.audit

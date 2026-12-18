@@ -1,6 +1,3 @@
 # Зависимости только для оценки (eval/). В make check и CI не нужны.
---extra-index-url https://download.pytorch.org/whl/cpu
--r requirements.txt
+-r requirements-rubert.txt
 faker
-torch
-transformers
