@@ -2,7 +2,13 @@
 
 from collections.abc import Callable, Sequence
 
-from anonymizer.detectors import Detector, Ipv6Detector, NatashaDetector, RegexDetector
+from anonymizer.detectors import (
+    Detector,
+    Ipv6Detector,
+    NatashaDetector,
+    RegexDetector,
+    RubertDetector,
+)
 from anonymizer.spans import apply_spans, merge_spans
 
 Redact = Callable[[str], str]
@@ -21,6 +27,9 @@ class Redactor:
         return apply_spans(text, merge_spans(spans))
 
 
-def build_redactor() -> Redactor:
-    """Рабочая конфигурация: NER и регулярные выражения."""
-    return Redactor([NatashaDetector(), RegexDetector(), Ipv6Detector()])
+def build_redactor(rubert: bool = False) -> Redactor:
+    """Рабочая конфигурация: NER и регулярные выражения; rubert — дополнительно модель rubert."""
+    detectors: list[Detector] = [NatashaDetector(), RegexDetector(), Ipv6Detector()]
+    if rubert:
+        detectors.append(RubertDetector())
+    return Redactor(detectors)

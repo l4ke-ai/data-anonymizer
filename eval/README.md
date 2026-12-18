@@ -16,7 +16,7 @@ uv pip install --python .venv/bin/python --index-strategy unsafe-best-match -r r
 make eval
 ```
 
-`requirements-eval.txt` добавляет Faker, torch для CPU и transformers. Для `make check` и CI он
+`requirements-eval.txt` добавляет Faker и `requirements-rubert.txt` (torch для CPU и transformers). Для `make check` и CI он
 не нужен. Модель rubert (около 700 МБ) скачивается с Hugging Face при первом запуске.
 
 `make eval` запускает `python -m eval` с путями к данным по умолчанию (см. ниже). Другие пути:
@@ -53,7 +53,8 @@ DOCX с ПДн в колонтитулах и сноске собирается 
 | `pipeline` | `NatashaDetector` + `RegexDetector` + `Ipv6Detector`, тот же набор, что в `build_redactor()` |
 | `natasha` | только Natasha (абляция) |
 | `regex` | только регулярные выражения (абляция) |
-| `rubert-pii` | [`redmadrobot-rnd/rubert-base-pii-ner`](https://huggingface.co/redmadrobot-rnd/rubert-base-pii-ner), построчно на CPU |
+| `rubert-pii` | только `RubertDetector`: [`redmadrobot-rnd/rubert-base-pii-ner`](https://huggingface.co/redmadrobot-rnd/rubert-base-pii-ner), построчно на CPU |
+| `pipeline+rubert` | `pipeline` + `RubertDetector`, тот же набор, что в `build_redactor(rubert=True)` (флаг `--rubert`) |
 | `claude-opus-5-5` | верхняя планка: ответы на промпт из `eval/candidates.py`, читаются из `eval/cache/claude-opus-5-5.jsonl` |
 
 Метки кандидатов сопоставлены с метками эталона в одной таблице: `eval/labels.py`.
