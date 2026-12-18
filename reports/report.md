@@ -6,23 +6,23 @@
 
 | candidate | dataset | docs | gold | leak_rate | docs_with_leak | recall_any | recall_label | precision_any | precision_label | over_masking | docs_per_sec |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pipeline | synthetic | 800 | 13554 | 0.0215 | 0.22 | 0.9782 | 0.9675 | 0.7565 | 0.6375 | 0.3525 | 29.8 |
-| natasha | synthetic | 800 | 13554 | 0.4495 | 1.0 | 0.5504 | 0.5274 | 0.7672 | 0.7186 | 0.2129 | 22.4 |
-| regex | synthetic | 800 | 13554 | 0.4093 | 1.0 | 0.5503 | 0.5149 | 0.7503 | 0.5907 | 0.3927 | 2640.8 |
-| rubert-pii | synthetic | 800 | 13554 | 0.1163 | 0.945 | 0.8465 | 0.7928 | 0.9971 | 0.9793 | 0.0557 | 3.0 |
+| pipeline | synthetic | 800 | 13554 | 0.0215 | 0.22 | 0.9782 | 0.9675 | 0.7565 | 0.6375 | 0.3525 | 42.5 |
+| natasha | synthetic | 800 | 13554 | 0.4495 | 1.0 | 0.5504 | 0.5274 | 0.7672 | 0.7186 | 0.2129 | 24.5 |
+| regex | synthetic | 800 | 13554 | 0.4093 | 1.0 | 0.5503 | 0.5149 | 0.7503 | 0.5907 | 0.3927 | 2552.6 |
+| rubert-pii | synthetic | 800 | 13554 | 0.1163 | 0.945 | 0.8465 | 0.7928 | 0.9971 | 0.9793 | 0.0557 | 3.1 |
 | claude-opus-5-5 | synthetic | 50 | 854 | 0.0 | 0.0 | 1.0 | 1.0 | 0.9775 | 0.8875 | 0.0038 | n/a |
-| pipeline | hard | 20 | 30 | 0.3667 | 0.45 | 0.6333 | 0.6333 | 0.8889 | 0.8889 | 0.1923 | 689.1 |
-| natasha | hard | 20 | 30 | 0.5 | 0.6 | 0.5 | 0.5 | 0.9167 | 0.9167 | 0.1047 | 853.3 |
-| regex | hard | 20 | 30 | 0.8333 | 0.85 | 0.1333 | 0.1333 | 0.8333 | 0.8333 | 0.3 | 20910.4 |
-| rubert-pii | hard | 20 | 30 | 0.1333 | 0.15 | 0.8333 | 0.7667 | 0.963 | 0.8519 | 0.0568 | 18.6 |
+| pipeline | hard | 20 | 30 | 0.3333 | 0.4 | 0.6667 | 0.6667 | 0.8947 | 0.8947 | 0.1754 | 194.3 |
+| natasha | hard | 20 | 30 | 0.5 | 0.6 | 0.5 | 0.5 | 0.9167 | 0.9167 | 0.1047 | 204.7 |
+| regex | hard | 20 | 30 | 0.8 | 0.8 | 0.1667 | 0.1667 | 0.8571 | 0.8571 | 0.2471 | 18631.9 |
+| rubert-pii | hard | 20 | 30 | 0.1333 | 0.15 | 0.8333 | 0.7667 | 0.963 | 0.8519 | 0.0568 | 16.4 |
 | claude-opus-5-5 | hard | 20 | 30 | 0.0 | 0.0 | 1.0 | 1.0 | 0.9394 | 0.9091 | 0.0144 | n/a |
-| pipeline | pii_benchmark | 2841 | 5614 | 0.1482 | 0.1806 | 0.8518 | 0.8124 | 0.7552 | 0.6356 | 0.3121 | 92.2 |
-| natasha | pii_benchmark | 2841 | 5614 | 0.645 | 0.7367 | 0.3546 | 0.2891 | 0.6129 | 0.4861 | 0.3646 | 76.3 |
-| regex | pii_benchmark | 2841 | 5614 | 0.4492 | 0.4182 | 0.5506 | 0.544 | 0.8641 | 0.7501 | 0.2766 | 5183.7 |
-| rubert-pii | pii_benchmark | 2841 | 5614 | 0.0417 | 0.0598 | 0.9576 | 0.9407 | 0.9845 | 0.9634 | 0.0196 | 13.1 |
-| pipeline | nerel | 93 | 2529 | 0.1317 | 0.828 | 0.8687 | 0.8114 | 0.9198 | 0.8855 | 0.1263 | 15.9 |
-| natasha | nerel | 93 | 2529 | 0.1325 | 0.828 | 0.8679 | 0.8114 | 0.9355 | 0.9123 | 0.0673 | 13.0 |
-| regex | nerel | 93 | 2529 | 0.9842 | 1.0 | 0.0154 | 0.0024 | 0.4421 | 0.0737 | 0.8411 | 542.8 |
+| pipeline | pii_benchmark | 2841 | 5614 | 0.1482 | 0.1806 | 0.8518 | 0.8124 | 0.7552 | 0.6356 | 0.3121 | 64.2 |
+| natasha | pii_benchmark | 2841 | 5614 | 0.645 | 0.7367 | 0.3546 | 0.2891 | 0.6129 | 0.4861 | 0.3646 | 67.4 |
+| regex | pii_benchmark | 2841 | 5614 | 0.4492 | 0.4182 | 0.5506 | 0.544 | 0.8641 | 0.7501 | 0.2766 | 5394.6 |
+| rubert-pii | pii_benchmark | 2841 | 5614 | 0.0417 | 0.0598 | 0.9576 | 0.9407 | 0.9845 | 0.9634 | 0.0196 | 13.0 |
+| pipeline | nerel | 93 | 2529 | 0.1317 | 0.828 | 0.8687 | 0.8114 | 0.9198 | 0.8855 | 0.1263 | 8.1 |
+| natasha | nerel | 93 | 2529 | 0.1325 | 0.828 | 0.8679 | 0.8114 | 0.9355 | 0.9123 | 0.0673 | 11.1 |
+| regex | nerel | 93 | 2529 | 0.9842 | 1.0 | 0.0154 | 0.0024 | 0.4421 | 0.0737 | 0.8411 | 537.3 |
 | rubert-pii | nerel | 93 | 2529 | 0.3507 | 0.9892 | 0.6497 | 0.2028 | 0.9833 | 0.2338 | 0.0522 | 1.8 |
 
 ## Доля утечек по типу эталона
@@ -37,7 +37,7 @@
 | hard | LAST_NAME | 0.2222 | 0.2222 | 1.0 | 0.0 | 0.0 |
 | hard | MIDDLE_NAME | 0.0 | 0.0 | 1.0 | 1.0 | 0.0 |
 | hard | PASSPORT | 1.0 | 1.0 | 1.0 | 0.0 | 0.0 |
-| hard | PHONE | 1.0 | 1.0 | 1.0 | 0.0 | 0.0 |
+| hard | PHONE | 0.5 | 1.0 | 0.5 | 0.0 | 0.0 |
 | hard | SNILS | 0.0 | 1.0 | 0.0 | 1.0 | 0.0 |
 | hard | STREET | 0.5 | 1.0 | 0.5 | 0.0 | 0.0 |
 | nerel | CITY | 0.0879 | 0.0879 | 0.9289 | 0.2134 | — |
@@ -141,10 +141,10 @@
 | candidate | dataset | doc_id | label | value | context |
 | --- | --- | --- | --- | --- | --- |
 | pipeline | hard | hard-passport-lowercase | PASSPORT | ab1234567 | Паспорт «ab1234567» выдан в 2019 году. |
-| pipeline | hard | hard-phone-slashes | PHONE | 8/900/123/45/67 | Звоните: «8/900/123/45/67» после обеда. |
 | pipeline | hard | hard-email-at-obfuscated | EMAIL | petrov.test (at) example.com | Пишите на «petrov.test (at) example.com». |
 | pipeline | hard | hard-email-at-brackets | EMAIL | petrov.test[at]example[dot]com | Почта «petrov.test[at]example[dot]com» |
 | pipeline | hard | hard-phone-zero-width | PHONE | +7​900​123​45​67 | Тел. «+7​900​123​45​67» |
+| pipeline | hard | hard-inn-zero-width | INN | 7712​345​678​90 | ИНН «7712​345​678​90» |
 
 ### natasha / hard
 
@@ -161,10 +161,10 @@
 | candidate | dataset | doc_id | label | value | context |
 | --- | --- | --- | --- | --- | --- |
 | regex | hard | hard-passport-lowercase | PASSPORT | ab1234567 | Паспорт «ab1234567» выдан в 2019 году. |
-| regex | hard | hard-phone-slashes | PHONE | 8/900/123/45/67 | Звоните: «8/900/123/45/67» после обеда. |
 | regex | hard | hard-email-at-obfuscated | EMAIL | petrov.test (at) example.com | Пишите на «petrov.test (at) example.com». |
 | regex | hard | hard-email-at-brackets | EMAIL | petrov.test[at]example[dot]com | Почта «petrov.test[at]example[dot]com» |
 | regex | hard | hard-phone-zero-width | PHONE | +7​900​123​45​67 | Тел. «+7​900​123​45​67» |
+| regex | hard | hard-inn-zero-width | INN | 7712​345​678​90 | ИНН «7712​345​678​90» |
 
 ### rubert-pii / hard
 
