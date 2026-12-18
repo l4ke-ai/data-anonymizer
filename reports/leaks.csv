@@ -1,24 +1,24 @@
 candidate,dataset,doc_id,label,value,context
 pipeline,synthetic,synthetic-contract-0001,CITY,Аргаяш,"ДОГОВОР № 646/24 г. «Аргаяш» 02.11.2024 ООО «Альфа-Сервис», в ли"
-pipeline,synthetic,synthetic-contract-0001,PASSPORT,97 68,"Андреев Парамон Юльевич, паспорт серии «97 68» № 469788, именуемый в дальнейшем «Заказ"
-pipeline,synthetic,synthetic-contract-0006,PASSPORT,24 41,"и Голубев Кузьма Жанович, паспорт серии «24 41» № 064600, именуемый в дальнейшем «Заказ"
-pipeline,synthetic,synthetic-contract-0011,PASSPORT,55 69,"ева Октябрина Дмитриевна, паспорт серии «55 69» № 632792, именуемый в дальнейшем «Заказ"
 pipeline,synthetic,synthetic-form-0014,CITY,Шумиха,"2005 Место жительства: Еврейская АО, г. «Шумиха», алл. Кооперативная, д. 4/4, кв. 23 Тел"
-pipeline,synthetic,synthetic-contract-0016,PASSPORT,78 97,"рюков Епифан Ефстафьевич, паспорт серии «78 97» № 133115, именуемый в дальнейшем «Заказ"
 pipeline,synthetic,synthetic-telegram-0018,FIRST_NAME,Любим,"[27.12.2023 22:49] «Любим» Журавлев: Привет! Это Любим, мой номер"
 pipeline,synthetic,synthetic-telegram-0018,FIRST_NAME,Любим,"2023 22:49] Любим Журавлев: Привет! Это «Любим», мой номер 8 607 392 7319 [07.07.2022 0"
 pipeline,synthetic,synthetic-telegram-0018,FIRST_NAME,Любим,"Казачье, д. 4, кв. 8 [28.06.2022 16:30] «Любим» Журавлев: Пиши лучше в телегу @sofonsam"
 pipeline,synthetic,synthetic-telegram-0018,LAST_NAME,Журавлев,"[27.12.2023 22:49] Любим «Журавлев»: Привет! Это Любим, мой номер 8 607 392"
 pipeline,synthetic,synthetic-telegram-0018,LAST_NAME,Журавлев,"е, д. 4, кв. 8 [28.06.2022 16:30] Любим «Журавлев»: Пиши лучше в телегу @sofonsamolov или"
-pipeline,synthetic,synthetic-contract-0021,PASSPORT,95 85,"еляева Полина Николаевна, паспорт серии «95 85» № 190431, именуемый в дальнейшем «Заказ"
 pipeline,synthetic,synthetic-contract-0026,CITY,Псебай,"ДОГОВОР № 878/21 г. «Псебай» 27.08.2025 ООО «Вектор», в лице ген"
-pipeline,synthetic,synthetic-contract-0026,PASSPORT,86 40,"ифоров Игорь Гавриилович, паспорт серии «86 40» № 894874, именуемый в дальнейшем «Заказ"
 pipeline,synthetic,synthetic-form-0029,STREET,алл. 50 лет Октября,".01.1938 Место жительства: г. Кемерово, «алл. 50 лет Октября», д. 2, кв. 142 Телефон: +78818137852 Эл"
 pipeline,synthetic,synthetic-form-0029,HOUSE,2,"а: г. Кемерово, алл. 50 лет Октября, д. «2», кв. 142 Телефон: +78818137852 Эл. почт"
 pipeline,synthetic,synthetic-form-0029,APARTMENT,142,"емерово, алл. 50 лет Октября, д. 2, кв. «142» Телефон: +78818137852 Эл. почта: viktor"
 pipeline,synthetic,synthetic-contract-0031,CITY,Ряжск,"ДОГОВОР № 68/20 г. «Ряжск» 15.04.2024 ООО «Вектор», в лице ген"
-pipeline,synthetic,synthetic-contract-0031,PASSPORT,38 48,"улагин Мефодий Иосипович, паспорт серии «38 48» № 856810, именуемый в дальнейшем «Заказ"
-pipeline,synthetic,synthetic-contract-0036,PASSPORT,47 06,"Логинов Чеслав Борисович, паспорт серии «47 06» № 755485, именуемый в дальнейшем «Заказ"
+pipeline,synthetic,synthetic-form-0044,CITY,Тихвин,"Место жительства: Ямало-Ненецкий АО, г. «Тихвин», пр. Депутатский, д. 27, кв. 299 Телефо"
+pipeline,synthetic,synthetic-power_of_attorney-0057,LAST_NAME,Беляева,"ДОВЕРЕННОСТЬ Москва, 17.09.2022 Я, «Беляева» Ирина Валентиновна, 23.05.1918 года рож"
+pipeline,synthetic,synthetic-telegram-0058,REGION,Еврейская АО,"асильева: Паспорт 6034 236596, прописка «Еврейская АО», г. Ирбит, пр. Покровский, д. 6/5, кв."
+pipeline,synthetic,synthetic-form-0059,STREET,ш. 1 Мая,"001 Место жительства: г. Горно-Алтайск, «ш. 1 Мая», д. 23, кв. 205 Телефон: 8 (820) 540-49"
+pipeline,synthetic,synthetic-form-0059,HOUSE,23,"ельства: г. Горно-Алтайск, ш. 1 Мая, д. «23», кв. 205 Телефон: 8 (820) 540-49-15 Эл."
+pipeline,synthetic,synthetic-form-0059,APARTMENT,205,"г. Горно-Алтайск, ш. 1 Мая, д. 23, кв. «205» Телефон: 8 (820) 540-49-15 Эл. почта: d"
+pipeline,synthetic,synthetic-statement-0060,LAST_NAME,Шестаковой,Директору ООО «Северный путь» от «Шестаковой» Лидии Олеговны проживающего по адресу:
+pipeline,synthetic,synthetic-contract-0061,CITY,Артем,"ДОГОВОР № 504/22 г. «Артем» 12.06.2024 ООО «Ромашка», в лице ге"
 natasha,synthetic,synthetic-statement-0000,HOUSE,8/4,"о адресу: г. Кизилюрт, пер. Фадеева, д. «8/4» тел. +7 911 417 0753 ЗАЯВЛЕНИЕ Прошу"
 natasha,synthetic,synthetic-statement-0000,PHONE,+7 911 417 0753,"г. Кизилюрт, пер. Фадеева, д. 8/4 тел. «+7 911 417 0753» ЗАЯВЛЕНИЕ Прошу выдать мне справку о"
 natasha,synthetic,synthetic-statement-0000,PASSPORT,4556 815188,"выдать мне справку о членстве. Паспорт «4556 815188», выдан 03.06.2023. Ответ прошу направит"
@@ -51,7 +51,6 @@ regex,synthetic,synthetic-contract-0001,LAST_NAME,Андреев,"ерально
 regex,synthetic,synthetic-contract-0001,LAST_NAME,Андреев,"m, тел. +70029787534 Заказчик ________ «Андреев» П.Ю."
 regex,synthetic,synthetic-contract-0001,FIRST_NAME,Парамон,"о директора, с одной стороны, и Андреев «Парамон» Юльевич, паспорт серии 97 68 № 469788,"
 regex,synthetic,synthetic-contract-0001,MIDDLE_NAME,Юльевич,"ора, с одной стороны, и Андреев Парамон «Юльевич», паспорт серии 97 68 № 469788, именуемы"
-regex,synthetic,synthetic-contract-0001,PASSPORT,97 68,"Андреев Парамон Юльевич, паспорт серии «97 68» № 469788, именуемый в дальнейшем «Заказ"
 regex,synthetic,synthetic-contract-0001,MIDDLE_NAME,Ю.,0029787534 Заказчик ________ Андреев П.«Ю.»
 regex,synthetic,synthetic-power_of_attorney-0002,CITY,Усть-Ордынский,"ДОВЕРЕННОСТЬ «Усть-Ордынский», 12.04.2025 Я, Шубина Пелагея Рубеновн"
 regex,synthetic,synthetic-power_of_attorney-0002,LAST_NAME,Шубина,"ЕННОСТЬ Усть-Ордынский, 12.04.2025 Я, «Шубина» Пелагея Рубеновна, 04.04.1914 года рожд"
@@ -59,6 +58,7 @@ regex,synthetic,synthetic-power_of_attorney-0002,FIRST_NAME,Пелагея,"Ус
 regex,synthetic,synthetic-power_of_attorney-0002,MIDDLE_NAME,Рубеновна,"рдынский, 12.04.2025 Я, Шубина Пелагея «Рубеновна», 04.04.1914 года рождения, паспорт 5717"
 regex,synthetic,synthetic-power_of_attorney-0002,LAST_NAME,Панфиловой,: 8 270 107 98 19. Доверенность выдана «Панфиловой» П.О. сроком на один год.
 regex,synthetic,synthetic-power_of_attorney-0002,MIDDLE_NAME,О.,8 19. Доверенность выдана Панфиловой П.«О.» сроком на один год.
+regex,synthetic,synthetic-telegram-0003,FIRST_NAME,Евпраксия,[24.09.2022 12:29] «Евпраксия» Евсеева: Пиши лучше в телегу @karp_2008
 rubert-pii,synthetic,synthetic-statement-0000,MIDDLE_NAME,С.,055761698). 14.06.2024 ________ / Л.«С.» Ковалева
 rubert-pii,synthetic,synthetic-contract-0001,INN,836573224669,"д. 9, кв. 57. Реквизиты Заказчика: ИНН «836573224669», e-mail oleg1994@hotmail.com, тел. +700"
 rubert-pii,synthetic,synthetic-contract-0001,MIDDLE_NAME,Ю.,0029787534 Заказчик ________ Андреев П.«Ю.»
@@ -131,12 +131,8 @@ rubert-pii,hard,hard-initials-before,FIRST_NAME,И.,«И.» П. Соколов �
 rubert-pii,hard,hard-initials-before,MIDDLE_NAME,П.,И. «П.» Соколов против.
 rubert-pii,hard,hard-snils-no-separators,SNILS,12345678901,снилс «12345678901»
 pipeline,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
-pipeline,pii_benchmark,pii-benchmark-0006,DRIVER_LICENSE,77 14,"анных данные моего удостоверения: серия «77 14», номер 345678. Это позволит нам коррект"
-pipeline,pii_benchmark,pii-benchmark-0009,PASSPORT,7518,"лите страницам с личными данными: серия «7518», номер 492137. Документ должен быть дей"
 pipeline,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
-pipeline,pii_benchmark,pii-benchmark-0011,PASSPORT,7810,"рия II - КЗ номер 765432, паспорт серия «7810» номер 112233."
 pipeline,pii_benchmark,pii-benchmark-0019,INN,7711,В выписке написали ИНН «7711» пробел 222 333 44.
-pipeline,pii_benchmark,pii-benchmark-0021,BIRTH_CERTIFICATE,III - АГ,"казано: свидетельство о рождении, серия «III - АГ», номер 112233."
 pipeline,pii_benchmark,pii-benchmark-0026,LAST_NAME,Сысоева,«Сысоева» Priscilla Леонтьевич Отдел кадров Зелен
 pipeline,pii_benchmark,pii-benchmark-0026,FIRST_NAME,Priscilla,Сысоева «Priscilla» Леонтьевич Отдел кадров Зеленодольск +8
 pipeline,pii_benchmark,pii-benchmark-0026,MIDDLE_NAME,Леонтьевич,Сысоева Priscilla «Леонтьевич» Отдел кадров Зеленодольск +81 96 2008 6
@@ -145,11 +141,15 @@ pipeline,pii_benchmark,pii-benchmark-0028,FIRST_NAME,Данил,Заявител
 pipeline,pii_benchmark,pii-benchmark-0028,MIDDLE_NAME,Маратович,тель | Район | Телефон | | Ефимов Данил «Маратович» | Василеостровский район | 8-985-157-68
 pipeline,pii_benchmark,pii-benchmark-0029,SNILS,семь восемь девять - два три семь - три три два шесть ноль,"анные: тип документа — СНИЛС, значение: «семь восемь девять - два три семь - три три два шесть ноль» Подскажите, пожалуйста, какие документы"
 pipeline,pii_benchmark,pii-benchmark-0032,STREET,ул . Жуковского,Вход с торца здания на «ул . Жуковского»
-pipeline,pii_benchmark,pii-benchmark-0036,BIRTH_CERTIFICATE,IV - ОМ,копию свидетельства о рождении с серией «IV - ОМ» и номером 001234?
 pipeline,pii_benchmark,pii-benchmark-0037,CITY,hIgh mEadow,"onship with place. In the settlement of «hIgh mEadow», three different signposts disagree: “"
 pipeline,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"
 pipeline,pii_benchmark,pii-benchmark-0037,CITY,HiGH MedDOw,"nt signposts disagree: “ Hig Medow, ” “ «HiGH MedDOw», ” and the supposedly correct “High Mea"
 pipeline,pii_benchmark,pii-benchmark-0037,REGION,ВОЛОГОДСКАЯ,"nd the supposedly correct “High Meadow, «ВОЛОГОДСКАЯ» 95631. ” An elder with a cracked phone"
+pipeline,pii_benchmark,pii-benchmark-0037,STREET,Mountain Rd,"remain, and so does a ghost address “63 «Mountain Rd», ” which city records insist never exis"
+pipeline,pii_benchmark,pii-benchmark-0045,IP_ADDRESS,f54a:d0a2:e874:66d7:ad66:a1be:9367:6a02,Логин: elena@pochta.ru Source:«f54a:d0a2:e874:66d7:ad66:a1be:9367:6a02».
+pipeline,pii_benchmark,pii-benchmark-0046,PHONE,+,77 14 номер 987654. Контактный телефон «+» 7 ( 916 ) 123 - 45 - 67. Заказ № 555 -
+pipeline,pii_benchmark,pii-benchmark-0048,DISTRICT,ТУГУРО-ЧУМИКАНСКОМУ району,Административно относится к «ТУГУРО-ЧУМИКАНСКОМУ району» Хабаровского края.
+pipeline,pii_benchmark,pii-benchmark-0053,LAST_NAME,Cromwell,"нести в договор данные нового водителя: «Cromwell» Langford Чернецкий Лев Вениаминович, да"
 natasha,pii_benchmark,pii-benchmark-0000,HOUSE,"дом 10, офис 15","онт и Обслуживание » УЛ. РОКОССОВСКОГО, «дом 10, офис 15», ВОЛЬСК, 191023, Танзания ТЕЛ. : +7 ( 8"
 natasha,pii_benchmark,pii-benchmark-0000,PHONE,+7 ( 812 ) 987 6543,"фис 15, ВОЛЬСК, 191023, Танзания ТЕЛ. : «+7 ( 812 ) 987 6543», www.REMONT-I-OBSLUZHIVANIE.RU"
 natasha,pii_benchmark,pii-benchmark-0000,URL,www.REMONT-I-OBSLUZHIVANIE.RU,"3, Танзания ТЕЛ. : +7 ( 812 ) 987 6543, «www.REMONT-I-OBSLUZHIVANIE.RU»"
@@ -174,22 +174,22 @@ regex,pii_benchmark,pii-benchmark-0001,REGION,Курганской област�
 regex,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
 regex,pii_benchmark,pii-benchmark-0006,FIRST_NAME,Елисей,"Уважаемый «Елисей» Леонтьевич, согласно нашим договореннос"
 regex,pii_benchmark,pii-benchmark-0006,MIDDLE_NAME,Леонтьевич,"Уважаемый Елисей «Леонтьевич», согласно нашим договоренностям, прошу"
-regex,pii_benchmark,pii-benchmark-0006,DRIVER_LICENSE,77 14,"анных данные моего удостоверения: серия «77 14», номер 345678. Это позволит нам коррект"
 regex,pii_benchmark,pii-benchmark-0007,REGION,Белгородская обл,Связаться с филиалом в «Белгородская обл». можно по 8-998-237-66-62.
 regex,pii_benchmark,pii-benchmark-0008,REGION,Ненецком крае,Переехал из «Ненецком крае» в Забайкальском крае.
 regex,pii_benchmark,pii-benchmark-0008,REGION,Забайкальском крае,Переехал из Ненецком крае в «Забайкальском крае».
-regex,pii_benchmark,pii-benchmark-0009,PASSPORT,7518,"лите страницам с личными данными: серия «7518», номер 492137. Документ должен быть дей"
 regex,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
 regex,pii_benchmark,pii-benchmark-0011,LAST_NAME,Стрельцов,"рассмотрению заявлений. Присутствовали: «Стрельцов» И. И. , Зубарева М. В. Рассмотрены доку"
 regex,pii_benchmark,pii-benchmark-0011,LAST_NAME,Зубарева,"ений. Присутствовали: Стрельцов И. И. , «Зубарева» М. В. Рассмотрены документы: свидетельс"
-regex,pii_benchmark,pii-benchmark-0011,BIRTH_CERTIFICATE,II - КЗ,"кументы: свидетельство о рождении серия «II - КЗ» номер 765432, паспорт серия 7810 номер"
-regex,pii_benchmark,pii-benchmark-0011,PASSPORT,7810,"рия II - КЗ номер 765432, паспорт серия «7810» номер 112233."
 regex,pii_benchmark,pii-benchmark-0013,REGION,Курганской области,«Курганской области» и Адыгее объединяют усилия .
 regex,pii_benchmark,pii-benchmark-0013,REGION,Адыгее,Курганской области и «Адыгее» объединяют усилия .
 regex,pii_benchmark,pii-benchmark-0015,LAST_NAME,Чернышовой,"серия свидетельства о рождении малышки «Чернышовой» Власты — I - МЮ, а номер — 012345. Это"
 regex,pii_benchmark,pii-benchmark-0015,FIRST_NAME,Власты,"етельства о рождении малышки Чернышовой «Власты» — I - МЮ, а номер — 012345. Это необход"
 regex,pii_benchmark,pii-benchmark-0015,BIRTH_CERTIFICATE,I - МЮ,"о рождении малышки Чернышовой Власты — «I - МЮ», а номер — 012345. Это необходимо для о"
 regex,pii_benchmark,pii-benchmark-0017,MIDDLE_NAME,Вениаминович,"— «Вениаминович», ты сделал документ?"
+regex,pii_benchmark,pii-benchmark-0018,FIRST_NAME,Евгений,"«Евгений» Сергеевич, вот номер 861-296-11-12"
+regex,pii_benchmark,pii-benchmark-0018,MIDDLE_NAME,Сергеевич,"Евгений «Сергеевич», вот номер 861-296-11-12"
+regex,pii_benchmark,pii-benchmark-0019,INN,7711,В выписке написали ИНН «7711» пробел 222 333 44.
+regex,pii_benchmark,pii-benchmark-0020,COUNTRY,Люксембург,Сравни «Люксембург» и Боливия по уровню жизни.
 rubert-pii,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
 rubert-pii,pii_benchmark,pii-benchmark-0029,SNILS,семь восемь девять - два три семь - три три два шесть ноль,"анные: тип документа — СНИЛС, значение: «семь восемь девять - два три семь - три три два шесть ноль» Подскажите, пожалуйста, какие документы"
 rubert-pii,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"

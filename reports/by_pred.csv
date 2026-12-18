@@ -3,6 +3,7 @@ pipeline,synthetic,ADDRESS,1101,1.0,1.0
 pipeline,synthetic,CASE,160,0.0,0.0
 pipeline,synthetic,DATE,1691,0.1892,0.1892
 pipeline,synthetic,DOB,160,1.0,1.0
+pipeline,synthetic,DOCUMENT,160,1.0,1.0
 pipeline,synthetic,EMAIL,604,1.0,1.0
 pipeline,synthetic,ID,3338,0.781,0.5048
 pipeline,synthetic,LOC,1295,0.8764,0.8378
@@ -18,6 +19,7 @@ regex,synthetic,ADDRESS,1101,1.0,1.0
 regex,synthetic,CASE,160,0.0,0.0
 regex,synthetic,DATE,1691,0.1892,0.1892
 regex,synthetic,DOB,160,1.0,1.0
+regex,synthetic,DOCUMENT,160,1.0,1.0
 regex,synthetic,EMAIL,604,1.0,1.0
 regex,synthetic,ID,3338,0.781,0.5048
 regex,synthetic,NAME,480,1.0,1.0
@@ -91,7 +93,7 @@ pipeline,pii_benchmark,ADDRESS,132,1.0,0.9773
 pipeline,pii_benchmark,CASE,20,0.0,0.0
 pipeline,pii_benchmark,DATE,169,0.2012,0.0
 pipeline,pii_benchmark,DOB,12,0.4167,0.0
-pipeline,pii_benchmark,DOCUMENT,96,0.9688,0.9583
+pipeline,pii_benchmark,DOCUMENT,555,0.9802,0.9784
 pipeline,pii_benchmark,EMAIL,124,1.0,1.0
 pipeline,pii_benchmark,ID,2036,0.8409,0.7417
 pipeline,pii_benchmark,IP,196,0.9745,0.7755
@@ -108,7 +110,7 @@ regex,pii_benchmark,ADDRESS,132,1.0,0.9773
 regex,pii_benchmark,CASE,20,0.0,0.0
 regex,pii_benchmark,DATE,169,0.2012,0.0
 regex,pii_benchmark,DOB,12,0.4167,0.0
-regex,pii_benchmark,DOCUMENT,96,0.9688,0.9583
+regex,pii_benchmark,DOCUMENT,555,0.9802,0.9784
 regex,pii_benchmark,EMAIL,124,1.0,1.0
 regex,pii_benchmark,ID,2036,0.8409,0.7417
 regex,pii_benchmark,IP,196,0.9745,0.7755
