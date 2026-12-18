@@ -5,11 +5,7 @@
 **Убирает персональные данные из документов и переписок перед тем, как их кому-то передать.**
 Работает на вашем компьютере, документы никуда не отправляются.
 
-[![Tests](https://github.com/l4ke-ai/data-anonymizer/actions/workflows/tests.yml/badge.svg)](https://github.com/l4ke-ai/data-anonymizer/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/python-3.10–3.12-3776AB?logo=python&logoColor=white)
-![Ruff](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)
-![mypy](https://img.shields.io/badge/types-mypy%20strict-2A6DB2)
-![Offline](https://img.shields.io/badge/работает-офлайн-16A34A)
+[![Tests](https://github.com/l4ke-ai/data-anonymizer/actions/workflows/tests.yml/badge.svg)](https://github.com/l4ke-ai/data-anonymizer/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB?logo=python&logoColor=white) ![Ruff](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black) ![mypy](https://img.shields.io/badge/types-mypy%20strict-2A6DB2) ![Offline](https://img.shields.io/badge/%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82-%D0%BE%D1%84%D0%BB%D0%B0%D0%B9%D0%BD-16A34A)
 
 </div>
 
