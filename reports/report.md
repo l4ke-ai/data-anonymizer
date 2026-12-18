@@ -6,24 +6,24 @@
 
 | candidate | dataset | docs | gold | leak_rate | docs_with_leak | recall_any | recall_label | precision_any | precision_label | over_masking | docs_per_sec |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pipeline | synthetic | 800 | 13554 | 0.0333 | 0.34 | 0.9664 | 0.9557 | 0.7438 | 0.5923 | 0.3507 | 38.0 |
-| natasha | synthetic | 800 | 13554 | 0.4495 | 1.0 | 0.5503 | 0.5273 | 0.7961 | 0.7457 | 0.2128 | 49.7 |
-| regex | synthetic | 800 | 13554 | 0.4211 | 1.0 | 0.5385 | 0.5031 | 0.7163 | 0.5115 | 0.3907 | 3006.5 |
-| rubert-pii | synthetic | 800 | 13554 | 0.1163 | 0.945 | 0.8465 | 0.7928 | 0.9971 | 0.9793 | 0.0557 | 3.0 |
+| pipeline | synthetic | 800 | 13554 | 0.0215 | 0.22 | 0.9782 | 0.9675 | 0.7463 | 0.5963 | 0.3525 | 62.8 |
+| natasha | synthetic | 800 | 13554 | 0.4495 | 1.0 | 0.5503 | 0.5273 | 0.7961 | 0.7457 | 0.2128 | 51.7 |
+| regex | synthetic | 800 | 13554 | 0.4093 | 1.0 | 0.5503 | 0.5149 | 0.7205 | 0.5188 | 0.3927 | 2837.1 |
+| rubert-pii | synthetic | 800 | 13554 | 0.1163 | 0.945 | 0.8465 | 0.7928 | 0.9971 | 0.9793 | 0.0557 | 3.2 |
 | claude-opus-5-5 | synthetic | 50 | 854 | 0.0 | 0.0 | 1.0 | 1.0 | 0.9775 | 0.8875 | 0.0038 | n/a |
-| pipeline | hard | 20 | 30 | 0.3667 | 0.45 | 0.6333 | 0.6333 | 0.8824 | 0.7647 | 0.1923 | 680.5 |
-| natasha | hard | 20 | 30 | 0.5 | 0.6 | 0.5 | 0.5 | 0.9091 | 0.9091 | 0.1047 | 972.7 |
-| regex | hard | 20 | 30 | 0.8333 | 0.85 | 0.1333 | 0.1333 | 0.8333 | 0.5 | 0.3 | 22483.3 |
-| rubert-pii | hard | 20 | 30 | 0.1333 | 0.15 | 0.8333 | 0.7667 | 0.963 | 0.8519 | 0.0568 | 17.7 |
+| pipeline | hard | 20 | 30 | 0.3667 | 0.45 | 0.6333 | 0.6333 | 0.8824 | 0.7647 | 0.1923 | 856.6 |
+| natasha | hard | 20 | 30 | 0.5 | 0.6 | 0.5 | 0.5 | 0.9091 | 0.9091 | 0.1047 | 929.4 |
+| regex | hard | 20 | 30 | 0.8333 | 0.85 | 0.1333 | 0.1333 | 0.8333 | 0.5 | 0.3 | 21566.1 |
+| rubert-pii | hard | 20 | 30 | 0.1333 | 0.15 | 0.8333 | 0.7667 | 0.963 | 0.8519 | 0.0568 | 17.1 |
 | claude-opus-5-5 | hard | 20 | 30 | 0.0 | 0.0 | 1.0 | 1.0 | 0.9394 | 0.9091 | 0.0144 | n/a |
-| pipeline | pii_benchmark | 2841 | 5614 | 0.2442 | 0.3178 | 0.7556 | 0.6952 | 0.7681 | 0.5506 | 0.2909 | 121.3 |
-| natasha | pii_benchmark | 2841 | 5614 | 0.6673 | 0.7455 | 0.3322 | 0.2734 | 0.6602 | 0.5348 | 0.339 | 201.2 |
-| regex | pii_benchmark | 2841 | 5614 | 0.547 | 0.5364 | 0.4528 | 0.4407 | 0.8261 | 0.5592 | 0.2585 | 6295.1 |
+| pipeline | pii_benchmark | 2841 | 5614 | 0.179 | 0.1992 | 0.8208 | 0.7732 | 0.7822 | 0.5791 | 0.3104 | 117.3 |
+| natasha | pii_benchmark | 2841 | 5614 | 0.6673 | 0.7455 | 0.3322 | 0.2734 | 0.6602 | 0.5348 | 0.339 | 125.2 |
+| regex | pii_benchmark | 2841 | 5614 | 0.4694 | 0.4224 | 0.5305 | 0.5187 | 0.8414 | 0.6006 | 0.2897 | 6165.8 |
 | rubert-pii | pii_benchmark | 2841 | 5614 | 0.0417 | 0.0598 | 0.9576 | 0.9407 | 0.9845 | 0.9634 | 0.0196 | 12.7 |
-| pipeline | nerel | 93 | 2529 | 0.1325 | 0.828 | 0.8679 | 0.8086 | 0.9171 | 0.8804 | 0.1255 | 22.2 |
-| natasha | nerel | 93 | 2529 | 0.1336 | 0.828 | 0.8667 | 0.8086 | 0.9385 | 0.9167 | 0.0662 | 19.9 |
-| regex | nerel | 93 | 2529 | 0.9842 | 1.0 | 0.0154 | 0.0024 | 0.4421 | 0.0737 | 0.8411 | 641.8 |
-| rubert-pii | nerel | 93 | 2529 | 0.3507 | 0.9892 | 0.6497 | 0.2028 | 0.9833 | 0.2338 | 0.0522 | 1.8 |
+| pipeline | nerel | 93 | 2529 | 0.1325 | 0.828 | 0.8679 | 0.8086 | 0.9171 | 0.8804 | 0.1255 | 5.8 |
+| natasha | nerel | 93 | 2529 | 0.1336 | 0.828 | 0.8667 | 0.8086 | 0.9385 | 0.9167 | 0.0662 | 5.4 |
+| regex | nerel | 93 | 2529 | 0.9842 | 1.0 | 0.0154 | 0.0024 | 0.4421 | 0.0737 | 0.8411 | 565.5 |
+| rubert-pii | nerel | 93 | 2529 | 0.3507 | 0.9892 | 0.6497 | 0.2028 | 0.9833 | 0.2338 | 0.0522 | 1.7 |
 
 ## Доля утечек по типу эталона
 
@@ -47,12 +47,12 @@
 | nerel | ORGANIZATION | 0.1778 | 0.1778 | 0.9926 | 0.8207 | — |
 | nerel | PERSON | 0.0624 | 0.0635 | 0.9917 | 0.0843 | — |
 | nerel | STATE_OR_PROVINCE | 0.0625 | 0.0625 | 0.9732 | 0.1071 | — |
-| pii_benchmark | BIRTH_CERTIFICATE | 0.2933 | 0.8387 | 0.4311 | 0.0059 | — |
+| pii_benchmark | BIRTH_CERTIFICATE | 0.0821 | 0.8387 | 0.0968 | 0.0059 | — |
 | pii_benchmark | CITY | 0.2596 | 0.2743 | 0.8732 | 0.0501 | — |
 | pii_benchmark | COUNTRY | 0.1364 | 0.1405 | 0.9752 | 0.0413 | — |
 | pii_benchmark | CREDIT_CARD | 0.0788 | 1.0 | 0.0788 | 0.0099 | — |
 | pii_benchmark | DISTRICT | 0.1366 | 0.1366 | 0.9752 | 0.0186 | — |
-| pii_benchmark | DRIVER_LICENSE | 0.434 | 1.0 | 0.434 | 0.0539 | — |
+| pii_benchmark | DRIVER_LICENSE | 0.1779 | 1.0 | 0.1779 | 0.0539 | — |
 | pii_benchmark | EMAIL | 0.4751 | 0.9683 | 0.4932 | 0.0 | — |
 | pii_benchmark | FIRST_NAME | 0.2926 | 0.3006 | 0.9739 | 0.0561 | — |
 | pii_benchmark | HOUSE | 0.2761 | 0.9632 | 0.2945 | 0.0184 | — |
@@ -60,9 +60,9 @@
 | pii_benchmark | IP_ADDRESS | 0.0194 | 0.9935 | 0.0194 | 0.1484 | — |
 | pii_benchmark | LAST_NAME | 0.3173 | 0.3239 | 0.9694 | 0.081 | — |
 | pii_benchmark | MIDDLE_NAME | 0.1494 | 0.1591 | 0.9578 | 0.0 | — |
-| pii_benchmark | MILITARY_ID | 0.2482 | 0.7878 | 0.4137 | 0.0 | — |
+| pii_benchmark | MILITARY_ID | 0.054 | 0.7878 | 0.1187 | 0.0 | — |
 | pii_benchmark | OMS | 0.0765 | 0.9941 | 0.0765 | 0.0529 | — |
-| pii_benchmark | PASSPORT | 0.3968 | 1.0 | 0.3968 | 0.0668 | — |
+| pii_benchmark | PASSPORT | 0.1032 | 1.0 | 0.1032 | 0.0668 | — |
 | pii_benchmark | PHONE | 0.0405 | 0.9884 | 0.0462 | 0.0 | — |
 | pii_benchmark | REGION | 0.1761 | 0.1818 | 0.9716 | 0.0511 | — |
 | pii_benchmark | SNILS | 0.1435 | 1.0 | 0.1435 | 0.0628 | — |
@@ -79,7 +79,7 @@
 | synthetic | LAST_NAME | 0.0272 | 0.0277 | 0.8499 | 0.0 | 0.0 |
 | synthetic | MIDDLE_NAME | 0.0103 | 0.0109 | 0.7344 | 0.2726 | 0.0 |
 | synthetic | OMS | 0.0 | 1.0 | 0.0 | 0.35 | 0.0 |
-| synthetic | PASSPORT | 0.2089 | 1.0 | 0.2089 | 0.3695 | 0.0 |
+| synthetic | PASSPORT | 0.0 | 1.0 | 0.0 | 0.3695 | 0.0 |
 | synthetic | PHONE | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 |
 | synthetic | REGION | 0.0132 | 0.0132 | 0.3772 | 0.0 | 0.0 |
 | synthetic | SNILS | 0.0 | 1.0 | 0.0 | 0.4844 | 0.0 |
@@ -101,10 +101,10 @@
 | candidate | dataset | doc_id | label | value | context |
 | --- | --- | --- | --- | --- | --- |
 | pipeline | synthetic | synthetic-contract-0001 | CITY | Аргаяш | ДОГОВОР № 646/24 г. «Аргаяш» 02.11.2024 ООО «Альфа-Сервис», в ли |
-| pipeline | synthetic | synthetic-contract-0001 | PASSPORT | 97 68 | Андреев Парамон Юльевич, паспорт серии «97 68» № 469788, именуемый в дальнейшем «Заказ |
-| pipeline | synthetic | synthetic-contract-0006 | PASSPORT | 24 41 | и Голубев Кузьма Жанович, паспорт серии «24 41» № 064600, именуемый в дальнейшем «Заказ |
-| pipeline | synthetic | synthetic-contract-0011 | PASSPORT | 55 69 | ева Октябрина Дмитриевна, паспорт серии «55 69» № 632792, именуемый в дальнейшем «Заказ |
 | pipeline | synthetic | synthetic-form-0014 | CITY | Шумиха | 2005 Место жительства: Еврейская АО, г. «Шумиха», алл. Кооперативная, д. 4/4, кв. 23 Тел |
+| pipeline | synthetic | synthetic-telegram-0018 | FIRST_NAME | Любим | [27.12.2023 22:49] «Любим» Журавлев: Привет! Это Любим, мой номер |
+| pipeline | synthetic | synthetic-telegram-0018 | FIRST_NAME | Любим | 2023 22:49] Любим Журавлев: Привет! Это «Любим», мой номер 8 607 392 7319 [07.07.2022 0 |
+| pipeline | synthetic | synthetic-telegram-0018 | FIRST_NAME | Любим | Казачье, д. 4, кв. 8 [28.06.2022 16:30] «Любим» Журавлев: Пиши лучше в телегу @sofonsam |
 
 ### natasha / synthetic
 
@@ -180,10 +180,10 @@
 | candidate | dataset | doc_id | label | value | context |
 | --- | --- | --- | --- | --- | --- |
 | pipeline | pii_benchmark | pii-benchmark-0002 | BIRTH_CERTIFICATE | II | жно предъявить свидительство о рождении «II» - АВ 123456. |
-| pipeline | pii_benchmark | pii-benchmark-0006 | DRIVER_LICENSE | 77 14 | анных данные моего удостоверения: серия «77 14», номер 345678. Это позволит нам коррект |
-| pipeline | pii_benchmark | pii-benchmark-0009 | PASSPORT | 7518 | лите страницам с личными данными: серия «7518», номер 492137. Документ должен быть дей |
 | pipeline | pii_benchmark | pii-benchmark-0010 | DRIVER_LICENSE | восемь три три девять восемь семь восемь пять один девять | оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед |
-| pipeline | pii_benchmark | pii-benchmark-0011 | PASSPORT | 7810 | рия II - КЗ номер 765432, паспорт серия «7810» номер 112233. |
+| pipeline | pii_benchmark | pii-benchmark-0019 | INN | 7711 | В выписке написали ИНН «7711» пробел 222 333 44. |
+| pipeline | pii_benchmark | pii-benchmark-0026 | LAST_NAME | Сысоева | «Сысоева» Priscilla Леонтьевич Отдел кадров Зелен |
+| pipeline | pii_benchmark | pii-benchmark-0026 | FIRST_NAME | Priscilla | Сысоева «Priscilla» Леонтьевич Отдел кадров Зеленодольск +8 |
 
 ### natasha / pii_benchmark
 
@@ -203,7 +203,7 @@
 | regex | pii_benchmark | pii-benchmark-0002 | BIRTH_CERTIFICATE | II | жно предъявить свидительство о рождении «II» - АВ 123456. |
 | regex | pii_benchmark | pii-benchmark-0006 | FIRST_NAME | Елисей | Уважаемый «Елисей» Леонтьевич, согласно нашим договореннос |
 | regex | pii_benchmark | pii-benchmark-0006 | MIDDLE_NAME | Леонтьевич | Уважаемый Елисей «Леонтьевич», согласно нашим договоренностям, прошу |
-| regex | pii_benchmark | pii-benchmark-0006 | DRIVER_LICENSE | 77 14 | анных данные моего удостоверения: серия «77 14», номер 345678. Это позволит нам коррект |
+| regex | pii_benchmark | pii-benchmark-0007 | REGION | Белгородская обл | Связаться с филиалом в «Белгородская обл». можно по 8-998-237-66-62. |
 
 ### rubert-pii / pii_benchmark
 
