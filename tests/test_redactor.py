@@ -1,5 +1,7 @@
 import unittest
 
+from anonymizer.detectors.natasha_ner import title_odd_case
+from anonymizer.spans import Span, merge_spans
 from tests.fakes import offline_redactor
 
 
@@ -49,3 +51,34 @@ class RulesTests(unittest.TestCase):
         result = self.clean("ФИО: Иван Иванович Иванов")
         self.assertEqual(result, "[PII]")
         self.assertNotIn("Иван", result)
+
+
+class MergeSpansTests(unittest.TestCase):
+    def test_precise_label_wins_over_covered_id(self):
+        cases = [
+            ([Span(0, 8, "PHONE"), Span(1, 8, "ID")], [Span(0, 8, "PHONE")]),
+            ([Span(0, 5, "ID"), Span(0, 8, "PHONE")], [Span(0, 8, "PHONE")]),
+            ([Span(0, 5, "PHONE"), Span(2, 8, "ID")], [Span(0, 8, "PII")]),
+            ([Span(0, 5, "ID"), Span(2, 8, "PHONE")], [Span(0, 8, "PII")]),
+            ([Span(0, 5, "PER"), Span(3, 8, "PER")], [Span(0, 8, "PER")]),
+            ([Span(0, 5, "ID"), Span(1, 8, "PHONE")], [Span(0, 8, "PII")]),
+            ([Span(0, 5, "PER"), Span(3, 8, "LOC"), Span(4, 9, "ID")], [Span(0, 9, "PII")]),
+            ([Span(0, 5, "ID"), Span(3, 8, "ID"), Span(0, 8, "PHONE")], [Span(0, 8, "PHONE")]),
+        ]
+        for spans, expected in cases:
+            with self.subTest(spans=spans):
+                self.assertEqual(merge_spans(spans), expected)
+
+
+class OddCaseTests(unittest.TestCase):
+    def test_title_odd_case_keeps_length_and_normal_words(self):
+        cases = [
+            ("ФИО ИВАНОВ Пётр", "Фио Иванов Пётр"),
+            ("Тест КАлАШНИКоВ eaStWOoD", "Тест Калашников Eastwood"),
+            ("обычный текст, Москва, 2026 г.", "обычный текст, Москва, 2026 г."),
+            ("Я", "Я"),
+            ("ßX ПЕТРОВА", "ßX Петрова"),
+        ]
+        for source, expected in cases:
+            with self.subTest(source=source):
+                self.assertEqual(title_odd_case(source), expected)

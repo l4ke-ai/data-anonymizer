@@ -1,7 +1,10 @@
 """Регрессии на найденные пропуски. Только синтетические данные."""
 
+import re
+import time
 import unittest
 
+from anonymizer.detectors.patterns import PATTERNS
 from tests.fakes import offline_redactor
 
 NBSP = "\u00a0"
@@ -15,16 +18,33 @@ class LeakTests(unittest.TestCase):
     def test_secret_is_hidden_completely(self):
         cases = [
             ("Паспорт AB1234567", "Паспорт [DOCUMENT]"),
-            ("Паспорт N 12345678", "Паспорт [PII]"),
+            ("Паспорт N 12345678", "Паспорт [DOCUMENT]"),
             ("IBAN KZ86125KZT5004100100", "IBAN [IBAN]"),
             ("iban kz86125kzt5004100100", "iban [IBAN]"),
-            ("IBAN GB82 WEST 1234 5698 7654 32", "IBAN [PII]"),
-            (DASH.join(["тел. 8", "900", "123", "45", "67"]), "тел. [PII]"),
-            (NBSP.join(["карта 1234", "5678", "9012", "3456"]), "карта [PII]"),
+            ("IBAN GB82 WEST 1234 5698 7654 32", "IBAN [IBAN]"),
+            (DASH.join(["тел. 8", "900", "123", "45", "67"]), "тел. [PHONE]"),
+            (NBSP.join(["карта 1234", "5678", "9012", "3456"]), "карта [ID]"),
             ("IP 2001:db8::1", "IP [IP]"),
             ("IP:2001:db8::1.", "IP:[IP]."),
             ("шлюз fe80::1ff:fe23:4567:890a, порт", "шлюз [IP], порт"),
-            ("ссылка tg://user?id=123456", "ссылка [PII]"),
+            ("ссылка tg://user?id=123456", "ссылка [URL]"),
+            ("Телефон: +7 900 123-45-67", "Телефон: [PHONE]"),
+            ("т. (495) 123-45-67", "т. [PHONE]"),
+            ("тел. + 7 ( 916 ) 123 - 45 - 67.", "тел. [PHONE]."),
+            ("СНИЛС: 123-456-789 00", "СНИЛС: [ID]"),
+            ("ИНН 771122233344", "ИНН [ID]"),
+            ("карта 4111.1111.1111.1111.", "карта [ID]."),
+            ("ИНН 77(11)222(333)44", "ИНН [ID]"),
+            ("почта ivan @ mail . ru", "почта [EMAIL]"),
+            ("почта Tk - shchebengrupp @ mail . ru", "почта [EMAIL]"),
+            ("почта ivan.petrov@gmail . com,", "почта [EMAIL],"),
+            ("почта тест@пример.рф", "почта [EMAIL]"),
+            ("почта ivan..petrov@mail.ru", "почта [EMAIL]"),
+            ("почта ivan.@mail.ru", "почта [PII]"),  # «@mail» ещё и TELEGRAM
+            ("почта ivan@mail..ru", "почта [EMAIL]"),
+            # Лишняя маскировка, а не утечка: см. doc/limitations.md.
+            ("СНИЛС: 812-345-678 90", "СНИЛС: [PHONE]"),
+            ("Привет. Иван @ mail.ru", "[EMAIL]"),
         ]
         for source, expected in cases:
             with self.subTest(source=source):
@@ -50,6 +70,13 @@ class LeakTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertNotIn(secret, self.clean(source))
 
+    def test_email_rule_is_fast_on_long_input(self):
+        email = re.compile(dict(PATTERNS)["EMAIL"])
+        started = time.monotonic()
+        for source in ("a-" * 20000 + "@ b", "a." * 20000 + "@b", "a @ " + "b." * 20000):
+            list(email.finditer(source))
+        self.assertLess(time.monotonic() - started, 1.0)
+
     def test_url_glued_to_previous_word(self):
         self.assertNotIn("example", self.clean("см123https://example.invalid/x"))
 
@@ -61,6 +88,8 @@ class LeakTests(unittest.TestCase):
             "серия из 5 книг и серия 12345",
             "std::vector и a::b()",
             "статья 12, пункт 3",
+            "напиши @ в чат . Потом",
+            "a@b . Потом",
             f"Москва{NBSP}{DASH} столица".replace("Москва", "Город"),
         ]
         for source in cases:
