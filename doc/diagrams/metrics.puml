@@ -1,0 +1,21 @@
+@startuml metrics
+!include style.iuml
+title Как считаются метрики на одном примере
+
+card "<b>Исходный текст</b>\nАнна Петрова живёт: ул. Ленина, д. 5" as src #E8F1FF
+card "<b>Эталон</b> (что должно быть скрыто)\n<color:#B91C1C>Анна Петрова</color> · <color:#B91C1C>Ленина</color> · <color:#B91C1C>5</color>" as gold #FFE4E6
+card "<b>Результат программы</b>\n[PER] живёт: [ADDRESS]" as out #DCFCE7
+
+src --> gold : разметка
+src --> out : обезличивание
+
+card "<b>Утечка</b>\nзначение эталона осталось в тексте?\nздесь 0 из 3" as leak #FFF4D6
+card "<b>Полнота</b>\nсколько эталонных фрагментов\nзадето маскировкой: 3 из 3" as rec #FFF4D6
+card "<b>Лишняя маскировка</b>\nдоля скрытых символов вне эталона:\n«ул. », «, д. » — служебные слова" as om #FFF4D6
+
+gold --> leak
+out --> leak
+gold --> rec
+out --> rec
+out --> om
+@enduml

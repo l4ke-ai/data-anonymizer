@@ -1,0 +1,17 @@
+@startuml eval
+!include style.iuml
+title Как устроен замер качества (""make eval"")
+left to right direction
+
+rectangle "<b>Наборы данных</b>\n\nsynthetic — 800 документов (Faker)\nhard — 20 сложных случаев\npii_benchmark — 2841 текст\nNEREL — 93 текста" as data #E8F1FF
+rectangle "<b>Кандидаты</b>\n\npipeline — рабочая сборка\nnatasha, regex — по отдельности\nrubert-pii — нейросеть" as cand #F0FDF4
+rectangle "<b>Claude Opus 5.5</b>\nверхняя планка,\nответы из кэша,\nреальные документы\nей не отправляются" as opus #EDE9FE
+rectangle "<b>Метрики</b>\n\nутечки\nполнота и точность\nлишняя маскировка\nскорость" as metr #FFF4D6
+rectangle "<b>reports/</b>\n\nsummary.csv\nby_gold.csv · by_pred.csv\nleaks.csv · report.md" as rep #FDF2F8
+
+data --> cand : все наборы
+data ..> opus : только synthetic и hard
+cand --> metr
+opus --> metr
+metr --> rep
+@enduml
