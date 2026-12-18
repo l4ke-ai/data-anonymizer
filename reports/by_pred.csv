@@ -1,5 +1,5 @@
 candidate,dataset,predicted_label,predicted,precision_any,precision_label
-pipeline,synthetic,ADDRESS,339,1.0,1.0
+pipeline,synthetic,ADDRESS,1101,1.0,1.0
 pipeline,synthetic,CASE,160,0.0,0.0
 pipeline,synthetic,DATE,1691,0.1892,0.1892
 pipeline,synthetic,DOB,160,1.0,1.0
@@ -14,7 +14,7 @@ pipeline,synthetic,TELEGRAM,124,1.0,1.0
 natasha,synthetic,LOC,1295,0.8764,0.8378
 natasha,synthetic,ORG,969,0.0093,0.0
 natasha,synthetic,PER,3288,0.9964,0.9291
-regex,synthetic,ADDRESS,339,1.0,1.0
+regex,synthetic,ADDRESS,1101,1.0,1.0
 regex,synthetic,CASE,160,0.0,0.0
 regex,synthetic,DATE,1691,0.1892,0.1892
 regex,synthetic,DOB,160,1.0,1.0
@@ -87,7 +87,7 @@ claude-opus-5-5,hard,PASSPORT,1,1.0,1.0
 claude-opus-5-5,hard,PHONE,2,1.0,1.0
 claude-opus-5-5,hard,SNILS,1,1.0,1.0
 claude-opus-5-5,hard,STREET,2,1.0,1.0
-pipeline,pii_benchmark,ADDRESS,111,1.0,0.982
+pipeline,pii_benchmark,ADDRESS,132,1.0,0.9773
 pipeline,pii_benchmark,CASE,20,0.0,0.0
 pipeline,pii_benchmark,DATE,169,0.2012,0.0
 pipeline,pii_benchmark,DOB,12,0.4167,0.0
@@ -104,7 +104,7 @@ pipeline,pii_benchmark,URL,148,1.0,1.0
 natasha,pii_benchmark,LOC,804,0.9129,0.903
 natasha,pii_benchmark,ORG,867,0.2941,0.0
 natasha,pii_benchmark,PER,601,0.8502,0.8136
-regex,pii_benchmark,ADDRESS,111,1.0,0.982
+regex,pii_benchmark,ADDRESS,132,1.0,0.9773
 regex,pii_benchmark,CASE,20,0.0,0.0
 regex,pii_benchmark,DATE,169,0.2012,0.0
 regex,pii_benchmark,DOB,12,0.4167,0.0
@@ -136,7 +136,7 @@ rubert-pii,pii_benchmark,REGION,178,0.9663,0.9101
 rubert-pii,pii_benchmark,SNILS,196,0.9949,0.9847
 rubert-pii,pii_benchmark,STREET,176,0.9659,0.9545
 rubert-pii,pii_benchmark,URL,220,0.9636,0.9636
-pipeline,nerel,ADDRESS,6,0.5,0.5
+pipeline,nerel,ADDRESS,14,0.7857,0.5
 pipeline,nerel,DOB,41,0.7073,0.0
 pipeline,nerel,ID,26,0.0769,0.0
 pipeline,nerel,LOC,691,0.9725,0.9537
@@ -147,7 +147,7 @@ pipeline,nerel,URL,8,0.0,0.0
 natasha,nerel,LOC,691,0.9725,0.9537
 natasha,nerel,ORG,533,0.8368,0.7992
 natasha,nerel,PER,889,0.973,0.9584
-regex,nerel,ADDRESS,6,0.5,0.5
+regex,nerel,ADDRESS,14,0.7857,0.5
 regex,nerel,DOB,41,0.7073,0.0
 regex,nerel,ID,26,0.0769,0.0
 regex,nerel,PHONE,6,0.0,0.0
