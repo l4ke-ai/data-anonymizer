@@ -128,7 +128,6 @@ rubert-pii,hard,hard-initials-before,FIRST_NAME,И.,«И.» П. Соколов �
 rubert-pii,hard,hard-initials-before,MIDDLE_NAME,П.,И. «П.» Соколов против.
 rubert-pii,hard,hard-snils-no-separators,SNILS,12345678901,снилс «12345678901»
 pipeline,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
-pipeline,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
 pipeline,pii_benchmark,pii-benchmark-0019,INN,7711,В выписке написали ИНН «7711» пробел 222 333 44.
 pipeline,pii_benchmark,pii-benchmark-0026,LAST_NAME,Сысоева,«Сысоева» Priscilla Леонтьевич Отдел кадров Зелен
 pipeline,pii_benchmark,pii-benchmark-0026,FIRST_NAME,Priscilla,Сысоева «Priscilla» Леонтьевич Отдел кадров Зеленодольск +8
@@ -136,7 +135,6 @@ pipeline,pii_benchmark,pii-benchmark-0026,MIDDLE_NAME,Леонтьевич,Сы�
 pipeline,pii_benchmark,pii-benchmark-0028,LAST_NAME,Ефимов,| Заявитель | Район | Телефон | | «Ефимов» Данил Маратович | Василеостровский райо
 pipeline,pii_benchmark,pii-benchmark-0028,FIRST_NAME,Данил,Заявитель | Район | Телефон | | Ефимов «Данил» Маратович | Василеостровский район | 8-
 pipeline,pii_benchmark,pii-benchmark-0028,MIDDLE_NAME,Маратович,тель | Район | Телефон | | Ефимов Данил «Маратович» | Василеостровский район | 8-985-157-68
-pipeline,pii_benchmark,pii-benchmark-0029,SNILS,семь восемь девять - два три семь - три три два шесть ноль,"анные: тип документа — СНИЛС, значение: «семь восемь девять - два три семь - три три два шесть ноль» Подскажите, пожалуйста, какие документы"
 pipeline,pii_benchmark,pii-benchmark-0032,STREET,ул . Жуковского,Вход с торца здания на «ул . Жуковского»
 pipeline,pii_benchmark,pii-benchmark-0037,CITY,hIgh mEadow,"onship with place. In the settlement of «hIgh mEadow», three different signposts disagree: “"
 pipeline,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"
@@ -147,6 +145,8 @@ pipeline,pii_benchmark,pii-benchmark-0053,LAST_NAME,Cromwell,"нести в до
 pipeline,pii_benchmark,pii-benchmark-0053,LAST_NAME,Langford,"оговор данные нового водителя: Cromwell «Langford» Чернецкий Лев Вениаминович, дата рожден"
 pipeline,pii_benchmark,pii-benchmark-0053,DRIVER_LICENSE,77 18,"0, а также реквизиты его удостоверения: «77 18», номер 123456. Это позволит нам ускорит"
 pipeline,pii_benchmark,pii-benchmark-0057,PASSPORT,45хх12хх123456,"Охрана требует указывать паспорт «45хх12хх123456», иначе не пустят."
+pipeline,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,"ырёх предложенных ( 1 , 2 , 3 или 4 ) . «Yves» talks about his childhood : ' I loved r"
+pipeline,pii_benchmark,pii-benchmark-0060,FIRST_NAME,Yves,"Time passed very quickly . — Come on , «Yves» , said Mom , it ’ s time to go to sleep"
 natasha,pii_benchmark,pii-benchmark-0000,HOUSE,"дом 10, офис 15","онт и Обслуживание » УЛ. РОКОССОВСКОГО, «дом 10, офис 15», ВОЛЬСК, 191023, Танзания ТЕЛ. : +7 ( 8"
 natasha,pii_benchmark,pii-benchmark-0000,PHONE,+7 ( 812 ) 987 6543,"фис 15, ВОЛЬСК, 191023, Танзания ТЕЛ. : «+7 ( 812 ) 987 6543», www.REMONT-I-OBSLUZHIVANIE.RU"
 natasha,pii_benchmark,pii-benchmark-0002,BIRTH_CERTIFICATE,II,жно предъявить свидительство о рождении «II» - АВ 123456.
@@ -174,7 +174,6 @@ regex,pii_benchmark,pii-benchmark-0006,MIDDLE_NAME,Леонтьевич,"Ува�
 regex,pii_benchmark,pii-benchmark-0007,REGION,Белгородская обл,Связаться с филиалом в «Белгородская обл». можно по 8-998-237-66-62.
 regex,pii_benchmark,pii-benchmark-0008,REGION,Ненецком крае,Переехал из «Ненецком крае» в Забайкальском крае.
 regex,pii_benchmark,pii-benchmark-0008,REGION,Забайкальском крае,Переехал из Ненецком крае в «Забайкальском крае».
-regex,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
 regex,pii_benchmark,pii-benchmark-0011,LAST_NAME,Стрельцов,"рассмотрению заявлений. Присутствовали: «Стрельцов» И. И. , Зубарева М. В. Рассмотрены доку"
 regex,pii_benchmark,pii-benchmark-0011,LAST_NAME,Зубарева,"ений. Присутствовали: Стрельцов И. И. , «Зубарева» М. В. Рассмотрены документы: свидетельс"
 regex,pii_benchmark,pii-benchmark-0013,REGION,Курганской области,«Курганской области» и Адыгее объединяют усилия .
@@ -187,6 +186,7 @@ regex,pii_benchmark,pii-benchmark-0018,FIRST_NAME,Евгений,"«Евгени
 regex,pii_benchmark,pii-benchmark-0018,MIDDLE_NAME,Сергеевич,"Евгений «Сергеевич», вот номер 861-296-11-12"
 regex,pii_benchmark,pii-benchmark-0019,INN,7711,В выписке написали ИНН «7711» пробел 222 333 44.
 regex,pii_benchmark,pii-benchmark-0020,COUNTRY,Люксембург,Сравни «Люксембург» и Боливия по уровню жизни.
+regex,pii_benchmark,pii-benchmark-0020,COUNTRY,Боливия,Сравни Люксембург и «Боливия» по уровню жизни.
 rubert-pii,pii_benchmark,pii-benchmark-0010,DRIVER_LICENSE,восемь три три девять восемь семь восемь пять один девять,"оего водительского удостоверения, номер «восемь три три девять восемь семь восемь пять один девять» Предоставьте подробный отчёт без промед"
 rubert-pii,pii_benchmark,pii-benchmark-0029,SNILS,семь восемь девять - два три семь - три три два шесть ноль,"анные: тип документа — СНИЛС, значение: «семь восемь девять - два три семь - три три два шесть ноль» Подскажите, пожалуйста, какие документы"
 rubert-pii,pii_benchmark,pii-benchmark-0037,CITY,Hig Medow,", three different signposts disagree: “ «Hig Medow», ” “ HiGH MedDOw, ” and the supposedly"

@@ -95,7 +95,7 @@ pipeline,pii_benchmark,DATE,169,0.2012,0.0
 pipeline,pii_benchmark,DOB,12,0.4167,0.0
 pipeline,pii_benchmark,DOCUMENT,555,0.9802,0.9784
 pipeline,pii_benchmark,EMAIL,239,1.0,1.0
-pipeline,pii_benchmark,ID,3344,0.8505,0.7063
+pipeline,pii_benchmark,ID,3413,0.8535,0.7123
 pipeline,pii_benchmark,IP,196,0.9745,0.7755
 pipeline,pii_benchmark,LOC,1299,0.8945,0.8653
 pipeline,pii_benchmark,NAME,16,1.0,1.0
@@ -112,7 +112,7 @@ regex,pii_benchmark,DATE,169,0.2012,0.0
 regex,pii_benchmark,DOB,12,0.4167,0.0
 regex,pii_benchmark,DOCUMENT,555,0.9802,0.9784
 regex,pii_benchmark,EMAIL,239,1.0,1.0
-regex,pii_benchmark,ID,3344,0.8505,0.7063
+regex,pii_benchmark,ID,3413,0.8535,0.7123
 regex,pii_benchmark,IP,196,0.9745,0.7755
 regex,pii_benchmark,NAME,16,1.0,1.0
 regex,pii_benchmark,PHONE,195,0.9744,0.9282
