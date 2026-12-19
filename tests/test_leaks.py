@@ -109,6 +109,11 @@ class LeakTests(unittest.TestCase):
     def test_url_glued_to_previous_word(self):
         self.assertNotIn("example", self.clean("см123https://example.invalid/x"))
 
+    def test_time_after_date_is_not_part_of_number(self):
+        output = self.clean("[25.09.2022 12:29] привет")
+        self.assertIn("12:29", output)
+        self.assertEqual(self.clean("номер 123456 готов"), "номер [ID] готов")
+
     def test_neutral_text_preserved(self):
         cases = [
             "Приём в 10:00:00, перерыв 13:00-14:00",
