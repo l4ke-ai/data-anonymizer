@@ -11,11 +11,15 @@ from eval.hard_cases import build_docx, docx_lost_values, hard_cases
 from eval.labels import LABEL_MAP
 from eval.loaders import (
     bio_spans,
+    is_personal,
     join_tokens,
+    load_collection3,
+    load_factrueval,
     load_nerel,
     load_pii_benchmark,
     load_pii_synthetic_ru,
     load_ru_pii_synthetic,
+    load_runne,
 )
 from eval.synthetic import inflect
 from tests.fakes import offline_redactor
@@ -142,6 +146,62 @@ class LoaderTests(unittest.TestCase):
             Path(tmp, "1.ann").write_text(ann, encoding="utf-8")
             docs = load_nerel(Path(tmp))
         self.assertEqual(docs[0].gold, (Span(0, 11, "PERSON"), Span(15, 22, "CITY")))
+
+
+class NerCorpusLoaderTests(unittest.TestCase):
+    """Тексты выдуманы; проверяется только формат разметки трёх корпусов."""
+
+    def test_runne_end_is_inclusive_and_text_joined_by_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "test.jsonl").write_text(
+                json.dumps({"id": 7, "sentences": "Иван из Омска"}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            answers = {"id": 7, "ners": [[0, 3, "PERSON"], [8, 12, "CITY"], [0, 3, "AGE"]]}
+            Path(tmp, "test_with_answers.jsonl").write_text(json.dumps(answers), encoding="utf-8")
+            docs = load_runne(Path(tmp))
+        self.assertEqual(docs[0].gold, (Span(0, 4, "PERSON"), Span(8, 13, "CITY")))
+        self.assertEqual(docs[0].text[8:13], "Омска")
+
+    def test_collection3_keeps_carriage_returns_in_offsets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "1.txt").write_bytes("Тест\r\nИван в Омске".encode())
+            ann = "T1\tPER 6 10\tИван\nT2\tLOC 13 18\tОмске\n"
+            Path(tmp, "1.ann").write_text(ann, encoding="utf-8")
+            docs = load_collection3(Path(tmp))
+        gold = docs[0].gold
+        self.assertEqual([docs[0].text[g.start : g.end] for g in gold], ["Иван", "Омске"])
+        self.assertEqual([g.label for g in gold], ["PERSON", "LOCATION"])
+
+    def test_factrueval_uses_name_spans_of_known_objects(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "book_1.txt").write_text("Мэр Иван в Омске", encoding="utf-8")
+            spans = (
+                "1 job 0 3 10 1  # 10 Мэр\n"
+                "2 name 4 4 11 1  # 11 Иван\n"
+                "3 loc_name 11 5 12 1  # 12 Омске\n"
+            )
+            Path(tmp, "book_1.spans").write_text(spans, encoding="utf-8")
+            objects = "5 Person 1 2 # Мэр Иван\n6 Location 3 # Омске\n"
+            Path(tmp, "book_1.objects").write_text(objects, encoding="utf-8")
+            docs = load_factrueval(Path(tmp))
+        self.assertEqual(docs[0].gold, (Span(4, 8, "PERSON"), Span(11, 16, "LOCATION")))
+
+    def test_is_personal_drops_abbreviations_adjectives_and_common_nouns(self):
+        for label, text in [
+            ("LOCATION", "РФ"),
+            ("COUNTRY", "американский"),
+            ("CITY", "московского"),
+            ("ORGANIZATION", "правительство"),
+        ]:
+            self.assertFalse(is_personal(label, text), text)
+        for label, text in [
+            ("PERSON", "правитель"),
+            ("LOCATION", "Крым"),
+            ("CITY", "Москва"),
+            ("ORGANIZATION", "Reuters"),
+        ]:
+            self.assertTrue(is_personal(label, text), text)
 
 
 class HuggingFaceLoaderTests(unittest.TestCase):

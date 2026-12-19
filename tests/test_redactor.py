@@ -113,6 +113,8 @@ class NameAndPlaceContextTests(unittest.TestCase):
     def test_surname_with_initials(self):
         self.assert_masked("Заказчик ________ Калашникова Е.В.", "Калашникова", "Е.В.")
         self.assert_masked("подпись Е. В. Калашникова", "Калашникова")
+        self.assert_masked("заявил Д.Медведев на встрече", "Медведев")
+        self.assert_masked("сказал С.Собянин, что", "Собянин")
 
     def test_region_abbreviation_and_dateline(self):
         self.assert_masked("прописка Еврейская АО, г. Ирбит", "Еврейская")

@@ -166,3 +166,115 @@ def load_nerel(directory: Path) -> list[Document]:
                 gold.append(Span(start, end, label))
         docs.append(Document(f"nerel-{ann.stem}", text, tuple(sorted(gold))))
     return docs
+
+
+def read_raw(path: Path) -> str:
+    """Читает без перевода строк: смещения в разметке считают \\r, и иначе они сдвинутся."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        return stream.read()
+
+
+_PLACE_ADJECTIVE = re.compile(
+    r"[а-яё]{4,}(?:ий|ый|ой|ая|ое|ие|ые|ого|его|ому|ему|им|ым|ом|ем|ую|юю|их|ых|ими|ыми)", re.I
+)
+# Сокращения названий стран и союзов: сама страна не персональные данные.
+_PLACE_ABBREVIATIONS = frozenset({"РФ", "ЕС"})
+_PLACE_ORG_LABELS = frozenset(
+    {"LOCATION", "ORGANIZATION", "CITY", "COUNTRY", "STATE_OR_PROVINCE", "DISTRICT"}
+)
+
+
+def is_personal(label: str, text: str) -> bool:
+    """False для эталонных спанов, которые не идентифицируют конкретное место или организацию.
+
+    Отсекаются сокращения РФ/ЕС, прилагательные («американский», «московского») и названия
+    с маленькой буквы («правительство», «полиции»). Люди всегда остаются.
+    """
+    if label not in _PLACE_ORG_LABELS:
+        return True
+    text = text.strip()
+    if text in _PLACE_ABBREVIATIONS or text[:1].islower():
+        return False
+    return not (" " not in text and _PLACE_ADJECTIVE.fullmatch(text))
+
+
+def load_runne(directory: Path) -> list[Document]:
+    """Каталог public_data RuNNE: тексты в test.jsonl, разметка в test_with_answers.jsonl.
+
+    Разметка вложенная (как в NEREL), поэтому эталонные спаны могут пересекаться.
+    """
+    answers = {}
+    with (directory / "test_with_answers.jsonl").open(encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            answers[row["id"]] = row["ners"]
+    docs = []
+    with (directory / "test.jsonl").open(encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            gold = [
+                Span(start, end + 1, label)  # в RuNNE конец включительный
+                for start, end, label in answers[row["id"]]
+                if label in NEREL_TYPES
+            ]
+            gold = [g for g in gold if is_personal(g.label, row["sentences"][g.start : g.end])]
+            docs.append(Document(f"runne-{row['id']}", row["sentences"], tuple(sorted(gold))))
+    return docs
+
+
+COLLECTION3_LABELS = {"PER": "PERSON", "ORG": "ORGANIZATION", "LOC": "LOCATION"}
+
+
+def load_collection3(directory: Path) -> list[Document]:
+    """Каталог Collection3 (brat: NNN.txt + NNN.ann с метками PER/ORG/LOC)."""
+    docs = []
+    for ann in sorted(directory.glob("*.ann")):
+        text = read_raw(ann.with_suffix(".txt"))
+        gold = []
+        for line in ann.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("T"):
+                continue
+            _tid, info, _value = line.split("\t", 2)
+            label, _sep, offsets = info.partition(" ")
+            if label in COLLECTION3_LABELS and ";" not in offsets:
+                start, end = map(int, offsets.split())
+                gold.append(Span(start, end, COLLECTION3_LABELS[label]))
+        gold = [g for g in gold if is_personal(g.label, text[g.start : g.end])]
+        docs.append(Document(f"collection3-{ann.stem}", text, tuple(sorted(gold))))
+    return docs
+
+
+# Тип объекта FactRuEval -> метка; берутся только спаны-названия, без описаний
+# («мэрии»), должностей и прилагательных.
+FACTRUEVAL_OBJECTS = {
+    "Person": "PERSON",
+    "Org": "ORGANIZATION",
+    "Location": "LOCATION",
+    "LocOrg": "LOCATION",
+}
+FACTRUEVAL_SPANS = frozenset({"name", "surname", "patronymic", "nickname", "org_name", "loc_name"})
+
+
+def load_factrueval(directory: Path) -> list[Document]:
+    """Каталог devset или testset FactRuEval-2016 (book_N.txt, .spans, .objects)."""
+    docs = []
+    for txt in sorted(directory.glob("book_*.txt")):
+        spans = {}
+        for line in txt.with_suffix(".spans").read_text(encoding="utf-8").splitlines():
+            fields = line.split("#")[0].split()
+            spans[fields[0]] = (fields[1], int(fields[2]), int(fields[3]))
+        owners: dict[str, str] = {}
+        for line in txt.with_suffix(".objects").read_text(encoding="utf-8").splitlines():
+            fields = line.split("#")[0].split()
+            if fields[1] in FACTRUEVAL_OBJECTS:
+                for span_id in fields[2:]:
+                    owners.setdefault(span_id, FACTRUEVAL_OBJECTS[fields[1]])
+        gold = [
+            Span(start, start + length, owners[span_id])
+            for span_id, (kind, start, length) in spans.items()
+            if kind in FACTRUEVAL_SPANS and span_id in owners
+        ]
+        text = read_raw(txt)
+        gold = [g for g in gold if is_personal(g.label, text[g.start : g.end])]
+        docs.append(Document(f"factrueval-{txt.stem}", text, tuple(sorted(gold))))
+    return docs
