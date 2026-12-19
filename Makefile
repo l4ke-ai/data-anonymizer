@@ -4,6 +4,8 @@ NEREL ?= $(HOME)/data/nerel/NEREL-v1.1/test
 RUNNE ?= $(HOME)/data/runne
 COLLECTION3 ?= $(HOME)/data/collection3/Collection3
 FACTRUEVAL ?= $(HOME)/data/factrueval/factRuEval-2016-master/testset
+RU_PII_SYNTHETIC ?= $(HOME)/data/hf/sanorian
+PII_SYNTHETIC_RU ?= $(HOME)/data/hf/alrosait/synthetic_pii.jsonl
 
 .PHONY: venv format lint types test audit check eval
 
@@ -33,4 +35,6 @@ check: lint types test
 # Оценка качества: зависимости из requirements-eval.txt, данные вне репо (eval/README.md).
 eval:
 	$(PYTHON) -m eval --pii-benchmark $(PII_BENCHMARK) --nerel $(NEREL) \
-		--runne $(RUNNE) --collection3 $(COLLECTION3) --factrueval $(FACTRUEVAL) --out reports
+		--runne $(RUNNE) --collection3 $(COLLECTION3) --factrueval $(FACTRUEVAL) \
+		--ru-pii-synthetic $(RU_PII_SYNTHETIC) --pii-synthetic-ru $(PII_SYNTHETIC_RU) \
+		--reuse-detectors --out reports

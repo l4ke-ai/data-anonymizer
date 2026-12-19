@@ -41,12 +41,19 @@ class RubertDetector:
         # Импорт отложен: torch и transformers ставятся отдельно (requirements-rubert.txt).
         from transformers import pipeline  # noqa: PLC0415
 
+        self.model_name = model
+        self.device = device or os.environ.get(DEVICE_ENV, "cpu")
         self._ner: Callable[..., Any] = pipeline(
             "token-classification",
             model=model,
             aggregation_strategy="first",
-            device=device or os.environ.get(DEVICE_ENV, "cpu"),
+            device=self.device,
         )
+
+    @property
+    def revision(self) -> str:
+        config = getattr(getattr(self._ner, "model", None), "config", None)
+        return str(getattr(config, "_commit_hash", None) or "unknown")
 
     def detect(self, text: str) -> Iterator[Span]:
         # Построчно, как NatashaDetector: длинную строку модель режет окнами с перекрытием.

@@ -3,7 +3,9 @@
 import hashlib
 import json
 import re
-from collections.abc import Iterable
+import time
+from collections.abc import Callable, Iterable
+from functools import lru_cache
 from pathlib import Path
 
 from anonymizer.detectors import Detector, RubertDetector
@@ -39,21 +41,65 @@ def _from_detectors(name: str, detectors: Iterable[Detector]) -> Candidate:
     return Candidate(name, lambda text: [s for d in chosen for s in d.detect(text)])
 
 
-def pipeline_candidates(rubert: RubertDetector | None = None) -> list[Candidate]:
+Builder = Callable[[str, Iterable[Detector]], Candidate]
+
+
+def cached_builder() -> Builder:
+    """Переиспользовать результат одного детектора в абляции и ансамбле.
+
+    Сохраняем исходное время каждого вызова, а не время чтения кэша:
+    docs/s — оценка времени необъединённого запуска, без ускорения от кэша.
+    """
+    cache: dict[int, Callable[[str], tuple[list[Span], float]]] = {}
+
+    def detector_cache(detector: Detector) -> Callable[[str], tuple[list[Span], float]]:
+        @lru_cache(maxsize=8192)
+        def detect(text: str) -> tuple[list[Span], float]:
+            started = time.perf_counter()
+            result = list(detector.detect(text))
+            return result, time.perf_counter() - started
+
+        return detect
+
+    def build(name: str, detectors: Iterable[Detector]) -> Candidate:
+        chosen = []
+        for detector in detectors:
+            key = id(detector)
+            if key not in cache:
+                cache[key] = detector_cache(detector)
+            chosen.append(cache[key])
+
+        def timed(text: str) -> tuple[list[Span], float]:
+            spans: list[Span] = []
+            seconds = 0.0
+            for detect in chosen:
+                found, elapsed = detect(text)
+                spans.extend(found)
+                seconds += elapsed
+            return spans, seconds
+
+        return Candidate(name, lambda text: timed(text)[0], timed_detect=timed)
+
+    return build
+
+
+def pipeline_candidates(
+    rubert: Detector | None = None, builder: Builder = _from_detectors
+) -> list[Candidate]:
     """Сборка как в build_redactor() и её части; с rubert — как с optional=("rubert",)."""
     natasha, regex, ipv6 = base_detectors()
     chosen = [
-        _from_detectors("pipeline", [natasha, regex, ipv6]),
-        _from_detectors("natasha", [natasha]),
-        _from_detectors("regex", [regex, ipv6]),
+        builder("pipeline", [natasha, regex, ipv6]),
+        builder("natasha", [natasha]),
+        builder("regex", [regex, ipv6]),
     ]
     if rubert:
-        chosen.append(_from_detectors("pipeline+rubert", [natasha, regex, ipv6, rubert]))
+        chosen.append(builder("pipeline+rubert", [natasha, regex, ipv6, rubert]))
     return chosen
 
 
-def rubert_candidate(rubert: RubertDetector) -> Candidate:
-    return _from_detectors("rubert-pii", [rubert])
+def rubert_candidate(rubert: RubertDetector, builder: Builder = _from_detectors) -> Candidate:
+    return builder("rubert-pii", [rubert])
 
 
 def cache_key(model: str, text: str) -> str:

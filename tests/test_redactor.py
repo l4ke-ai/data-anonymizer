@@ -5,6 +5,7 @@ from anonymizer import labels
 from anonymizer.detectors import Ipv6Detector, RegexDetector
 from anonymizer.detectors.noise import title_all, title_odd_case
 from anonymizer.detectors.patterns import PATTERNS
+from anonymizer.redactor import Redactor
 from anonymizer.spans import Span, merge_spans
 from tests.fakes import FakeNerDetector, offline_redactor
 
@@ -188,3 +189,22 @@ class LabelTests(unittest.TestCase):
     def test_every_pattern_label_is_declared_in_labels_module(self):
         declared = {value for name, value in vars(labels).items() if name.isupper()}
         self.assertLessEqual({label for label, _pattern in PATTERNS}, declared)
+
+
+class ContextFalsePositiveTests(unittest.TestCase):
+    def test_neutral_contexts_do_not_trigger_regex(self):
+        from eval.clean_context import TEXTS  # noqa: PLC0415
+
+        clean = Redactor([RegexDetector()]).clean
+        for text in TEXTS:
+            with self.subTest(text=text):
+                self.assertEqual(clean(text), text)
+
+    def test_roles_and_years_are_preserved_but_names_still_masked(self):
+        clean = Redactor([RegexDetector()]).clean
+        self.assertEqual(clean("Заказчик Ольга Петровна"), "Заказчик [NAME]")
+        self.assertEqual(clean("в 24 г. Иванов подписал"), "в 24 г. Иванов подписал")
+        self.assertEqual(clean("г. Тихвин"), "[LOC]")
+        self.assertEqual(
+            clean("Передай Вере Дьячковой, что всё готово."), "Передай [NAME], что всё готово."
+        )

@@ -1,20 +1,28 @@
 """Прогон кандидатов по наборам данных: CSV и markdown-отчёт в каталог --out."""
 
 import argparse
+import hashlib
 import importlib.metadata
+import json
+import os
+import platform
+import subprocess
 import sys
 import tempfile
 from collections.abc import Callable, Sequence
+from datetime import datetime, timezone
 from pathlib import Path
 
 from anonymizer.detectors import RubertDetector
 from eval.candidates import (
     EXTERNAL_ALLOWED,
+    cached_builder,
     cached_llm_candidate,
     check_allowed,
     pipeline_candidates,
     rubert_candidate,
 )
+from eval.clean_context import clean_context
 from eval.gate import check_baseline, write_baseline
 from eval.hard_cases import build_docx, docx_lost_values, hard_cases
 from eval.loaders import (
@@ -51,6 +59,7 @@ DATASETS = (
     "runne",
     "collection3",
     "factrueval",
+    "clean_context",
 )
 # Примеры утечек в отчёте: внешние наборы не перепубликуем целиком.
 CSV_LEAKS, MD_LEAKS = 20, 5
@@ -85,6 +94,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--synthetic-count", type=int, default=800)
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--source-ref", help="SHA исходного кода, если запуск вне git checkout")
+    parser.add_argument(
+        "--reuse-detectors",
+        action="store_true",
+        help="переиспользовать находки детекторов между кандидатами",
+    )
     parser.add_argument("--candidates", nargs="+", choices=CANDIDATES, default=list(CANDIDATES))
     parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=list(DATASETS))
     parser.add_argument("--out", type=Path, default=Path("reports"))
@@ -97,6 +112,7 @@ def _datasets(args: argparse.Namespace) -> dict[str, Callable[[], list[Document]
     sources: dict[str, Callable[[], list[Document]]] = {
         "synthetic": lambda: generate(args.synthetic_count, args.seed),
         "hard": hard_cases,
+        "clean_context": clean_context,
     }
     if args.pii_benchmark:
         sources["pii_benchmark"] = lambda: _pii_benchmark(args.pii_benchmark)
@@ -132,16 +148,25 @@ def _pii_benchmark(path: Path) -> list[Document]:
     return docs
 
 
-def _candidates(names: Sequence[str]) -> list[Candidate]:
+def _candidates(
+    names: Sequence[str], reuse: bool = False
+) -> tuple[list[Candidate], dict[str, str]]:
     chosen = []
+    builder = cached_builder() if reuse else None
     rubert = RubertDetector() if {"rubert-pii", "pipeline+rubert"} & set(names) else None
     if {"pipeline", "natasha", "regex", "pipeline+rubert"} & set(names):
-        chosen = [c for c in pipeline_candidates(rubert) if c.name in names]
+        pipeline = pipeline_candidates(rubert, builder) if builder else pipeline_candidates(rubert)
+        chosen = [c for c in pipeline if c.name in names]
     if rubert and "rubert-pii" in names:
-        chosen.append(rubert_candidate(rubert))
+        chosen.append(rubert_candidate(rubert, builder) if builder else rubert_candidate(rubert))
     if OPUS in names:
         chosen.append(cached_llm_candidate(OPUS, OPUS_CACHE))
-    return chosen
+    model_info = (
+        {"name": rubert.model_name, "revision": rubert.revision, "device": rubert.device}
+        if rubert
+        else {}
+    )
+    return chosen, model_info
 
 
 def _docx_rows() -> list[Row]:
@@ -152,14 +177,73 @@ def _docx_rows() -> list[Row]:
     return [{"part": part, "lost_values": len(values)} for part, values in lost.items()]
 
 
-def _provenance(args: argparse.Namespace) -> str:
+def _source_ref(override: str | None) -> str:
+    if override:
+        return override
     try:
-        faker_version = importlib.metadata.version("faker")
-    except importlib.metadata.PackageNotFoundError:
-        faker_version = "не установлен"
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],  # noqa: S607
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def _fingerprint(docs: list[Document]) -> str:
+    digest = hashlib.sha256()
+    for doc in docs:
+        digest.update(
+            json.dumps(
+                [doc.doc_id, doc.text, [(s.start, s.end, s.label) for s in doc.gold]],
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ).encode()
+        )
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def _provenance(args: argparse.Namespace, model_info: dict[str, str]) -> dict[str, object]:
+    versions = {}
+    for name in ("faker", "natasha", "torch", "transformers"):
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            versions[name] = "not installed"
+    return {
+        "source_ref": _source_ref(args.source_ref),
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "seed": args.seed,
+        "synthetic_count": args.synthetic_count,
+        "reference_date": str(REFERENCE_DATE),
+        "python": platform.python_version(),
+        "machine": platform.machine(),
+        "cpu_count": os.cpu_count(),
+        "versions": versions,
+        "rubert": model_info,
+        "reuse_detectors": args.reuse_detectors,
+        "requested_datasets": args.datasets,
+        "requested_candidates": args.candidates,
+    }
+
+
+def _manifest_note(manifest: dict[str, object], gaps: list[str]) -> str:
     return (
-        f"Синтетика: seed {args.seed}, документов {args.synthetic_count}, "
-        f"опорная дата {REFERENCE_DATE}, Faker {faker_version}.\n"
+        f"SHA проверяемого кода: `{manifest['source_ref']}`. "
+        f"Начало (UTC): {manifest['started_utc']}.\n"
+        f"Синтетика: seed {manifest['seed']}, документов {manifest['synthetic_count']}, "
+        f"опорная дата {manifest['reference_date']}.\n"
+        "Полные параметры, версии и отпечатки загруженных наборов: `manifest.json`.\n"
+        f"Пропущенные наборы: {manifest['missing_datasets']}.\n"
+        f"Незавершённые наборы: {manifest['pending_datasets']}.\n"
+        + (
+            "Скорость — сумма измеренного времени детекторов и маскирования, "
+            "без выигрыша от повторного использования находок.\n"
+            if manifest["reuse_detectors"]
+            else ""
+        )
+        + _coverage_note(gaps)
     )
 
 
@@ -208,16 +292,37 @@ def _leak_pivot(by_gold: list[Row]) -> list[Row]:
     return pivot
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:  # noqa: C901, PLR0912, PLR0915
     args = build_parser().parse_args(argv)
-    candidates = _candidates(args.candidates)
+    candidates, model_info = _candidates(args.candidates, args.reuse_detectors)
+    manifest = _provenance(args, model_info)
+    loaded: dict[str, object] = {}
+    missing = []
     summary: list[Row] = []
     by_gold: list[Row] = []
     by_pred: list[Row] = []
     leaks: list[Row] = []
     gaps: list[str] = []
-    for dataset, load in _datasets(args).items():
-        docs = load()
+    sources = _datasets(args)
+    for dataset in args.datasets:
+        if dataset not in sources:
+            missing.append(dataset)
+            continue
+        try:
+            docs = sources[dataset]()
+        except FileNotFoundError:
+            missing.append(dataset)
+            _note(f"{dataset}: файлы не найдены")
+            continue
+        if not docs:
+            missing.append(dataset)
+            _note(f"{dataset}: нет документов")
+            continue
+        loaded[dataset] = {
+            "docs": len(docs),
+            "gold": sum(len(d.gold) for d in docs),
+            "sha256": _fingerprint(docs),
+        }
         _note(f"{dataset}: {len(docs)} документов")
         for candidate in candidates:
             if candidate.external and dataset not in EXTERNAL_ALLOWED:
@@ -237,17 +342,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             summary.append(row)
             by_gold += gold_rows(candidate.name, dataset, tally)
             by_pred += predicted_rows(candidate.name, dataset, tally)
-            leaks += leak_rows(candidate.name, dataset, tally)[:CSV_LEAKS]
-    docx = _docx_rows()
-    write_csv(args.out / "summary.csv", summary)
-    write_csv(args.out / "by_gold.csv", by_gold)
-    write_csv(args.out / "by_pred.csv", by_pred)
-    write_csv(args.out / "leaks.csv", leaks)
-    write_csv(args.out / "docx.csv", docx)
-    (args.out / "report.md").write_text(
-        _report(summary, by_gold, leaks, docx, _provenance(args) + _coverage_note(gaps)),
-        encoding="utf-8",
-    )
+            # Внешние наборы: только агрегаты; исходные фрагменты не публикуем.
+            if dataset in EXTERNAL_ALLOWED:
+                leaks += leak_rows(candidate.name, dataset, tally)[:CSV_LEAKS]
+        manifest["loaded_datasets"] = loaded
+        manifest["missing_datasets"] = missing
+        manifest["cache_gaps"] = gaps
+        manifest["pending_datasets"] = [
+            d for d in args.datasets if d not in loaded and d not in missing
+        ]
+        _write_reports(args.out, summary, by_gold, by_pred, leaks, manifest, gaps)
+    manifest["loaded_datasets"] = loaded
+    manifest["missing_datasets"] = missing
+    manifest["cache_gaps"] = gaps
+    manifest["pending_datasets"] = []
+    _write_reports(args.out, summary, by_gold, by_pred, leaks, manifest, gaps)
     if args.write_baseline:
         write_baseline(args.write_baseline, summary, by_gold)
     if args.check:
@@ -256,3 +365,27 @@ def main(argv: Sequence[str] | None = None) -> int:
             _note(f"РЕГРЕССИЯ {problem}")
         return 1 if problems else 0
     return 0
+
+
+def _write_reports(  # noqa: PLR0913, PLR0917
+    out: Path,
+    summary: list[Row],
+    by_gold: list[Row],
+    by_pred: list[Row],
+    leaks: list[Row],
+    manifest: dict[str, object],
+    gaps: list[str],
+) -> None:
+    docx = _docx_rows()
+    write_csv(out / "summary.csv", summary)
+    write_csv(out / "by_gold.csv", by_gold)
+    write_csv(out / "by_pred.csv", by_pred)
+    write_csv(out / "leaks.csv", leaks)
+    write_csv(out / "docx.csv", docx)
+    (out / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (out / "report.md").write_text(
+        _report(summary, by_gold, leaks, docx, _manifest_note(manifest, gaps)),
+        encoding="utf-8",
+    )
