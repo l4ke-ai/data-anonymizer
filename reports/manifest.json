@@ -1,6 +1,6 @@
 {
-  "source_ref": "cea7855230e441b2fbaf649ebeaffdf8bde35227",
-  "started_utc": "2026-12-19T13:31:10.996986+00:00",
+  "source_ref": "f239cc1d9e1554502cfa81ff5d4b4caa032a8f7e",
+  "started_utc": "2026-12-19T14:16:31.384574+00:00",
   "seed": 2026,
   "synthetic_count": 800,
   "reference_date": "2026-12-01",
@@ -29,6 +29,8 @@
     "nerel",
     "ru_pii_synthetic",
     "pii_synthetic_ru",
+    "military",
+    "courts",
     "runne",
     "collection3",
     "factrueval",
@@ -73,6 +75,16 @@
       "gold": 5297,
       "sha256": "d6742b69be9f0a3651ebe66b9c6f870ef5a110c8d32a7582da0dcaaafdf74306"
     },
+    "military": {
+      "docs": 400,
+      "gold": 2492,
+      "sha256": "ea3ad07a656c15bd2c39440a6d8fa8e2def41734ff6d3650e5d93c40eab169a9"
+    },
+    "courts": {
+      "docs": 300,
+      "gold": 1533,
+      "sha256": "e8bac3c9659b37880c3de4ca08496525beceb7d9769bc2c001774f5b20afcc2d"
+    },
     "runne": {
       "docs": 93,
       "gold": 2197,
@@ -92,6 +104,26 @@
       "docs": 24,
       "gold": 0,
       "sha256": "4db6e986cdc36051b83845c5e0a6cb7aa40fd4aac904c1209346a3bda1c458ba"
+    }
+  },
+  "selections": {
+    "military": {
+      "total": 298608,
+      "matched": 8707,
+      "duplicates": 110,
+      "out_of_length": 225,
+      "taken": 400,
+      "file_sha256": "f24db1119354a71290a61adae8e87d8c035b147af6e6327d5a29d877589dc749",
+      "seed": 2026
+    },
+    "courts": {
+      "total": 38733,
+      "matched": 1705,
+      "duplicates": 2,
+      "out_of_length": 0,
+      "taken": 300,
+      "file_sha256": "dfdeda4d5764aae88260a33a87ebb43ea1163178a8e65818d0c530dd0bfbfb14",
+      "seed": 2026
     }
   },
   "missing_datasets": [],
