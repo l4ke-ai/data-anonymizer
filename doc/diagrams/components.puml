@@ -24,11 +24,18 @@ package "detectors/  — поиск ПДн" {
   class NatashaDetector <<ФИО, места, организации>>
   class RegexDetector <<телефоны, документы, адреса…>>
   class Ipv6Detector <<IPv6>>
+  class RubertDetector <<по флагу --rubert>>
 }
 
 class Redactor {
   clean(text) : str
+  audit(text) : str[]
 }
+class "factory.py" as factory {
+  build_redactor(optional)
+  base_detectors()
+}
+class "labels.py" as labels <<общие метки>>
 class "spans.py" as spans {
   merge_spans()
   apply_spans()
@@ -43,8 +50,12 @@ JsonReader --> Telegram : если это экспорт
 Detector <|.. NatashaDetector
 Detector <|.. RegexDetector
 Detector <|.. Ipv6Detector
+Detector <|.. RubertDetector
 
 Reader ..> Redactor : весь текст\nчерез redact
 Redactor o--> "1..*" Detector
 Redactor --> spans
+factory ..> Redactor : собирает
+spans ..> labels
+RegexDetector ..> labels
 @enduml
