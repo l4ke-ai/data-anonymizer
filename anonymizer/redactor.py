@@ -3,7 +3,13 @@
 from collections.abc import Callable, Iterator, Sequence
 
 from anonymizer.audit import audit_text, strip_labels
-from anonymizer.detectors import Detector, Ipv6Detector, NatashaDetector, RegexDetector
+from anonymizer.detectors import (
+    Detector,
+    Ipv6Detector,
+    NatashaDetector,
+    RegexDetector,
+    RubertDetector,
+)
 from anonymizer.spans import Span, apply_spans, merge_spans
 
 Redact = Callable[[str], str]
@@ -42,9 +48,10 @@ class _PersonPlaceOnly:
         return (span for span in self._inner.detect(text) if span.label in {"PER", "LOC"})
 
 
-def build_redactor() -> Redactor:
-    """Рабочая конфигурация: NER и регулярные выражения."""
+def build_redactor(rubert: bool = False) -> Redactor:
+    """Рабочая конфигурация: NER и регулярные выражения; rubert — дополнительно модель rubert."""
     natasha = NatashaDetector()
-    return Redactor(
-        [natasha, RegexDetector(), Ipv6Detector()], reviewers=[_PersonPlaceOnly(natasha)]
-    )
+    detectors: list[Detector] = [natasha, RegexDetector(), Ipv6Detector()]
+    if rubert:
+        detectors.append(RubertDetector())
+    return Redactor(detectors, reviewers=[_PersonPlaceOnly(natasha)])

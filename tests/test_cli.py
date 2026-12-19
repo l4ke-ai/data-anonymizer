@@ -3,6 +3,7 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from anonymizer.cli import main
 from anonymizer.redactor import Redactor
@@ -66,6 +67,16 @@ class CLITests(unittest.TestCase):
     def test_no_supported_files_rejected(self):
         with self.assertRaises(SystemExit):
             self.invoke()
+
+    def test_rubert_flag_builds_redactor_with_rubert(self):
+        (self.source / "good.txt").write_text("Звоните Ивану", encoding="utf-8")
+        argv = ["--rubert", str(self.source), str(self.output)]
+        with (
+            mock.patch("anonymizer.cli.build_redactor", return_value=offline_redactor()) as build,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(main(argv), 0)
+        build.assert_called_once_with(rubert=True)
 
     def test_blind_detector_creates_nothing(self):
         (self.source / "good.txt").write_text("Допустимый текст", encoding="utf-8")

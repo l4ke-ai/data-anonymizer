@@ -16,7 +16,7 @@ uv pip install --python .venv/bin/python --index-strategy unsafe-best-match -r r
 make eval
 ```
 
-`requirements-eval.txt` добавляет Faker, torch для CPU и transformers. Для `make check` и CI он
+`requirements-eval.txt` добавляет Faker и `requirements-rubert.txt` (torch для CPU и transformers). Для `make check` и CI он
 не нужен. Модель rubert (около 700 МБ) скачивается с Hugging Face при первом запуске.
 
 `make eval` запускает `python -m eval` с путями к данным по умолчанию (см. ниже). Другие пути:
@@ -73,7 +73,8 @@ DOCX с ПДн в колонтитулах и сноске собирается 
 | `pipeline` | `NatashaDetector` + `RegexDetector` + `Ipv6Detector`, тот же набор, что в `build_redactor()` |
 | `natasha` | только Natasha (абляция) |
 | `regex` | только регулярные выражения (абляция) |
-| `rubert-pii` | [`redmadrobot-rnd/rubert-base-pii-ner`](https://huggingface.co/redmadrobot-rnd/rubert-base-pii-ner), построчно на CPU |
+| `rubert-pii` | только `RubertDetector`: [`redmadrobot-rnd/rubert-base-pii-ner`](https://huggingface.co/redmadrobot-rnd/rubert-base-pii-ner), построчно на CPU |
+| `pipeline+rubert` | `pipeline` + `RubertDetector`, тот же набор, что в `build_redactor(rubert=True)` (флаг `--rubert`) |
 | `claude-opus-5-5` | верхняя планка: ответы на промпт из `eval/candidates.py`, читаются из `eval/cache/claude-opus-5-5.jsonl` |
 
 Метки кандидатов сопоставлены с метками эталона в одной таблице: `eval/labels.py`.
@@ -116,3 +117,24 @@ DOCX с ПДн в колонтитулах и сноске собирается 
 - `leaks.csv`: до 20 примеров утечек на пару;
 - `docx.csv`: значения, потерянные из частей DOCX;
 - `report.md`: те же таблицы в markdown.
+
+## RuBERT в ансамбле
+
+Прогон на CPU (synthetic 200 документов, seed 2026, и hard 30 документов; один процесс, 686 % CPU):
+
+| Кандидат | Набор | leak_rate | over_masking | docs/s |
+| --- | --- | --- | --- | --- |
+| `pipeline` | synthetic | 0.0139 | 0.3534 | 31.6 |
+| `pipeline+rubert` | synthetic | 0.0006 | 0.3534 | 2.4 |
+| `rubert-pii` | synthetic | 0.1196 | 0.0573 | 3.7 |
+| `pipeline` | hard | 0.0 | 0.1874 | 399.6 |
+| `pipeline+rubert` | hard | 0.0 | 0.1906 | 16.1 |
+
+Вывод: ансамбль убирает почти все оставшиеся пропуски (0.0139 → 0.0006) без роста лишней маскировки на synthetic,
+но на CPU в 13 раз медленнее. Поэтому RuBERT остаётся включаемым флагом `--rubert`, по умолчанию выключен.
+`pii_benchmark` и NEREL в этом прогоне не использовались: файлов нет на машине.
+
+Видеокарта: `ANONYMIZER_RUBERT_DEVICE=cuda` (нужен torch с CUDA, см. README). Замер на RTX 3060, строка из 1 тыс. символов:
+0.027 с против 0.181 с на CPU, то же число найденных фрагментов.
+Окружение везде через `uv`: `uv pip install --python .venv/bin/python ...`.
+

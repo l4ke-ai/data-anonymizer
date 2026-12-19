@@ -6,6 +6,7 @@ import tempfile
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
+from anonymizer.detectors import RubertDetector
 from eval.candidates import (
     EXTERNAL_ALLOWED,
     cached_llm_candidate,
@@ -30,7 +31,7 @@ from eval.synthetic import generate
 
 OPUS = "claude-opus-5-5"
 OPUS_CACHE = Path(__file__).parent / "cache" / f"{OPUS}.jsonl"
-CANDIDATES = ("pipeline", "natasha", "regex", "rubert-pii", OPUS)
+CANDIDATES = ("pipeline", "natasha", "regex", "rubert-pii", "pipeline+rubert", OPUS)
 DATASETS = ("synthetic", "hard", "pii_benchmark", "nerel")
 # Примеры утечек в отчёте: внешние наборы не перепубликуем целиком.
 CSV_LEAKS, MD_LEAKS = 20, 5
@@ -77,10 +78,11 @@ def _pii_benchmark(path: Path) -> list[Document]:
 
 def _candidates(names: Sequence[str]) -> list[Candidate]:
     chosen = []
-    if {"pipeline", "natasha", "regex"} & set(names):
-        chosen = [c for c in pipeline_candidates() if c.name in names]
-    if "rubert-pii" in names:
-        chosen.append(rubert_candidate())
+    rubert = RubertDetector() if {"rubert-pii", "pipeline+rubert"} & set(names) else None
+    if {"pipeline", "natasha", "regex", "pipeline+rubert"} & set(names):
+        chosen = [c for c in pipeline_candidates(rubert) if c.name in names]
+    if rubert and "rubert-pii" in names:
+        chosen.append(rubert_candidate(rubert))
     if OPUS in names:
         chosen.append(cached_llm_candidate(OPUS, OPUS_CACHE))
     return chosen

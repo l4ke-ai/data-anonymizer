@@ -1,0 +1,8 @@
+# Необязательная модель rubert-base-pii-ner (флаг --rubert). torch для CPU — около 1 ГБ.
+# Установка: uv pip install -r requirements-rubert.txt. Для GPU torch ставится из индекса cu128 (см. README),
+# устройство выбирает ANONYMIZER_RUBERT_DEVICE=cuda.
+# Модель скачивается с Hugging Face при первом запуске, дальше работает без сети; тексты никуда не уходят.
+--extra-index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch
+transformers

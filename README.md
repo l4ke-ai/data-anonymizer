@@ -33,9 +33,9 @@ py -m pip install -r requirements.txt
 </td><td>
 
 ```bash
-python3 -m venv .venv
+uv venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
 </td></tr>
@@ -66,6 +66,18 @@ python anonymize.py input output     # Windows: py anonymize.py input output
 ```
 
 В `output` появятся файлы `document_00001.txt`, `document_00002.txt` и так далее. Исходные файлы не меняются. Папка `output` должна не существовать: для повторного запуска укажите новую, например `output_2`.
+
+> [!TIP]
+> **Меньше пропусков ценой скорости:** флаг `--rubert` добавляет нейросеть [rubert-base-pii-ner](https://huggingface.co/redmadrobot-rnd/rubert-base-pii-ner). Она находит имена строчными и латиницей, адреса и номера документов, которые пропускают правила. Работает в 10–20 раз медленнее и требует около 1 ГБ на torch:
+>
+> ```bash
+> uv pip install -r requirements-rubert.txt
+> python anonymize.py --rubert input output
+> ```
+>
+> На видеокарте NVIDIA: `uv pip install --reinstall-package torch torch --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple`, затем `ANONYMIZER_RUBERT_DEVICE=cuda python anonymize.py --rubert input output`. По умолчанию модель работает на процессоре.
+>
+> Модель скачивается с Hugging Face при первом запуске, дальше работает без сети. Тексты никуда не отправляются.
 
 ### 4. Проверьте и передайте
 
