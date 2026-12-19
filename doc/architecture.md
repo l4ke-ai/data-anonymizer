@@ -57,11 +57,11 @@ GRASP:
 
 - **Controller**: `cli.main` только координирует.
 - **Information Expert**: пересечения решает `spans`, список приватных полей знает `privacy`.
-- **Creator**: рабочий набор объектов создают `build_redactor` и `default_registry`.
+- **Creator**: рабочий набор объектов создают `factory.build_redactor` и `default_registry`.
 - **Polymorphism**: формат выбирается по реестру, без ветвления по расширению.
 - **Pure Fabrication**: `pipeline` и реестр не отражают предметные понятия, но разгружают остальное.
 - **Protected Variations**: Natasha и python-docx закрыты адаптерами.
-- **Low Coupling / High Cohesion**: читатели получают функцию `redact` и не знают о детекторах.
+- **Low Coupling / High Cohesion**: читатели получают функцию `redact` и не знают о детекторах. Метки всех детекторов и `spans` берутся из `labels.py`, а не пишутся строками; конкретные детекторы знает только `factory.py`.
 
 ## Осознанные компромиссы
 
