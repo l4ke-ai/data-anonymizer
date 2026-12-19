@@ -47,7 +47,8 @@ make eval
 `--write-baseline eval/baseline.json` и коммитят вместе с причиной. Полный прогон
 (800 документов) на self-hosted runner: workflow `Full quality eval`, только вручную.
 Целевые ориентиры (leak rate < 1%, recall > 99%, precision > 95%) пока недостижимы: текущий
-`pipeline` даёт leak rate 0.0187 на синтетике и 0.27 на hard cases. Baseline фиксирует
+`pipeline` даёт leak rate 0.0 на synthetic и hard, но 0.0994 на pii_benchmark и 0.1289 на NEREL
+(актуальные числа: `reports/summary.csv`). Baseline фиксирует
 текущее состояние, а не цель, и не гарантирует анонимность.
 
 ## 🗂️ Данные
@@ -129,19 +130,21 @@ DOCX с ПДн в колонтитулах и сноске собирается 
 
 ## RuBERT в ансамбле
 
-Прогон на CPU (synthetic 200 документов, seed 2026, и hard 30 документов; один процесс, 686 % CPU):
+Полный прогон на SHA `cea7855` (RuBERT на RTX 3060, seed 2026; подробности в `reports/manifest.json`):
 
 | Кандидат | Набор | leak_rate | over_masking | docs/s |
 | --- | --- | --- | --- | --- |
-| `pipeline` | synthetic | 0.0139 | 0.3534 | 31.6 |
-| `pipeline+rubert` | synthetic | 0.0006 | 0.3534 | 2.4 |
-| `rubert-pii` | synthetic | 0.1196 | 0.0573 | 3.7 |
-| `pipeline` | hard | 0.0 | 0.1874 | 399.6 |
-| `pipeline+rubert` | hard | 0.0 | 0.1906 | 16.1 |
+| `pipeline` | synthetic | 0.0 | 0.3265 | 32.3 |
+| `pipeline+rubert` | synthetic | 0.0 | 0.3293 | 12.5 |
+| `pipeline` | pii_benchmark | 0.0994 | 0.3816 | 85.5 |
+| `pipeline+rubert` | pii_benchmark | 0.0110 | 0.3584 | 46.6 |
+| `pipeline` | collection3 | 0.0127 | 0.1332 | 11.6 |
+| `pipeline+rubert` | collection3 | 0.0052 | 0.1372 | 7.0 |
 
-Вывод: ансамбль убирает почти все оставшиеся пропуски (0.0139 → 0.0006) без роста лишней маскировки на synthetic,
-но на CPU в 13 раз медленнее. Поэтому RuBERT остаётся включаемым флагом `--rubert`, по умолчанию выключен.
-`pii_benchmark` и NEREL в этом прогоне не использовались: файлов нет на машине.
+Вывод: ансамбль снижает утечки на всех наборах почти без роста лишней маскировки, но замедляет
+обработку (~2,6 раза на GPU, около 16 раз на CPU) и требует torch и модель около 700 МБ. Поэтому RuBERT
+остаётся включаемым флагом `--rubert`, по умолчанию выключен; для конфиденциальных данных его рекомендуется
+включать. Полные таблицы и выводы: `reports/report.md`, `reports/conclusions.md`.
 
 Видеокарта: `ANONYMIZER_RUBERT_DEVICE=cuda` (нужен torch с CUDA, см. README). Замер на RTX 3060, строка из 1 тыс. символов:
 0.027 с против 0.181 с на CPU, то же число найденных фрагментов.
