@@ -4,6 +4,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from anonymizer.audit import Audit
 from anonymizer.readers import Reader
 from anonymizer.redactor import Redact
 
@@ -12,6 +13,8 @@ from anonymizer.redactor import Redact
 class Report:
     processed: int
     failed: int
+    # Номер документа и названия признаков (без самих значений): проверить вручную.
+    suspicious: tuple[tuple[int, tuple[str, ...]], ...] = ()
 
 
 def collect_files(source: Path, readers: Mapping[str, Reader]) -> tuple[list[Path], int]:
@@ -23,21 +26,34 @@ def collect_files(source: Path, readers: Mapping[str, Reader]) -> tuple[list[Pat
     return files, len(candidates) - len(files)
 
 
-def process_files(
+def process_files(  # noqa: PLR0913, PLR0917  (аудит добавлен необязательным последним)
     files: Sequence[Path],
     destination: Path,
     readers: Mapping[str, Reader],
     redact: Redact,
     on_error: Callable[[int, Exception], None],
+    audit: Audit | None = None,
 ) -> Report:
     """Пишет document_NNNNN.txt: исходные имена и метаданные не копируются."""
     destination.mkdir(parents=True, mode=0o700)
     failed = 0
+    suspicious: list[tuple[int, tuple[str, ...]]] = []
     for number, path in enumerate(files, 1):
         try:
             result = readers[path.suffix.lower()].read(path, redact)
             (destination / f"document_{number:05d}.txt").write_text(result, encoding="utf-8")
+            if audit is not None:
+                reasons = _audited(audit, result)
+                if reasons:
+                    suspicious.append((number, reasons))
         except Exception as error:  # один битый файл не останавливает пакет
             failed += 1
             on_error(number, error)
-    return Report(processed=len(files) - failed, failed=failed)
+    return Report(len(files) - failed, failed, tuple(suspicious))
+
+
+def _audited(audit: Audit, result: str) -> tuple[str, ...]:
+    try:
+        return tuple(audit(result))
+    except Exception:  # сбой проверки не должен выглядеть как «чисто»
+        return ("audit-failed",)
