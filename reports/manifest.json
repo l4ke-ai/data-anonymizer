@@ -1,0 +1,81 @@
+{
+  "source_ref": "d9f01fe4f71a438c127bd1108c9f77d50351026c",
+  "started_utc": "2026-12-19T12:51:37.045501+00:00",
+  "seed": 2026,
+  "synthetic_count": 800,
+  "reference_date": "2026-12-01",
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "cpu_count": 9,
+  "versions": {
+    "faker": "40.83.0",
+    "natasha": "1.6.0",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "rubert": {
+    "name": "redmadrobot-rnd/rubert-base-pii-ner",
+    "revision": "c802e8cd26f85d1cf920973ea6f83965a0618d63",
+    "device": "cpu",
+    "revision_source": "Снимок скачан до прогона по URL закреплённого коммита; refs/main локального HF-кэша совпадает."
+  },
+  "reuse_detectors": true,
+  "requested_datasets": [
+    "synthetic",
+    "hard",
+    "clean_context",
+    "runne",
+    "collection3",
+    "factrueval",
+    "nerel",
+    "pii_benchmark",
+    "ru_pii_synthetic",
+    "pii_synthetic_ru"
+  ],
+  "requested_candidates": [
+    "pipeline",
+    "natasha",
+    "regex",
+    "rubert-pii",
+    "pipeline+rubert",
+    "claude-opus-5-5"
+  ],
+  "loaded_datasets": {
+    "synthetic": {
+      "docs": 800,
+      "gold": 13554,
+      "sha256": "9ac79ea59f69828ef838fddbad61d480af0784cae25564b19b0ebd217da3a1f1"
+    },
+    "hard": {
+      "docs": 30,
+      "gold": 48,
+      "sha256": "1e203be17efce2a03a47872435ebd0ef2624d6a4923c86de4cf205fea79e34c0"
+    },
+    "clean_context": {
+      "docs": 24,
+      "gold": 0,
+      "sha256": "4db6e986cdc36051b83845c5e0a6cb7aa40fd4aac904c1209346a3bda1c458ba"
+    },
+    "runne": {
+      "docs": 93,
+      "gold": 2197,
+      "sha256": "777298eb5b74683153a52cb07925640a3365cf706426229ab5c71df82dd501b3"
+    }
+  },
+  "missing_datasets": [],
+  "cache_gaps": [
+    "claude-opus-5-5/synthetic: 0 из 800",
+    "claude-opus-5-5/hard: 20 из 30"
+  ],
+  "pending_datasets": [
+    "collection3",
+    "factrueval",
+    "nerel",
+    "pii_benchmark",
+    "ru_pii_synthetic",
+    "pii_synthetic_ru"
+  ],
+  "omp_num_threads": "4",
+  "mkl_num_threads": "4",
+  "snapshot_status": "partial: full run not completed"
+}
