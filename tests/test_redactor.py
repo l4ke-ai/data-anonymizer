@@ -1,6 +1,6 @@
 import unittest
 
-from anonymizer.detectors.natasha_ner import title_odd_case
+from anonymizer.detectors.noise import title_odd_case
 from anonymizer.spans import Span, merge_spans
 from tests.fakes import offline_redactor
 
@@ -82,3 +82,11 @@ class OddCaseTests(unittest.TestCase):
         for source, expected in cases:
             with self.subTest(source=source):
                 self.assertEqual(title_odd_case(source), expected)
+
+
+class FactoryTests(unittest.TestCase):
+    def test_unknown_optional_detector_is_rejected(self):
+        from anonymizer.factory import build_redactor  # noqa: PLC0415
+
+        with self.assertRaises(ValueError):
+            build_redactor(optional=("nonexistent",))

@@ -76,7 +76,17 @@ class CLITests(unittest.TestCase):
             contextlib.redirect_stdout(io.StringIO()),
         ):
             self.assertEqual(main(argv), 0)
-        build.assert_called_once_with(rubert=True)
+        build.assert_called_once_with(optional=("rubert",))
+
+    def test_injected_factory_wins_over_rubert_flag(self):
+        (self.source / "good.txt").write_text("Звоните Ивану", encoding="utf-8")
+        argv = ["--rubert", str(self.source), str(self.output)]
+        with (
+            mock.patch("anonymizer.cli.build_redactor") as build,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(main(argv, offline_redactor), 0)
+        build.assert_not_called()
 
     def test_blind_detector_creates_nothing(self):
         (self.source / "good.txt").write_text("Допустимый текст", encoding="utf-8")

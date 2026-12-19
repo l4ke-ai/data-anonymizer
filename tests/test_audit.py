@@ -6,7 +6,7 @@ from pathlib import Path
 
 from anonymizer.audit import audit_text
 from anonymizer.cli import main
-from anonymizer.pipeline import process_files
+from anonymizer.pipeline import Processing, process_files
 from anonymizer.readers import default_registry
 from anonymizer.redactor import Redactor
 from anonymizer.selfcheck import verify_audit
@@ -39,6 +39,10 @@ class RedactorAuditTests(unittest.TestCase):
         blind = Redactor([], reviewers=[FakeNerDetector()])
         self.assertIn("ner", blind.audit("пишите Анна Петрова"))
 
+    def test_audit_rules_are_injectable(self):
+        redactor = Redactor([], audit_rules=lambda text: ["custom"])
+        self.assertEqual(redactor.audit("любой текст"), ["custom"])
+
     def test_second_opinion_skips_labels(self):
         redactor = Redactor([], reviewers=[FakeNerDetector()])
         self.assertEqual(redactor.audit("пишите [PER]"), [])
@@ -50,9 +54,8 @@ class PipelineAuditTests(unittest.TestCase):
             root = Path(tmp)
             source = root / "a.txt"
             source.write_text(text, encoding="utf-8")
-            return process_files(
-                [source], root / "out", default_registry(), lambda t: t, lambda *_: None, audit
-            )
+            processing = Processing(default_registry(), lambda t: t, lambda *_: None, audit)
+            return process_files([source], root / "out", processing)
 
     def test_leak_is_marked_for_manual_review(self):
         report = self.run_pipeline("Пишите ivan@mailbox", offline_redactor().audit)

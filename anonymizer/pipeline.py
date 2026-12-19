@@ -26,29 +26,32 @@ def collect_files(source: Path, readers: Mapping[str, Reader]) -> tuple[list[Pat
     return files, len(candidates) - len(files)
 
 
-def process_files(  # noqa: PLR0913, PLR0917  (аудит добавлен необязательным последним)
-    files: Sequence[Path],
-    destination: Path,
-    readers: Mapping[str, Reader],
-    redact: Redact,
-    on_error: Callable[[int, Exception], None],
-    audit: Audit | None = None,
-) -> Report:
+@dataclass(frozen=True)
+class Processing:
+    """Чем обрабатывать файлы: читатели, обезличивание, реакция на ошибку, необязательный аудит."""
+
+    readers: Mapping[str, Reader]
+    redact: Redact
+    on_error: Callable[[int, Exception], None]
+    audit: Audit | None = None
+
+
+def process_files(files: Sequence[Path], destination: Path, processing: Processing) -> Report:
     """Пишет document_NNNNN.txt: исходные имена и метаданные не копируются."""
     destination.mkdir(parents=True, mode=0o700)
     failed = 0
     suspicious: list[tuple[int, tuple[str, ...]]] = []
     for number, path in enumerate(files, 1):
         try:
-            result = readers[path.suffix.lower()].read(path, redact)
+            result = processing.readers[path.suffix.lower()].read(path, processing.redact)
             (destination / f"document_{number:05d}.txt").write_text(result, encoding="utf-8")
-            if audit is not None:
-                reasons = _audited(audit, result)
+            if processing.audit is not None:
+                reasons = _audited(processing.audit, result)
                 if reasons:
                     suspicious.append((number, reasons))
         except Exception as error:  # один битый файл не останавливает пакет
             failed += 1
-            on_error(number, error)
+            processing.on_error(number, error)
     return Report(len(files) - failed, failed, tuple(suspicious))
 
 

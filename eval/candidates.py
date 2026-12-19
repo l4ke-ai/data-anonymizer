@@ -45,7 +45,7 @@ def _from_detectors(name: str, detectors: Iterable[Detector]) -> Candidate:
 
 
 def pipeline_candidates(rubert: RubertDetector | None = None) -> list[Candidate]:
-    """Сборка как в build_redactor() и её части; с rubert — ещё build_redactor(rubert=True)."""
+    """Сборка как в build_redactor() и её части; с rubert — как с optional=("rubert",)."""
     natasha, regex, ipv6 = NatashaDetector(), RegexDetector(), Ipv6Detector()
     chosen = [
         _from_detectors("pipeline", [natasha, regex, ipv6]),

@@ -76,7 +76,7 @@ DOCX с ПДн в колонтитулах и сноске собирается 
 | `natasha` | только Natasha (абляция) |
 | `regex` | только регулярные выражения (абляция) |
 | `rubert-pii` | только `RubertDetector`: [`redmadrobot-rnd/rubert-base-pii-ner`](https://huggingface.co/redmadrobot-rnd/rubert-base-pii-ner), построчно на CPU |
-| `pipeline+rubert` | `pipeline` + `RubertDetector`, тот же набор, что в `build_redactor(rubert=True)` (флаг `--rubert`) |
+| `pipeline+rubert` | `pipeline` + `RubertDetector`, тот же набор, что в `build_redactor(optional=("rubert",))` (флаг `--rubert`) |
 | `claude-opus-5-5` | верхняя планка: ответы на промпт из `eval/candidates.py`, читаются из `eval/cache/claude-opus-5-5.jsonl` |
 
 Метки кандидатов сопоставлены с метками эталона в одной таблице: `eval/labels.py`.

@@ -4,6 +4,7 @@ import os
 from collections.abc import Callable, Iterator
 from typing import Any
 
+from anonymizer.labels import DOCUMENT, IDENTIFIER, IP, LOCATION, PERSON
 from anonymizer.spans import Span
 
 RUBERT_MODEL = "redmadrobot-rnd/rubert-base-pii-ner"
@@ -12,24 +13,24 @@ DEVICE_ENV = "ANONYMIZER_RUBERT_DEVICE"
 
 # Метки модели -> метки остальных детекторов: одинаковая метка на пересечении не даёт [PII].
 _LABELS = {
-    "FIRST_NAME": "PER",
-    "MIDDLE_NAME": "PER",
-    "LAST_NAME": "PER",
-    "COUNTRY": "LOC",
-    "REGION": "LOC",
-    "DISTRICT": "LOC",
-    "CITY": "LOC",
-    "STREET": "LOC",
-    "HOUSE": "LOC",
-    "PASSPORT": "DOCUMENT",
-    "INN": "DOCUMENT",
-    "SNILS": "DOCUMENT",
-    "OMS": "DOCUMENT",
-    "DRIVER_LICENSE": "DOCUMENT",
-    "MILITARY_ID": "DOCUMENT",
-    "BIRTH_CERTIFICATE": "DOCUMENT",
-    "CREDIT_CARD": "ID",
-    "IP_ADDRESS": "IP",
+    "FIRST_NAME": PERSON,
+    "MIDDLE_NAME": PERSON,
+    "LAST_NAME": PERSON,
+    "COUNTRY": LOCATION,
+    "REGION": LOCATION,
+    "DISTRICT": LOCATION,
+    "CITY": LOCATION,
+    "STREET": LOCATION,
+    "HOUSE": LOCATION,
+    "PASSPORT": DOCUMENT,
+    "INN": DOCUMENT,
+    "SNILS": DOCUMENT,
+    "OMS": DOCUMENT,
+    "DRIVER_LICENSE": DOCUMENT,
+    "MILITARY_ID": DOCUMENT,
+    "BIRTH_CERTIFICATE": DOCUMENT,
+    "CREDIT_CARD": IDENTIFIER,
+    "IP_ADDRESS": IP,
 }
 
 
