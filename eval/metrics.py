@@ -62,6 +62,8 @@ class Tally:
     gold: Counter[str] = field(default_factory=Counter)
     leaked: Counter[str] = field(default_factory=Counter)
     found_any: Counter[str] = field(default_factory=Counter)
+    fully_masked: Counter[str] = field(default_factory=Counter)
+    partially_masked: Counter[str] = field(default_factory=Counter)
     found_label: Counter[str] = field(default_factory=Counter)
     predicted: Counter[str] = field(default_factory=Counter)
     correct_any: Counter[str] = field(default_factory=Counter)
@@ -141,7 +143,15 @@ def evaluate(candidate: Candidate, docs: Iterable[Document]) -> Tally:
             tally.correct_any[pred.label] += bool(hits)
             tally.correct_label[pred.label] += any(label_matches(g.label, pred.label) for g in hits)
 
-        masked = _positions(predicted)
+        covered = _positions(predicted)
+        for gold in doc.gold:
+            inside = sum(i in covered for i in range(gold.start, gold.end))
+            if inside == gold.end - gold.start:
+                tally.fully_masked[gold.label] += 1
+            elif inside:
+                tally.partially_masked[gold.label] += 1
+
+        masked = covered
         tally.masked_chars += len(masked)
         tally.masked_non_pii_chars += len(masked - _positions(doc.gold))
     return tally

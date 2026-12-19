@@ -1,5 +1,6 @@
 """Синтетический эталон: шаблоны документов + Faker ru_RU, разметка известна при сборке."""
 
+import datetime
 import random
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -124,6 +125,11 @@ class Person:
         return [last, " ", first, middle] if surname_first else [first, middle, " ", last]
 
 
+# Опорная дата вместо «сегодня»: один seed даёт одни и те же документы в любой день.
+REFERENCE_DATE = datetime.date(2026, 12, 1)
+BIRTH_FROM, BIRTH_TO = datetime.date(1940, 1, 1), datetime.date(2008, 12, 1)
+
+
 class Generator:
     """Детерминированный генератор: один seed — один и тот же набор документов."""
 
@@ -146,10 +152,12 @@ class Generator:
         return Person(last, first, middle, female)
 
     def date(self) -> str:
-        return str(self.fake.date_between("-5y", "today").strftime("%d.%m.%Y"))
+        start = REFERENCE_DATE - datetime.timedelta(days=5 * 365)
+        return str(self.fake.date_between_dates(start, REFERENCE_DATE).strftime("%d.%m.%Y"))
 
     def dob(self) -> Item:
-        return ("DATE_OF_BIRTH", str(self.fake.date_of_birth(minimum_age=18).strftime("%d.%m.%Y")))
+        born = self.fake.date_between_dates(BIRTH_FROM, BIRTH_TO)
+        return ("DATE_OF_BIRTH", str(born.strftime("%d.%m.%Y")))
 
     def phone(self) -> Item:
         return ("PHONE", str(self.fake.phone_number()))
