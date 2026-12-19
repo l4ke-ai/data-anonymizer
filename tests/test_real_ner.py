@@ -51,6 +51,17 @@ class RealNERTests(unittest.TestCase):
             self.assertNotIn(value, output)
         self.assertIn("called", output)
 
+    def test_real_ner_keeps_document_title(self):
+        for title in ("ЗАЯВЛЕНИЕ", "ДОВЕРЕННОСТЬ", "АНКЕТА ЧЛЕНА ОБЩЕСТВА"):
+            with self.subTest(title=title):
+                self.assertEqual(self.redactor.clean(title), title)
+
+    def test_real_ner_still_masks_organization(self):
+        self.assertNotIn("Гранит", self.redactor.clean("Директору ООО «Гранит» от заявителя"))
+
+    def test_real_ner_keeps_abbreviation_label(self):
+        self.assertIn("Эл. почта", self.redactor.clean("Эл. почта: ivan@example.invalid"))
+
     def test_real_ner_finds_caps_fio_label(self):
         output = self.redactor.clean("ФИО ПОЛУЧАТЕЛЯ ВОЛКОВА ЕЛЕНА")
         self.assertNotIn("ВОЛКОВА", output)
@@ -96,17 +107,6 @@ class RealRubertTests(unittest.TestCase):
         output = self.redactor.clean("пиши агата лукина, срок 30 дней")
         self.assertNotIn("лукина", output)
         self.assertIn("срок 30 дней", output)
-
-    def test_real_ner_keeps_document_title(self):
-        for title in ("ЗАЯВЛЕНИЕ", "ДОВЕРЕННОСТЬ", "АНКЕТА ЧЛЕНА ОБЩЕСТВА"):
-            with self.subTest(title=title):
-                self.assertEqual(self.redactor.clean(title), title)
-
-    def test_real_ner_still_masks_organization(self):
-        self.assertNotIn("Гранит", self.redactor.clean("Директору ООО «Гранит» от заявителя"))
-
-    def test_real_ner_keeps_abbreviation_label(self):
-        self.assertIn("Эл. почта", self.redactor.clean("Эл. почта: ivan@example.invalid"))
 
 
 if __name__ == "__main__":
