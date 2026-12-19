@@ -12,6 +12,7 @@ SUMMARY_METRICS = {
     "leak_rate": "max",
     "over_masking": "max",
     "recall_any": "min",
+    "recall_full": "min",
     "precision_any": "min",
 }
 DEFAULT_TOLERANCE = {"summary": 0.005, "by_gold": 0.02}

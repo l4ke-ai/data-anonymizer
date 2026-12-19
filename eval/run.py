@@ -1,6 +1,7 @@
 """Прогон кандидатов по наборам данных: CSV и markdown-отчёт в каталог --out."""
 
 import argparse
+import importlib.metadata
 import sys
 import tempfile
 from collections.abc import Callable, Sequence
@@ -32,7 +33,7 @@ from eval.report import (
     summary_row,
     write_csv,
 )
-from eval.synthetic import generate
+from eval.synthetic import REFERENCE_DATE, generate
 
 OPUS = "claude-opus-5-5"
 OPUS_CACHE = Path(__file__).parent / "cache" / f"{OPUS}.jsonl"
@@ -121,10 +122,31 @@ def _docx_rows() -> list[Row]:
     return [{"part": part, "lost_values": len(values)} for part, values in lost.items()]
 
 
-def _report(summary: list[Row], by_gold: list[Row], leaks: list[Row], docx: list[Row]) -> str:
+def _provenance(args: argparse.Namespace) -> str:
+    try:
+        faker_version = importlib.metadata.version("faker")
+    except importlib.metadata.PackageNotFoundError:
+        faker_version = "не установлен"
+    return (
+        f"Синтетика: seed {args.seed}, документов {args.synthetic_count}, "
+        f"опорная дата {REFERENCE_DATE}, Faker {faker_version}.\n"
+    )
+
+
+def _coverage_note(gaps: list[str]) -> str:
+    """Пропущенные документы (кэш LLM) видны в отчёте, а не только в stderr."""
+    if not gaps:
+        return ""
+    return "\nПокрытие кэша неполное (документов оценено): " + "; ".join(gaps) + ".\n"
+
+
+def _report(
+    summary: list[Row], by_gold: list[Row], leaks: list[Row], docx: list[Row], note: str
+) -> str:
     parts = [
         "# Оценка обезличивания\n",
         "Сгенерировано `python -m eval`. Выводы: `reports/conclusions.md`.\n",
+        note,
     ]
     parts += ["## Сводка\n", markdown_table(summary)]
     parts += ["## Доля утечек по типу эталона\n", markdown_table(_leak_pivot(by_gold))]
@@ -163,6 +185,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     by_gold: list[Row] = []
     by_pred: list[Row] = []
     leaks: list[Row] = []
+    gaps: list[str] = []
     for dataset, load in _datasets(args).items():
         docs = load()
         _note(f"{dataset}: {len(docs)} документов")
@@ -171,10 +194,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 continue
             check_allowed(candidate, dataset)
             tally: Tally = evaluate(candidate, docs)
+            if tally.docs < len(docs):
+                gaps.append(f"{candidate.name}/{dataset}: {tally.docs} из {len(docs)}")
+                _note(f"{candidate.name}/{dataset}: покрытие кэша {tally.docs}/{len(docs)}")
             if not tally.docs:
-                _note(f"{candidate.name}/{dataset}: нет ответов в кэше")
                 continue
             row = summary_row(candidate.name, dataset, tally)
+            row["coverage"] = round(tally.docs / len(docs), 4)
             if candidate.external:
                 row["docs_per_sec"] = "n/a"  # ответы из кэша, время не измеряется
             _note(f"{candidate.name}/{dataset}: leak_rate {row['leak_rate']}")
@@ -188,7 +214,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     write_csv(args.out / "by_pred.csv", by_pred)
     write_csv(args.out / "leaks.csv", leaks)
     write_csv(args.out / "docx.csv", docx)
-    (args.out / "report.md").write_text(_report(summary, by_gold, leaks, docx), encoding="utf-8")
+    (args.out / "report.md").write_text(
+        _report(summary, by_gold, leaks, docx, _provenance(args) + _coverage_note(gaps)),
+        encoding="utf-8",
+    )
     if args.write_baseline:
         write_baseline(args.write_baseline, summary, by_gold)
     if args.check:

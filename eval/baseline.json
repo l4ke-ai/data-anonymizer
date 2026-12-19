@@ -19,7 +19,11 @@
     "regex/hard/leak_rate": 0.4583,
     "regex/hard/over_masking": 0.2225,
     "regex/hard/recall_any": 0.5208,
-    "regex/hard/precision_any": 0.9688
+    "regex/hard/precision_any": 0.9688,
+    "pipeline/synthetic/recall_full": 0.9808,
+    "regex/synthetic/recall_full": 0.5562,
+    "pipeline/hard/recall_full": 1.0,
+    "regex/hard/recall_full": 0.5208
   },
   "by_gold": {
     "pipeline/synthetic/APARTMENT": 0.0,
