@@ -45,6 +45,13 @@ _CASES: dict[str, list[Item]] = {
     "name-caps": ["ФИО ПОЛУЧАТЕЛЯ ", ("LAST_NAME", "ВОЛКОВА"), " ", ("FIRST_NAME", "ЕЛЕНА")],
     "snils-no-separators": ["снилс ", ("SNILS", "12345678901")],
     "card-dashes": ["Карта ", ("CREDIT_CARD", "2200-1234-5678-9012")],
+    "passport-separate": ["Паспорт ", ("PASSPORT", "88 15"), ", номер ", ("PASSPORT", "451234")],
+    "email-at-parens": ["Пишите ", ("EMAIL", "petrov.test (at) example.com"), " днём."],
+    "address-shosse": [("STREET", "Дмитровское шоссе"), ", дом ", ("HOUSE", "10")],
+    "address-ul-no-dot": ["Живу на ", ("STREET", "ул Жукова"), ", ", ("HOUSE", "5")],
+    "address-translit": [("STREET", "ul. Abaya"), " D. ", ("HOUSE", "10")],
+    "address-house-only": ["В д. ", ("HOUSE", "200"), ", оф. ", ("APARTMENT", "18")],
+    "url-no-scheme": ["Сайт ", ("URL", "example.com/path?x=1"), " работает."],
     "article-not-pii": ["Артикул AB1234567 на складе, ", ("FIRST_NAME", "Олег"), " проверил."],
 }
 # Перенос строки между именем и фамилией: значения задаются после сборки.

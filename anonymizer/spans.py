@@ -6,6 +6,7 @@ from dataclasses import dataclass
 MIXED_LABEL = "PII"
 # Общая метка для длинных номеров: уступает более точной метке, которая её накрывает.
 FALLBACK_LABEL = "ID"
+_INSIDE_EMAIL = frozenset({"URL", "TELEGRAM"})
 
 
 @dataclass(frozen=True, order=True)
@@ -38,6 +39,9 @@ def _merged_label(last: Span, span: Span) -> str:
         return last.label
     if last.label == FALLBACK_LABEL and span.start == last.start and span.end >= last.end:
         return span.label
+    # Адрес сайта или ник внутри e-mail: «name (at) example.com» остаётся EMAIL.
+    if last.label == "EMAIL" and span.label in _INSIDE_EMAIL and span.end <= last.end:
+        return last.label
     return MIXED_LABEL
 
 
