@@ -1,36 +1,38 @@
 {
-  "source_ref": "d9f01fe4f71a438c127bd1108c9f77d50351026c",
-  "started_utc": "2026-12-19T12:51:37.045501+00:00",
+  "source_ref": "cea7855230e441b2fbaf649ebeaffdf8bde35227",
+  "started_utc": "2026-12-19T13:31:10.996986+00:00",
   "seed": 2026,
   "synthetic_count": 800,
   "reference_date": "2026-12-01",
-  "python": "3.12.16",
+  "python": "3.12.13",
   "machine": "x86_64",
-  "cpu_count": 9,
+  "cpu_count": 12,
+  "processor": "",
+  "omp_num_threads": null,
+  "mkl_num_threads": null,
   "versions": {
     "faker": "40.83.0",
     "natasha": "1.6.0",
-    "torch": "2.16.0+cpu",
+    "torch": "2.16.0",
     "transformers": "5.27.1"
   },
   "rubert": {
     "name": "redmadrobot-rnd/rubert-base-pii-ner",
     "revision": "c802e8cd26f85d1cf920973ea6f83965a0618d63",
-    "device": "cpu",
-    "revision_source": "Снимок скачан до прогона по URL закреплённого коммита; refs/main локального HF-кэша совпадает."
+    "device": "cuda"
   },
   "reuse_detectors": true,
   "requested_datasets": [
     "synthetic",
     "hard",
-    "clean_context",
+    "pii_benchmark",
+    "nerel",
+    "ru_pii_synthetic",
+    "pii_synthetic_ru",
     "runne",
     "collection3",
     "factrueval",
-    "nerel",
-    "pii_benchmark",
-    "ru_pii_synthetic",
-    "pii_synthetic_ru"
+    "clean_context"
   ],
   "requested_candidates": [
     "pipeline",
@@ -44,22 +46,52 @@
     "synthetic": {
       "docs": 800,
       "gold": 13554,
-      "sha256": "9ac79ea59f69828ef838fddbad61d480af0784cae25564b19b0ebd217da3a1f1"
+      "sha256": "d8e264a2d26118287e5dc7a5b58a96cb188a800dc398a06c2af10a714e082151"
     },
     "hard": {
       "docs": 30,
       "gold": 48,
       "sha256": "1e203be17efce2a03a47872435ebd0ef2624d6a4923c86de4cf205fea79e34c0"
     },
-    "clean_context": {
-      "docs": 24,
-      "gold": 0,
-      "sha256": "4db6e986cdc36051b83845c5e0a6cb7aa40fd4aac904c1209346a3bda1c458ba"
+    "pii_benchmark": {
+      "docs": 2841,
+      "gold": 5614,
+      "sha256": "386cede3aa6b8abd5d0be2d1f85f27e2bd03400246c21d3a2577823dc1d7c902"
+    },
+    "nerel": {
+      "docs": 93,
+      "gold": 2529,
+      "sha256": "3fbfe1cf34f9feaf93967b8746bf51d178424e6b870a601e1bac7c67b3e09d19"
+    },
+    "ru_pii_synthetic": {
+      "docs": 2223,
+      "gold": 3327,
+      "sha256": "2fe4b1e48e5e1b845943699c8209cc735c0cd84e1c9cd0195d180c3a33a9535b"
+    },
+    "pii_synthetic_ru": {
+      "docs": 4500,
+      "gold": 5297,
+      "sha256": "d6742b69be9f0a3651ebe66b9c6f870ef5a110c8d32a7582da0dcaaafdf74306"
     },
     "runne": {
       "docs": 93,
       "gold": 2197,
       "sha256": "777298eb5b74683153a52cb07925640a3365cf706426229ab5c71df82dd501b3"
+    },
+    "collection3": {
+      "docs": 1000,
+      "gold": 25304,
+      "sha256": "a1f018240e0dbeb5bd36de87202e54ed03ac1f68724ec801af13ab797a09cd89"
+    },
+    "factrueval": {
+      "docs": 132,
+      "gold": 4861,
+      "sha256": "e0e8b95e539b0ddde10ace8f2db41d3aa5a0edcccdc8829a8aaac29b3febd1e3"
+    },
+    "clean_context": {
+      "docs": 24,
+      "gold": 0,
+      "sha256": "4db6e986cdc36051b83845c5e0a6cb7aa40fd4aac904c1209346a3bda1c458ba"
     }
   },
   "missing_datasets": [],
@@ -67,15 +99,5 @@
     "claude-opus-5-5/synthetic: 0 из 800",
     "claude-opus-5-5/hard: 20 из 30"
   ],
-  "pending_datasets": [
-    "collection3",
-    "factrueval",
-    "nerel",
-    "pii_benchmark",
-    "ru_pii_synthetic",
-    "pii_synthetic_ru"
-  ],
-  "omp_num_threads": "4",
-  "mkl_num_threads": "4",
-  "snapshot_status": "partial: full run not completed"
+  "pending_datasets": []
 }
