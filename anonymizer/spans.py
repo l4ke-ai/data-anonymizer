@@ -49,6 +49,11 @@ def _merged_label(last: Span, span: Span) -> str:
 
 def apply_spans(text: str, spans: Iterable[Span]) -> str:
     """Заменяет непересекающиеся отсортированные интервалы на [МЕТКА]."""
-    for span in reversed(list(spans)):
-        text = f"{text[: span.start]}[{span.label}]{text[span.end :]}"
-    return text
+    parts: list[str] = []
+    cursor = 0
+    for span in spans:
+        parts.append(text[cursor : span.start])
+        parts.append(f"[{span.label}]")
+        cursor = span.end
+    parts.append(text[cursor:])
+    return "".join(parts)
