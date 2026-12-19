@@ -7,7 +7,7 @@
 ```text
 cli.main
  ├─ pipeline.collect_files      какие файлы брать
- ├─ redactor.build_redactor     NatashaDetector + RegexDetector + Ipv6Detector (+ RubertDetector с --rubert)
+ ├─ factory.build_redactor      NatashaDetector + RegexDetector + Ipv6Detector (+ RubertDetector с --rubert)
  ├─ selfcheck.verify_detector   без этого результаты не создаются
  ├─ selfcheck.verify_audit      аудит обязан заметить заведомо нескрытые данные
  └─ pipeline.process_files

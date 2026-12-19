@@ -3,7 +3,8 @@ import os
 import unittest
 
 from anonymizer.detectors import RubertDetector
-from anonymizer.redactor import Redactor, build_redactor
+from anonymizer.factory import build_redactor
+from anonymizer.redactor import Redactor
 from anonymizer.spans import Span
 
 
@@ -89,7 +90,7 @@ class RealRubertTests(unittest.TestCase):
     def setUpClass(cls):
         if not importlib.util.find_spec("transformers"):
             raise unittest.SkipTest("transformers not installed; see requirements-rubert.txt")
-        cls.redactor = build_redactor(rubert=True)
+        cls.redactor = build_redactor(optional=("rubert",))
 
     def test_lower_case_name_and_neutral_text(self):
         output = self.redactor.clean("пиши агата лукина, срок 30 дней")

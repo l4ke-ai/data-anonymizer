@@ -48,7 +48,7 @@ pre-commit install
 
 **Новый детектор**
 
-Реализуйте `detect(text) -> Iterable[Span]` и подключите в `build_redactor`. Пересечения объединятся сами.
+Реализуйте `detect(text) -> Iterable[Span]` и подключите в `factory.build_redactor` (необязательный — записью в `OPTIONAL_DETECTORS`). Пересечения объединятся сами.
 
 ## Диаграммы
 
