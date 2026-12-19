@@ -11,6 +11,7 @@ from eval.hard_cases import build_docx, docx_lost_values, hard_cases
 from eval.labels import LABEL_MAP
 from eval.loaders import (
     bio_spans,
+    is_personal,
     join_tokens,
     load_collection3,
     load_factrueval,
@@ -185,6 +186,22 @@ class NerCorpusLoaderTests(unittest.TestCase):
             Path(tmp, "book_1.objects").write_text(objects, encoding="utf-8")
             docs = load_factrueval(Path(tmp))
         self.assertEqual(docs[0].gold, (Span(4, 8, "PERSON"), Span(11, 16, "LOCATION")))
+
+    def test_is_personal_drops_abbreviations_adjectives_and_common_nouns(self):
+        for label, text in [
+            ("LOCATION", "РФ"),
+            ("COUNTRY", "американский"),
+            ("CITY", "московского"),
+            ("ORGANIZATION", "правительство"),
+        ]:
+            self.assertFalse(is_personal(label, text), text)
+        for label, text in [
+            ("PERSON", "правитель"),
+            ("LOCATION", "Крым"),
+            ("CITY", "Москва"),
+            ("ORGANIZATION", "Reuters"),
+        ]:
+            self.assertTrue(is_personal(label, text), text)
 
 
 class HuggingFaceLoaderTests(unittest.TestCase):

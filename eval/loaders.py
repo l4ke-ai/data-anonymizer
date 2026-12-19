@@ -174,6 +174,30 @@ def read_raw(path: Path) -> str:
         return stream.read()
 
 
+_PLACE_ADJECTIVE = re.compile(
+    r"[а-яё]{4,}(?:ий|ый|ой|ая|ое|ие|ые|ого|его|ому|ему|им|ым|ом|ем|ую|юю|их|ых|ими|ыми)", re.I
+)
+# Сокращения названий стран и союзов: сама страна не персональные данные.
+_PLACE_ABBREVIATIONS = frozenset({"РФ", "ЕС"})
+_PLACE_ORG_LABELS = frozenset(
+    {"LOCATION", "ORGANIZATION", "CITY", "COUNTRY", "STATE_OR_PROVINCE", "DISTRICT"}
+)
+
+
+def is_personal(label: str, text: str) -> bool:
+    """False для эталонных спанов, которые не идентифицируют конкретное место или организацию.
+
+    Отсекаются сокращения РФ/ЕС, прилагательные («американский», «московского») и названия
+    с маленькой буквы («правительство», «полиции»). Люди всегда остаются.
+    """
+    if label not in _PLACE_ORG_LABELS:
+        return True
+    text = text.strip()
+    if text in _PLACE_ABBREVIATIONS or text[:1].islower():
+        return False
+    return not (" " not in text and _PLACE_ADJECTIVE.fullmatch(text))
+
+
 def load_runne(directory: Path) -> list[Document]:
     """Каталог public_data RuNNE: тексты в test.jsonl, разметка в test_with_answers.jsonl.
 
@@ -193,6 +217,7 @@ def load_runne(directory: Path) -> list[Document]:
                 for start, end, label in answers[row["id"]]
                 if label in NEREL_TYPES
             ]
+            gold = [g for g in gold if is_personal(g.label, row["sentences"][g.start : g.end])]
             docs.append(Document(f"runne-{row['id']}", row["sentences"], tuple(sorted(gold))))
     return docs
 
@@ -214,6 +239,7 @@ def load_collection3(directory: Path) -> list[Document]:
             if label in COLLECTION3_LABELS and ";" not in offsets:
                 start, end = map(int, offsets.split())
                 gold.append(Span(start, end, COLLECTION3_LABELS[label]))
+        gold = [g for g in gold if is_personal(g.label, text[g.start : g.end])]
         docs.append(Document(f"collection3-{ann.stem}", text, tuple(sorted(gold))))
     return docs
 
@@ -249,5 +275,6 @@ def load_factrueval(directory: Path) -> list[Document]:
             if kind in FACTRUEVAL_SPANS and span_id in owners
         ]
         text = read_raw(txt)
+        gold = [g for g in gold if is_personal(g.label, text[g.start : g.end])]
         docs.append(Document(f"factrueval-{txt.stem}", text, tuple(sorted(gold))))
     return docs
