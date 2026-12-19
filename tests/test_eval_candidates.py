@@ -7,6 +7,7 @@ from anonymizer.spans import Span
 from eval.candidates import (
     _from_detectors,
     cache_key,
+    cached_builder,
     cached_llm_candidate,
     check_allowed,
     parse_answer,
@@ -66,3 +67,17 @@ class BaseDetectorsTests(unittest.TestCase):
             pipeline = pipeline_candidates()[0]
         self.assertEqual(pipeline.name, "pipeline")
         self.assertEqual(len(pipeline.detect("Едем в Москва")), 3)
+
+
+class CachedBuilderTests(unittest.TestCase):
+    def test_reuses_detections_without_changing_spans_or_inference_time(self):
+        from unittest.mock import Mock  # noqa: PLC0415
+
+        detector = Mock()
+        detector.detect.return_value = [Span(0, 6, "LOC")]
+        build = cached_builder()
+        a = build("single", [detector])
+        b = build("ensemble", [detector])
+        assert a.timed_detect is not None and b.timed_detect is not None
+        self.assertEqual(a.timed_detect("Москва"), b.timed_detect("Москва"))
+        detector.detect.assert_called_once_with("Москва")

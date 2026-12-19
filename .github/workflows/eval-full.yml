@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 90
     env:
       UV_NO_PROGRESS: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,14 +19,31 @@ jobs:
         with:
           version: 0.11.13
           enable-cache: false
-      - name: Run full eval on synthetic data and hard cases
+      - name: Run all available public datasets and independent synthetic dialogues
         shell: bash
         run: |
           set -euo pipefail
           venv="$(mktemp -d "$RUNNER_TEMP/eval-venv.XXXXXX")"
+          out="$RUNNER_TEMP/eval-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           trap 'rm -rf -- "$venv"' EXIT
           uv venv --python 3.12 "$venv"
-          uv pip install --python "$venv/bin/python" -r requirements-dev.txt
-          "$venv/bin/python" -m eval --datasets synthetic hard --candidates pipeline natasha regex \
-            --synthetic-count 800 --out "$RUNNER_TEMP/eval-out"
-          cat "$RUNNER_TEMP/eval-out/summary.csv"
+          py="$venv/bin/python"
+          uv pip install --python "$py" --index-strategy unsafe-best-match -r requirements-eval.txt
+          "$py" -m eval --reuse-detectors --source-ref "$GITHUB_SHA" \
+            --pii-benchmark "$HOME/data/pii_benchmark/test.csv" \
+            --nerel "$HOME/data/nerel/NEREL-v1.1/test" \
+            --runne "$HOME/data/runne" \
+            --collection3 "$HOME/data/collection3/Collection3" \
+            --factrueval "$HOME/data/factrueval/factRuEval-2016-master/testset" \
+            --ru-pii-synthetic "$HOME/data/hf/sanorian" \
+            --pii-synthetic-ru "$HOME/data/hf/alrosait/synthetic_pii.jsonl" \
+            --out "$out"
+          "$py" -m eval.dialogues --out "$out"
+          cat "$out/summary.csv"
+      - name: Upload evaluation reports (no input documents)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-eval
+          path: ${{ runner.temp }}/eval-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn

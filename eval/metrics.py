@@ -40,6 +40,7 @@ class Candidate:
     detect: Detect
     external: bool = False
     covers: Callable[[str], bool] = _always
+    timed_detect: Callable[[str], tuple[list[Span], float]] | None = None
 
 
 @dataclass(frozen=True)
@@ -56,6 +57,10 @@ class Tally:
 
     docs: int = 0
     docs_with_leak: int = 0
+    clean_docs: int = 0
+    clean_docs_modified: int = 0
+    clean_chars: int = 0
+    clean_chars_masked: int = 0
     seconds: float = 0.0
     masked_chars: int = 0
     masked_non_pii_chars: int = 0
@@ -113,15 +118,25 @@ def _context(text: str, span: Span) -> str:
     return " ".join(f"{left}«{text[span.start : span.end]}»{right}".split())
 
 
+def _predict(candidate: Candidate, text: str) -> tuple[list[Span], str, float]:
+    started = time.perf_counter()
+    if candidate.timed_detect is None:
+        predicted = candidate.detect(text)
+        elapsed = time.perf_counter() - started
+    else:
+        predicted, elapsed = candidate.timed_detect(text)
+    started = time.perf_counter()
+    redacted = apply_spans(text, merge_spans(predicted))
+    return predicted, redacted, elapsed + time.perf_counter() - started
+
+
 def evaluate(candidate: Candidate, docs: Iterable[Document]) -> Tally:
     tally = Tally()
     for doc in docs:
         if not candidate.covers(doc.text):
             continue
-        started = time.perf_counter()
-        predicted = candidate.detect(doc.text)
-        redacted = apply_spans(doc.text, merge_spans(predicted))
-        tally.seconds += time.perf_counter() - started
+        predicted, redacted, elapsed = _predict(candidate, doc.text)
+        tally.seconds += elapsed
         tally.docs += 1
 
         leaked = find_leaks(doc, redacted)
@@ -150,6 +165,12 @@ def evaluate(candidate: Candidate, docs: Iterable[Document]) -> Tally:
                 tally.fully_masked[gold.label] += 1
             elif inside:
                 tally.partially_masked[gold.label] += 1
+
+        if not doc.gold:
+            tally.clean_docs += 1
+            tally.clean_docs_modified += bool(covered)
+            tally.clean_chars += len(doc.text)
+            tally.clean_chars_masked += len(covered)
 
         masked = covered
         tally.masked_chars += len(masked)

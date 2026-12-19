@@ -5,7 +5,12 @@ from collections.abc import Iterable, Iterator
 
 from anonymizer.detectors.normalize import normalize
 from anonymizer.detectors.patterns import PATTERNS
+from anonymizer.labels import LOCATION
 from anonymizer.spans import Span
+
+_YEAR = re.compile(
+    r"(?i)(?:\b\d{4}|\b\d{1,2}\.\d{1,2}\.\d{2}|\b(?:в|от|до|с|за)[ \t]+\d{2})[ \t]*$"
+)
 
 
 class RegexDetector:
@@ -21,4 +26,12 @@ class RegexDetector:
         for label, rule in self._rules:
             for variant in variants:
                 for match in rule.finditer(variant):
+                    # Контекстное «г.» после года, а не город. Проверяем префикс,
+                    # в том числе несколько пробелов/табуляцию перед сокращением.
+                    if (
+                        label == LOCATION
+                        and match.group().startswith("г.")
+                        and _YEAR.search(variant[: match.start()])
+                    ):
+                        continue
                     yield Span(match.start(), match.end(), label)

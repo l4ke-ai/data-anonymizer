@@ -2,6 +2,7 @@
 
 import os
 from collections.abc import Callable, Iterator
+from pathlib import Path
 from typing import Any
 
 from anonymizer.labels import DOCUMENT, IDENTIFIER, IP, LOCATION, PERSON
@@ -10,6 +11,7 @@ from anonymizer.spans import Span
 RUBERT_MODEL = "redmadrobot-rnd/rubert-base-pii-ner"
 # Устройство: `cpu` (по умолчанию), `cuda` или `cuda:1`; задаётся переменной окружения.
 DEVICE_ENV = "ANONYMIZER_RUBERT_DEVICE"
+REVISION_ENV = "ANONYMIZER_RUBERT_REVISION"
 
 # Метки модели -> метки остальных детекторов: одинаковая метка на пересечении не даёт [PII].
 _LABELS = {
@@ -41,12 +43,35 @@ class RubertDetector:
         # Импорт отложен: torch и transformers ставятся отдельно (requirements-rubert.txt).
         from transformers import pipeline  # noqa: PLC0415
 
+        self.model_name = model
+        self.device = device or os.environ.get(DEVICE_ENV, "cpu")
+        self._requested_revision = os.environ.get(REVISION_ENV)
         self._ner: Callable[..., Any] = pipeline(
             "token-classification",
             model=model,
             aggregation_strategy="first",
-            device=device or os.environ.get(DEVICE_ENV, "cpu"),
+            device=self.device,
+            revision=self._requested_revision,
         )
+
+    @property
+    def revision(self) -> str:
+        config = getattr(getattr(self._ner, "model", None), "config", None)
+        revision = getattr(config, "_commit_hash", None)
+        if revision:
+            return str(revision)
+        # У новых transformers _commit_hash может отсутствовать. Снимок config.json
+        # хранится в каталоге snapshots/<commit>; не делаем сетевой запрос.
+        from huggingface_hub import try_to_load_from_cache  # noqa: PLC0415
+
+        cached = try_to_load_from_cache(
+            self.model_name, "config.json", revision=self._requested_revision
+        )
+        if isinstance(cached, str):
+            snapshot = Path(cached).parent
+            if snapshot.parent.name == "snapshots":
+                return snapshot.name
+        return "unknown"
 
     def detect(self, text: str) -> Iterator[Span]:
         # Построчно, как NatashaDetector: длинную строку модель режет окнами с перекрытием.

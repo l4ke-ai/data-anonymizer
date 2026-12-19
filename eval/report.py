@@ -31,6 +31,9 @@ def summary_row(candidate: str, dataset: str, tally: Tally) -> Row:
         "precision_any": _ratio(sum(tally.correct_any.values()), predicted),
         "precision_label": _ratio(sum(tally.correct_label.values()), predicted),
         "over_masking": _ratio(tally.masked_non_pii_chars, tally.masked_chars),
+        "clean_docs": tally.clean_docs,
+        "clean_docs_modified": _ratio(tally.clean_docs_modified, tally.clean_docs),
+        "clean_chars_masked": _ratio(tally.clean_chars_masked, tally.clean_chars),
         "docs_per_sec": round(tally.docs / tally.seconds, 1) if tally.seconds else 0.0,
     }
 
