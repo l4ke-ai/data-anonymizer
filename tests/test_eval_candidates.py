@@ -10,6 +10,7 @@ from eval.candidates import (
     cached_llm_candidate,
     check_allowed,
     parse_answer,
+    pipeline_candidates,
     values_to_spans,
 )
 from eval.metrics import Document, evaluate
@@ -54,3 +55,14 @@ class DetectorCandidateTests(unittest.TestCase):
     def test_spans_from_all_detectors(self):
         candidate = _from_detectors("fake", [FakeNerDetector(), FakeNerDetector()])
         self.assertEqual(candidate.detect("Москва"), [Span(0, 6, "LOC")] * 2)
+
+
+class BaseDetectorsTests(unittest.TestCase):
+    def test_pipeline_candidate_uses_the_production_base_set(self):
+        from unittest import mock  # noqa: PLC0415
+
+        base = (FakeNerDetector(), FakeNerDetector(), FakeNerDetector())
+        with mock.patch("eval.candidates.base_detectors", return_value=base):
+            pipeline = pipeline_candidates()[0]
+        self.assertEqual(pipeline.name, "pipeline")
+        self.assertEqual(len(pipeline.detect("Едем в Москва")), 3)

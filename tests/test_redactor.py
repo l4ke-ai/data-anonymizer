@@ -1,8 +1,12 @@
 import unittest
+from unittest import mock
 
+from anonymizer import labels
+from anonymizer.detectors import Ipv6Detector, RegexDetector
 from anonymizer.detectors.noise import title_odd_case
+from anonymizer.detectors.patterns import PATTERNS
 from anonymizer.spans import Span, merge_spans
-from tests.fakes import offline_redactor
+from tests.fakes import FakeNerDetector, offline_redactor
 
 
 class RulesTests(unittest.TestCase):
@@ -90,3 +94,26 @@ class FactoryTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             build_redactor(optional=("nonexistent",))
+
+    def test_duplicate_optional_detector_is_built_once(self):
+        from anonymizer.factory import build_redactor  # noqa: PLC0415
+
+        built: list[int] = []
+
+        def make() -> FakeNerDetector:
+            built.append(1)
+            return FakeNerDetector()
+
+        base = (FakeNerDetector(), RegexDetector(), Ipv6Detector())
+        with (
+            mock.patch("anonymizer.factory.base_detectors", return_value=base),
+            mock.patch.dict("anonymizer.factory.OPTIONAL_DETECTORS", {"fake": make}),
+        ):
+            build_redactor(optional=("fake", "fake"))
+        self.assertEqual(len(built), 1)
+
+
+class LabelTests(unittest.TestCase):
+    def test_every_pattern_label_is_declared_in_labels_module(self):
+        declared = {value for name, value in vars(labels).items() if name.isupper()}
+        self.assertLessEqual({label for label, _pattern in PATTERNS}, declared)

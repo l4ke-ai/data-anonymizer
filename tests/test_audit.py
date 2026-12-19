@@ -43,6 +43,13 @@ class RedactorAuditTests(unittest.TestCase):
         redactor = Redactor([], audit_rules=lambda text: ["custom"])
         self.assertEqual(redactor.audit("любой текст"), ["custom"])
 
+    def test_shared_list_from_audit_rules_is_not_mutated(self):
+        shared: list[str] = []
+        redactor = Redactor([], reviewers=[FakeNerDetector()], audit_rules=lambda _text: shared)
+        self.assertEqual(redactor.audit("пишите Анна Петрова"), ["ner"])
+        self.assertEqual(redactor.audit("чисто"), [])
+        self.assertEqual(shared, [])
+
     def test_second_opinion_skips_labels(self):
         redactor = Redactor([], reviewers=[FakeNerDetector()])
         self.assertEqual(redactor.audit("пишите [PER]"), [])

@@ -27,12 +27,18 @@ class _PersonPlaceOnly:
         return (span for span in self._inner.detect(text) if span.label in {PERSON, LOCATION})
 
 
+def base_detectors() -> tuple[NatashaDetector, RegexDetector, Ipv6Detector]:
+    """Обязательный набор: общий для рабочей сборки и для оценки качества (eval)."""
+    return NatashaDetector(), RegexDetector(), Ipv6Detector()
+
+
 def build_redactor(optional: Collection[str] = ()) -> Redactor:
     """Рабочая конфигурация: NER и регулярные выражения плюс выбранные необязательные детекторы."""
-    unknown = set(optional) - OPTIONAL_DETECTORS.keys()
+    names = set(optional)
+    unknown = names - OPTIONAL_DETECTORS.keys()
     if unknown:
         raise ValueError(f"Неизвестные детекторы: {', '.join(sorted(unknown))}")
-    natasha = NatashaDetector()
-    detectors: list[Detector] = [natasha, RegexDetector(), Ipv6Detector()]
-    detectors.extend(OPTIONAL_DETECTORS[name]() for name in sorted(optional))
+    natasha, regex, ipv6 = base_detectors()
+    detectors: list[Detector] = [natasha, regex, ipv6]
+    detectors.extend(OPTIONAL_DETECTORS[name]() for name in sorted(names))
     return Redactor(detectors, reviewers=[_PersonPlaceOnly(natasha)])
