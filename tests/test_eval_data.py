@@ -9,7 +9,14 @@ from anonymizer.readers.docx_reader import DocxReader
 from anonymizer.spans import Span
 from eval.hard_cases import build_docx, docx_lost_values, hard_cases
 from eval.labels import LABEL_MAP
-from eval.loaders import bio_spans, load_nerel, load_pii_benchmark
+from eval.loaders import (
+    bio_spans,
+    join_tokens,
+    load_nerel,
+    load_pii_benchmark,
+    load_pii_synthetic_ru,
+    load_ru_pii_synthetic,
+)
 from eval.synthetic import inflect
 from tests.fakes import offline_redactor
 
@@ -122,3 +129,61 @@ class LoaderTests(unittest.TestCase):
             Path(tmp, "1.ann").write_text(ann, encoding="utf-8")
             docs = load_nerel(Path(tmp))
         self.assertEqual(docs[0].gold, (Span(0, 11, "PERSON"), Span(15, 22, "CITY")))
+
+
+class HuggingFaceLoaderTests(unittest.TestCase):
+    """Данные в тестах выдуманы: ни одной записи из наборов в репозитории нет."""
+
+    def test_join_tokens_restores_spacing(self):
+        tokens = ["Пишите", "на", "ivan", ".", "test", "@", "mail", ".", "ru", ",", "срочно", "."]
+        text, starts = join_tokens(tokens)
+        self.assertEqual(text, "Пишите на ivan.test@mail.ru, срочно.")
+        for token, start in zip(tokens, starts, strict=True):
+            self.assertEqual(text[start : start + len(token)], token)
+
+    def test_ru_pii_synthetic(self):
+        records = [
+            {
+                "tokenized_text": ["Звоните", "8", "900", "000", "00", "00", "."],
+                "ner": [[1, 5, "phone"]],
+            },
+            {"tokenized_text": ["Группа", "АБ", "-", "12", "."], "ner": [[1, 3, "group code"]]},
+            {"tokenized_text": [], "ner": []},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "synth_domain.json").write_text(json.dumps(records), encoding="utf-8")
+            (directory / "synth_weak_v2.json").write_text("[]", encoding="utf-8")
+            docs, skipped = load_ru_pii_synthetic(directory)
+        self.assertEqual((len(docs), skipped), (2, 1))
+        self.assertEqual(docs[0].gold[0].label, "PHONE")
+        first = docs[0].gold[0]
+        self.assertEqual(docs[0].text[first.start : first.end], "8 900 000 00 00")
+        self.assertEqual(docs[1].gold, ())
+        assert_gold_consistent(self, docs)
+
+    def test_pii_synthetic_ru_finds_offsets(self):
+        rows = [
+            {
+                "text": "Ивана Ивана ждут: ул. Тестовая, 1",
+                "entities": [
+                    {"text": "Ивана", "type": "NAME"},
+                    {"text": "Ивана", "type": "NAME"},
+                    {"text": "ул. Тестовая, 1", "type": "ADDRESS"},
+                    {"text": "нет такого", "type": "ADDRESS"},
+                ],
+            },
+            {"text": "Просто текст", "entities": []},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "synthetic_pii.jsonl"
+            path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n")
+            docs, skipped = load_pii_synthetic_ru(path)
+        self.assertEqual((len(docs), skipped), (2, 1))
+        values = [(docs[0].text[g.start : g.end], g.label) for g in docs[0].gold]
+        self.assertEqual(
+            values, [("Ивана", "PERSON"), ("Ивана", "PERSON"), ("ул. Тестовая, 1", "ADDRESS")]
+        )
+        self.assertEqual(docs[0].gold[0].start, 0)
+        self.assertEqual(docs[0].gold[1].start, 6)
+        self.assertEqual(docs[1].gold, ())
