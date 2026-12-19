@@ -1,3 +1,4 @@
 # Зависимости только для оценки (eval/). В make check и CI не нужны.
 -r requirements-rubert.txt
 faker==40.83.0
+pyarrow==26.0.1
