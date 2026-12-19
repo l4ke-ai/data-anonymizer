@@ -67,6 +67,7 @@ make eval
 | `pii_synthetic_ru` | [alrosait/pii-synthetic-ru](https://huggingface.co/datasets/alrosait/pii-synthetic-ru) (MIT): `synthetic_pii.jsonl`, 4500 текстов, из них 1026 без ПДн; флаг `--pii-synthetic-ru ~/data/hf/alrosait/synthetic_pii.jsonl` | `~/data/hf/alrosait/synthetic_pii.jsonl` |
 | `synthetic` | `eval/synthetic.py`: Faker `ru_RU`, фиксированный seed 2026; 800 документов по 5 шаблонам (заявления, договоры, доверенности, переписка Telegram, анкеты) | генерируется |
 | `military` | [ai-forever/solyanka](https://huggingface.co/datasets/ai-forever/solyanka), конфиг `9111_questions_qa` (MIT, ревизия `deeac621d4142d2754fa28f0eb58502b966383c3`): `curl -L -o ~/data/hf/solyanka/9111_questions_qa.parquet https://huggingface.co/datasets/ai-forever/solyanka/resolve/deeac621d4142d2754fa28f0eb58502b966383c3/9111_questions_qa/train-00000-of-00001.parquet` (~205 МБ); нужен `pyarrow` (`requirements-eval.txt`); флаг `--military ~/data/hf/solyanka/9111_questions_qa.parquet` | `~/data/hf/solyanka/9111_questions_qa.parquet` |
+| `courts` | [kamjke/federal-general-courts-ru](https://huggingface.co/datasets/kamjke/federal-general-courts-ru) (MIT, ревизия `c15986385b65eb6c1dcf31fd3bafb02ded29888c`, доступ по принятию условий на HF, нужен `hf auth login`): `hf download kamjke/federal-general-courts-ru data/train.parquet --repo-type dataset --revision c15986385b65eb6c1dcf31fd3bafb02ded29888c --local-dir ~/data/hf/courts` (~665 МБ); флаг `--courts ~/data/hf/courts/data/train.parquet` | `~/data/hf/courts/data/train.parquet` |
 | `clean_context` | 24 вручную составленных отрицательных фразы без ПДн; отдельная оценка ложной маскировки | встроен |
 | `hard` | `eval/hard_cases.py`: 20 случаев из `doc/limitations.md`, а также ФИО, разорванное переносом строки, падежи ФИО и инициалы | генерируется |
 
@@ -256,3 +257,33 @@ ORGANIZATION 0.050. alrosait: ADDRESS 0.053 (2551), PERSON 0.022 (2746); с RuBE
 
 Пропуски `pipeline` — только имя и фамилия (по 0.75% вставок). Вставки шаблонные, поэтому
 результат оптимистичнее, чем на живых обращениях.
+
+## Судебные решения (#53)
+
+Реальные решения федеральных судов общей юрисдикции плюс **вымышленные** вставки
+(подсудимый с адресом и датой рождения, номер дела с паспортом и военным билетом,
+свидетель с телефоном и e-mail, защитник с ИНН и СНИЛС). Эталон — только вставки, как в `military`:
+`leak_rate` и recall относятся к вставкам, `over_masking` и precision не показывают реальную точность.
+**В исходных решениях встречаются настоящие ФИО** (инициалы в большинстве текстов, полные ФИО примерно в
+половине): не отправлять их внешним сервисам, не публиковать, не коммитить.
+
+Военных судов в корпусе нет (поле `court_name`), поэтому отбор по статье УК РФ (328, 332–339) или
+по ключевым словам в тексте (`eval/courts.py`, seed 2026): повторы по началу текста отбрасываются, текст
+обрезается до 8000 символов по границе слова, берутся 300 решений. Счётчики отбора и SHA-256 файла — в
+`manifest.json` (`selections`). Идентификаторы записей и номера дел не сохраняются (`court-0000`…),
+`leaks.csv` для набора пуст. Запуск: `make eval` или `python -m eval --courts <файл> --datasets courts`.
+
+Первый прогон (RuBERT на CUDA; 38 733 решения, тематических 1705, повторов 2, взято 300; 1533 вставленных значения):
+
+| Кандидат | leak_rate | docs_with_leak | recall_full | docs/s |
+| --- | ---: | ---: | ---: | ---: |
+| `pipeline` | 0.0026 | 0.0133 | 0.9615 | 2.8 |
+| `pipeline+rubert` | 0.0026 | 0.0133 | 0.9615 | 2.1 |
+| `rubert-pii` | 0.1435 | 0.7133 | 0.7410 | 7.4 |
+| `regex` | 0.1142 | 0.2967 | 0.8480 | 31.9 |
+| `natasha` | 0.4781 | 1.0 | 0.4560 | 3.1 |
+
+По типам у `pipeline` пропущено 1,25% имён (240 вставок) и 1,8% номеров квартир (55); номера дел, паспорта,
+военные билеты, ИНН, СНИЛС, телефоны, e-mail и адреса вставок найдены полностью. RuBERT здесь ничего не
+добавляет. Вставки шаблонные, а текст решений в этой проверке не размечен, поэтому реальные оставшиеся
+в решениях ПДн не оцениваются.
