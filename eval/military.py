@@ -45,7 +45,7 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _normalize(text: str) -> str:
+def normalize(text: str) -> str:
     return " ".join(text.lower().split())
 
 
@@ -60,7 +60,7 @@ def select_texts(
         if not (TOPIC.search(anchor) or TOPIC.search(positive)):
             continue
         matched += 1
-        key = _normalize(anchor)
+        key = normalize(anchor)
         if key in seen:
             duplicates += 1
             continue

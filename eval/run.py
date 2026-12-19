@@ -24,6 +24,7 @@ from eval.candidates import (
     rubert_candidate,
 )
 from eval.clean_context import clean_context
+from eval.courts import load_courts
 from eval.gate import check_baseline, write_baseline
 from eval.hard_cases import build_docx, docx_lost_values, hard_cases
 from eval.loaders import (
@@ -59,6 +60,7 @@ DATASETS = (
     "ru_pii_synthetic",
     "pii_synthetic_ru",
     "military",
+    "courts",
     "runne",
     "collection3",
     "factrueval",
@@ -97,6 +99,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--military", type=Path, help="9111_questions_qa.parquet из ai-forever/solyanka"
+    )
+    parser.add_argument(
+        "--courts", type=Path, help="data/train.parquet из kamjke/federal-general-courts-ru"
     )
     parser.add_argument("--synthetic-count", type=int, default=800)
     parser.add_argument("--seed", type=int, default=2026)
@@ -140,6 +145,8 @@ def _datasets(args: argparse.Namespace) -> dict[str, Callable[[], list[Document]
         )
     if args.military:
         sources["military"] = lambda: _military(args.military, args.seed)
+    if args.courts:
+        sources["courts"] = lambda: _courts(args.courts, args.seed)
     return {name: load for name, load in sources.items() if name in args.datasets}
 
 
@@ -158,6 +165,17 @@ def _military(path: Path, seed: int) -> list[Document]:
     _note(
         f"military: пар {picked.total}, тематических {picked.matched}, "
         f"повторов {picked.duplicates}, неподходящей длины {picked.out_of_length}, "
+        f"взято {picked.taken}"
+    )
+    return docs
+
+
+def _courts(path: Path, seed: int) -> list[Document]:
+    docs, picked = load_courts(path, seed)
+    SELECTIONS["courts"] = {**asdict(picked), "file_sha256": file_sha256(path), "seed": seed}
+    _note(
+        f"courts: решений {picked.total}, тематических {picked.matched}, "
+        f"повторов {picked.duplicates}, короче порога {picked.out_of_length}, "
         f"взято {picked.taken}"
     )
     return docs
