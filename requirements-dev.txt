@@ -5,3 +5,5 @@ pytest>=8
 pytest-cov>=5
 pre-commit>=4
 pip-audit>=2.7
+faker==40.83.0
+python-docx>=1.1

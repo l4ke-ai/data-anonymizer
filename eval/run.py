@@ -13,6 +13,7 @@ from eval.candidates import (
     pipeline_candidates,
     rubert_candidate,
 )
+from eval.gate import check_baseline, write_baseline
 from eval.hard_cases import build_docx, docx_lost_values, hard_cases
 from eval.loaders import load_nerel, load_pii_benchmark
 from eval.metrics import Candidate, Document, Tally, evaluate
@@ -50,6 +51,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--candidates", nargs="+", choices=CANDIDATES, default=list(CANDIDATES))
     parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=list(DATASETS))
     parser.add_argument("--out", type=Path, default=Path("reports"))
+    parser.add_argument("--check", type=Path, help="baseline.json: код 1 при регрессии метрик")
+    parser.add_argument("--write-baseline", type=Path, help="записать текущие метрики как baseline")
     return parser
 
 
@@ -159,4 +162,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     write_csv(args.out / "leaks.csv", leaks)
     write_csv(args.out / "docx.csv", docx)
     (args.out / "report.md").write_text(_report(summary, by_gold, leaks, docx), encoding="utf-8")
+    if args.write_baseline:
+        write_baseline(args.write_baseline, summary, by_gold)
+    if args.check:
+        problems = check_baseline(args.check, summary, by_gold)
+        for problem in problems:
+            _note(f"РЕГРЕССИЯ {problem}")
+        return 1 if problems else 0
     return 0
