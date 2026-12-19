@@ -66,6 +66,9 @@ class CityAfterAbbreviationTests(unittest.TestCase):
             ("прописка г. Находка, бул. Речной", "Находка"),
             ("ДОГОВОР № 646/24 г. Аргаяш 17.10.2024", "Аргаяш"),
             ("Место жительства: г. Санкт-Петербург", "Петербург"),
+            ("г. Новая Игирма, ул. Мира", "Игирма"),
+            ("г. Оленегорск (Якут.), ш. Ленина", "Якут"),
+            ("прописка респ. Чечня, ул. Мира", "Чечня"),
         ]:
             with self.subTest(text=text):
                 self.assertNotIn(city, self.clean(text))
@@ -75,6 +78,46 @@ class CityAfterAbbreviationTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIn("[LOC]", self.clean("г. Тихвин " + text))
                 self.assertNotIn("[LOC]", self.clean(text))
+
+
+class NameAndPlaceContextTests(unittest.TestCase):
+    """Правила по контексту для того, что Natasha пропускает."""
+
+    def setUp(self):
+        self.clean = offline_redactor().clean
+
+    def assert_masked(self, text: str, *values: str) -> None:
+        cleaned = self.clean(text)
+        for value in values:
+            self.assertNotIn(value, cleaned, text)
+
+    def test_patronymic_anchors_full_name(self):
+        self.assert_masked("от Шестаковой Лидии Олеговны проживающего", "Шестак", "Лидии", "Олегов")
+        self.assert_masked("через Олимпиаду Болеславовну (тел.", "Олимпиаду", "Болеславовну")
+        self.assert_masked("Я, Никонов Макар Ильич, 1990", "Никонов", "Макар", "Ильич")
+
+    def test_patronymic_does_not_cross_lines(self):
+        self.assertIn("ЗАЯВЛЕНИЕ", self.clean("ЗАЯВЛЕНИЕ\nИванова Мария Петровна"))
+        self.assertIn("Договор", self.clean("Договор\nИванова Мария Петровна"))
+
+    def test_chat_author_and_introduction(self):
+        text = "[11.12.2023 22:49] Любим Журавлев: Привет! Это Любим, мой номер"
+        self.assert_masked(text, "Любим", "Журавлев")
+        self.assertIn("Это бумага, мой стол", self.clean("Это бумага, мой стол"))
+
+    def test_greeting_and_addressee(self):
+        self.assert_masked("Привет, Любовь. Скинь паспорт", "Любовь")
+        self.assert_masked("Передай Вере Дьячковой, что встреча", "Вере", "Дьячковой")
+        self.assertIn("Привет, друзья.", self.clean("Привет, друзья."))
+
+    def test_surname_with_initials(self):
+        self.assert_masked("Заказчик ________ Калашникова Е.В.", "Калашникова", "Е.В.")
+        self.assert_masked("подпись Е. В. Калашникова", "Калашникова")
+
+    def test_region_abbreviation_and_dateline(self):
+        self.assert_masked("прописка Еврейская АО, г. Ирбит", "Еврейская")
+        self.assert_masked("ДОВЕРЕННОСТЬ\n\nЕршов, 24.08.2025\n", "Ершов")
+        self.assertIn("Итого", self.clean("Итого, 24.08.2025 приняли"))
 
 
 class MergeSpansTests(unittest.TestCase):
