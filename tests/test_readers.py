@@ -54,6 +54,7 @@ class FormatTests(unittest.TestCase):
     def test_telegram_author_mapping_and_metadata(self):
         def message(author_id, text):
             return {
+                "id": 1,
                 "type": "message",
                 "from": "SECRET_AUTHOR",
                 "from_id": author_id,
@@ -71,7 +72,7 @@ class FormatTests(unittest.TestCase):
                 ),
                 message("user987654321", "Как подать заявление?"),
                 message("user123456789", "Спасибо."),
-                {"type": "service", "text": "SECRET_SERVICE"},
+                {"id": 2, "type": "service", "date": "d", "text": "SECRET_SERVICE"},
                 message("user123456789", ""),
             ],
         }
@@ -91,6 +92,23 @@ class FormatTests(unittest.TestCase):
         self.assertNotIn("SECRET_", output)
         self.assertIn("Как подать заявление?", output)
         self.assertIn("[PII] | [PII]", output)
+
+    def test_foreign_json_with_messages_list_is_not_telegram(self):
+        data = {"messages": ["abc"], "code": "xyz"}
+        output = json.loads(self.process("input.json", json.dumps(data)))
+        self.assertEqual(output, data)
+
+    def test_telegram_like_json_with_extra_fields_is_not_export(self):
+        message = {"id": 1, "type": "message", "date": "d", "from_id": "u1", "text": "hi"}
+        data = {"name": "chat", "id": 1, "messages": [message], "code": "xyz"}
+        output = json.loads(self.process("input.json", json.dumps(data)))
+        self.assertEqual(output["code"], "xyz")
+        self.assertEqual(output["messages"][0]["text"], "hi")
+
+    def test_json_key_collisions_keep_all_values(self):
+        data = {"[EMAIL]_2": "a", "a@example.com": "b", "b@example.com": "c"}
+        output = json.loads(self.process("input.json", json.dumps(data)))
+        self.assertEqual(sorted(output.values()), ["a", "b", "c"])
 
     def test_csv_ragged_rows_rejected(self):
         with self.assertRaises(ValueError):

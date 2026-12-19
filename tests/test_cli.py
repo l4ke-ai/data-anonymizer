@@ -92,3 +92,17 @@ class CLITests(unittest.TestCase):
         (self.source / "good.txt").write_text("Допустимый текст", encoding="utf-8")
         self.assertEqual(self.invoke(lambda: Redactor([])), 1)
         self.assertFalse(self.output.exists())
+
+
+class AtomicWriteTests(unittest.TestCase):
+    def test_failed_replace_leaves_no_partial_file(self):
+        from anonymizer.pipeline import _write_atomic  # noqa: PLC0415
+
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "document_00001.txt"
+            with (
+                mock.patch.object(Path, "replace", side_effect=OSError("boom")),
+                self.assertRaises(OSError),
+            ):
+                _write_atomic(target, "text")
+            self.assertEqual(list(Path(temp).iterdir()), [])
