@@ -1,0 +1,27 @@
+name: Full quality eval
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  eval:
+    name: Full eval on PC (X64)
+    runs-on: [self-hosted, Linux, X64, court-monitor-ci]
+    timeout-minutes: 90
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run full eval on synthetic data and hard cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          venv="$(mktemp -d "$RUNNER_TEMP/eval-venv.XXXXXX")"
+          trap 'rm -rf -- "$venv"' EXIT
+          python3 -m venv "$venv"
+          "$venv/bin/python" -m pip install -r requirements-dev.txt
+          "$venv/bin/python" -m eval --datasets synthetic hard --candidates pipeline natasha regex \
+            --synthetic-count 800 --out "$RUNNER_TEMP/eval-out"
+          cat "$RUNNER_TEMP/eval-out/summary.csv"

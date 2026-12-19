@@ -28,6 +28,26 @@ make eval
 .venv/bin/python -m eval --datasets synthetic hard --candidates pipeline regex --out /tmp/eval
 ```
 
+## 🚦 Контроль регрессий
+
+`eval/baseline.json` хранит метрики `pipeline` и `regex` на синтетике (200 документов, seed 2026)
+и hard cases: `leak_rate`, `over_masking`, `recall_any`, `precision_any` и `leak_rate` по типу
+эталона. Допуски: 0.005 для сводных метрик, 0.02 для типов. `tests/test_eval_gate.py` запускает
+быстрый прогон (около 5 с) и падает при выходе за допуск, поэтому гейт работает в `make test` и
+в CI без отдельного шага. Скорость в baseline не входит.
+
+```sh
+.venv/bin/python -m eval --datasets synthetic hard --candidates pipeline regex \
+  --synthetic-count 200 --out /tmp/eval --check eval/baseline.json
+```
+
+После осознанного изменения качества baseline обновляют тем же запуском с
+`--write-baseline eval/baseline.json` и коммитят вместе с причиной. Полный прогон
+(800 документов) на self-hosted runner: workflow `Full quality eval`, только вручную.
+Целевые ориентиры (leak rate < 1%, recall > 99%, precision > 95%) пока недостижимы: текущий
+`pipeline` даёт leak rate 0.0187 на синтетике и 0.27 на hard cases. Baseline фиксирует
+текущее состояние, а не цель, и не гарантирует анонимность.
+
 ## 🗂️ Данные
 
 Наборы данных в репозиторий не коммитятся. В репозитории лежат только сгенерированные отчёты и
