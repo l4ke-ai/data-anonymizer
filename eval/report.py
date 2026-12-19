@@ -25,6 +25,8 @@ def summary_row(candidate: str, dataset: str, tally: Tally) -> Row:
         "leak_rate": _ratio(leaked, gold),
         "docs_with_leak": _ratio(tally.docs_with_leak, tally.docs),
         "recall_any": _ratio(sum(tally.found_any.values()), gold),
+        "recall_full": _ratio(sum(tally.fully_masked.values()), gold),
+        "partially_masked": _ratio(sum(tally.partially_masked.values()), gold),
         "recall_label": _ratio(sum(tally.found_label.values()), gold),
         "precision_any": _ratio(sum(tally.correct_any.values()), predicted),
         "precision_label": _ratio(sum(tally.correct_label.values()), predicted),
@@ -43,6 +45,8 @@ def gold_rows(candidate: str, dataset: str, tally: Tally) -> list[Row]:
             "gold": total,
             "leak_rate": _ratio(tally.leaked[label], total),
             "recall_any": _ratio(tally.found_any[label], total),
+            "recall_full": _ratio(tally.fully_masked[label], total),
+            "partially_masked": _ratio(tally.partially_masked[label], total),
             "recall_label": _ratio(tally.found_label[label], total),
         }
         for label, total in sorted(tally.gold.items())

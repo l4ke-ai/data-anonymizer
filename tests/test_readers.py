@@ -54,6 +54,7 @@ class FormatTests(unittest.TestCase):
     def test_telegram_author_mapping_and_metadata(self):
         def message(author_id, text):
             return {
+                "id": 1,
                 "type": "message",
                 "from": "SECRET_AUTHOR",
                 "from_id": author_id,
@@ -71,7 +72,7 @@ class FormatTests(unittest.TestCase):
                 ),
                 message("user987654321", "Как подать заявление?"),
                 message("user123456789", "Спасибо."),
-                {"type": "service", "text": "SECRET_SERVICE"},
+                {"id": 2, "type": "service", "date": "d", "text": "SECRET_SERVICE"},
                 message("user123456789", ""),
             ],
         }
@@ -91,6 +92,48 @@ class FormatTests(unittest.TestCase):
         self.assertNotIn("SECRET_", output)
         self.assertIn("Как подать заявление?", output)
         self.assertIn("[PII] | [PII]", output)
+
+    def test_foreign_json_with_messages_list_is_not_telegram(self):
+        data = {"messages": ["abc"], "code": "xyz"}
+        output = json.loads(self.process("input.json", json.dumps(data)))
+        self.assertEqual(output, data)
+
+    def test_telegram_export_with_extra_field_keeps_text_joining_and_field(self):
+        parts = ["+7 900 ", {"type": "bold", "text": "123-45"}, "-67"]
+        message = {"id": 1, "type": "message", "date": "d", "from_id": "u1", "text": parts}
+        data = {"name": "chat", "id": 1, "messages": [message], "code": "xyz"}
+        output = self.process("input.json", json.dumps(data))
+        self.assertIn("[PHONE]", output)
+        for fragment in ("900", "123-45", "-67"):
+            self.assertNotIn(fragment, output)
+        self.assertIn("Участник 1:", output)
+        self.assertIn('"code": "xyz"', output)
+
+    def test_json_key_collisions_keep_all_values(self):
+        data = {"[EMAIL]_2": "a", "a@example.com": "b", "b@example.com": "c"}
+        output = json.loads(self.process("input.json", json.dumps(data)))
+        self.assertEqual(sorted(output.values()), ["a", "b", "c"])
+
+    def test_csv_ragged_rows_rejected(self):
+        with self.assertRaises(ValueError):
+            self.process("data.csv", "password;note\nabcxyz;ok\nhelloworld;test;more\n")
+
+    def test_csv_undetected_delimiter_rejected(self):
+        with self.assertRaises(ValueError):
+            self.process("data.csv", "password\tnote\nabcxyz\n")
+
+    def test_csv_wrong_delimiter_in_later_header_cell_rejected(self):
+        with self.assertRaises(ValueError):
+            self.process("data.csv", "name;password,note\nSECRET_A,b;x\nSECRET_C,d;y\n")
+        self.assertIn("[PII]", self.process("data.csv", "name;note\nSECRET;x\n"))
+
+    def test_csv_header_with_spaces_is_private(self):
+        output = self.process("data.csv", " password ;note\nSECRET_PW;ok\nSECRET_PW2;ok2\n")
+        self.assertNotIn("SECRET_PW", output)
+
+    def test_json_key_with_spaces_is_private(self):
+        output = self.process("input.json", json.dumps({" password ": "SECRET_PW"}))
+        self.assertNotIn("SECRET_PW", output)
 
     @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx not installed")
     def test_docx_extract_paragraph_and_table_without_metadata(self):

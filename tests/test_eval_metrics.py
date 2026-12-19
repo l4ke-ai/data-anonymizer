@@ -59,6 +59,28 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(row["precision_label"], round(1 / 3, 4))
         self.assertEqual(row["over_masking"], round(6 / 22, 4))
 
+    def test_full_partial_and_no_coverage_of_gold(self):
+        d = doc(
+            "Анна Петрова, 89001234567, a@b.invalid",
+            ("Анна Петрова", "PERSON"),
+            ("89001234567", "PHONE"),
+            ("a@b.invalid", "EMAIL"),
+        )
+        person, phone, _email = d.gold
+        tally = evaluate(
+            fixed(
+                Span(person.start, person.end, "PER"), Span(phone.start, phone.start + 3, "PHONE")
+            ),
+            [d],
+        )
+        row = summary_row("fixed", "unit", tally)
+        self.assertEqual(row["recall_full"], round(1 / 3, 4))
+        self.assertEqual(row["partially_masked"], round(1 / 3, 4))
+        self.assertEqual(row["recall_any"], round(2 / 3, 4))
+        by_label = {r["gold_label"]: r for r in gold_rows("fixed", "unit", tally)}
+        self.assertEqual(by_label["PHONE"]["partially_masked"], 1.0)
+        self.assertEqual(by_label["PERSON"]["recall_full"], 1.0)
+
     def test_leak_examples_and_doc_share(self):
         d = doc("Почта a@b.invalid", ("a@b.invalid", "EMAIL"))
         tally = evaluate(fixed(), [d, d])

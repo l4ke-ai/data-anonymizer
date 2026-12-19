@@ -44,15 +44,25 @@ def process_files(files: Sequence[Path], destination: Path, processing: Processi
     for number, path in enumerate(files, 1):
         try:
             result = processing.readers[path.suffix.lower()].read(path, processing.redact)
-            (destination / f"document_{number:05d}.txt").write_text(result, encoding="utf-8")
-            if processing.audit is not None:
-                reasons = _audited(processing.audit, result)
-                if reasons:
-                    suspicious.append((number, reasons))
+            reasons = _audited(processing.audit, result) if processing.audit is not None else ()
+            _write_atomic(destination / f"document_{number:05d}.txt", result)
+            if reasons:
+                suspicious.append((number, reasons))
         except Exception as error:  # один битый файл не останавливает пакет
             failed += 1
             processing.on_error(number, error)
     return Report(len(files) - failed, failed, tuple(suspicious))
+
+
+def _write_atomic(target: Path, content: str) -> None:
+    """Через временный файл: прерванная запись не оставит обрезанный документ."""
+    temp = target.with_name(target.name + ".tmp")
+    try:
+        temp.write_text(content, encoding="utf-8")
+        temp.replace(target)
+    except BaseException:
+        temp.unlink(missing_ok=True)
+        raise
 
 
 def _audited(audit: Audit, result: str) -> tuple[str, ...]:

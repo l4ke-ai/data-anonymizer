@@ -15,6 +15,7 @@ SUMMARY: list[Row] = [
         "leak_rate": 0.10,
         "over_masking": 0.10,
         "recall_any": 0.90,
+        "recall_full": 0.80,
         "precision_any": 0.90,
     }
 ]
@@ -44,6 +45,10 @@ class CompareTests(unittest.TestCase):
     def test_recall_drop_fails(self):
         worse = [{**SUMMARY[0], "recall_any": 0.5}]
         self.assertIn("recall_any", compare(baseline(), worse, BY_GOLD)[0])
+
+    def test_full_recall_drop_fails(self):
+        worse = [{**SUMMARY[0], "recall_full": 0.5}]
+        self.assertIn("recall_full", compare(baseline(), worse, BY_GOLD)[0])
 
     def test_improvement_and_small_noise_pass(self):
         better = [{**SUMMARY[0], "leak_rate": 0.0, "recall_any": 0.903}]

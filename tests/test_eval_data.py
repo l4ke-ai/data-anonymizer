@@ -61,6 +61,19 @@ class SyntheticTests(unittest.TestCase):
         self.assertEqual({d.doc_id.split("-")[1] for d in docs}, set(TEMPLATES))
         assert_gold_consistent(self, docs)
 
+    def test_dates_bounded_by_reference_date_not_today(self):
+        import datetime  # noqa: PLC0415
+
+        from eval.synthetic import BIRTH_TO, REFERENCE_DATE, Generator  # noqa: PLC0415
+
+        def parse(value):
+            return datetime.datetime.strptime(value, "%d.%m.%Y").date()
+
+        generator = Generator(1)
+        for _ in range(300):
+            self.assertLessEqual(parse(generator.date()), REFERENCE_DATE)
+            self.assertLessEqual(parse(generator.dob()[1]), BIRTH_TO)
+
 
 class HardCaseTests(unittest.TestCase):
     def test_cases_cover_limitations(self):
