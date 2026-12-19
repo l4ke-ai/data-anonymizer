@@ -32,7 +32,11 @@ def scrub(value: object, redact: Redact) -> object:
 
 def json_text(data: object, redact: Redact) -> str:
     if telegram.is_export(data):
-        return telegram.render(data, redact)
+        text = telegram.render(data, redact)
+        extra = telegram.extra_fields(data)
+        if not extra:
+            return text
+        return f"{text}\n\n{json.dumps(scrub(extra, redact), ensure_ascii=False, indent=2)}"
     return json.dumps(scrub(data, redact), ensure_ascii=False, indent=2)
 
 

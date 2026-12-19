@@ -98,12 +98,16 @@ class FormatTests(unittest.TestCase):
         output = json.loads(self.process("input.json", json.dumps(data)))
         self.assertEqual(output, data)
 
-    def test_telegram_like_json_with_extra_fields_is_not_export(self):
-        message = {"id": 1, "type": "message", "date": "d", "from_id": "u1", "text": "hi"}
+    def test_telegram_export_with_extra_field_keeps_text_joining_and_field(self):
+        parts = ["+7 900 ", {"type": "bold", "text": "123-45"}, "-67"]
+        message = {"id": 1, "type": "message", "date": "d", "from_id": "u1", "text": parts}
         data = {"name": "chat", "id": 1, "messages": [message], "code": "xyz"}
-        output = json.loads(self.process("input.json", json.dumps(data)))
-        self.assertEqual(output["code"], "xyz")
-        self.assertEqual(output["messages"][0]["text"], "hi")
+        output = self.process("input.json", json.dumps(data))
+        self.assertIn("[PHONE]", output)
+        for fragment in ("900", "123-45", "-67"):
+            self.assertNotIn(fragment, output)
+        self.assertIn("Участник 1:", output)
+        self.assertIn('"code": "xyz"', output)
 
     def test_json_key_collisions_keep_all_values(self):
         data = {"[EMAIL]_2": "a", "a@example.com": "b", "b@example.com": "c"}
