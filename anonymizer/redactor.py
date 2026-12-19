@@ -32,7 +32,7 @@ class Redactor:
 
     def audit(self, text: str) -> list[str]:
         """Признаки остаточных ПДн в уже обезличенном тексте; пусто — подозрений нет."""
-        reasons = self._audit_rules(text)
+        reasons = list(self._audit_rules(text))  # свой список: правила могут вернуть общий
         clean = strip_labels(text)
         if any(span for reviewer in self._reviewers for span in reviewer.detect(clean)):
             reasons.append("ner")

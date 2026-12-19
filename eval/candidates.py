@@ -6,13 +6,8 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from anonymizer.detectors import (
-    Detector,
-    Ipv6Detector,
-    NatashaDetector,
-    RegexDetector,
-    RubertDetector,
-)
+from anonymizer.detectors import Detector, RubertDetector
+from anonymizer.factory import base_detectors
 from anonymizer.spans import Span
 from eval.metrics import Candidate
 
@@ -46,7 +41,7 @@ def _from_detectors(name: str, detectors: Iterable[Detector]) -> Candidate:
 
 def pipeline_candidates(rubert: RubertDetector | None = None) -> list[Candidate]:
     """Сборка как в build_redactor() и её части; с rubert — как с optional=("rubert",)."""
-    natasha, regex, ipv6 = NatashaDetector(), RegexDetector(), Ipv6Detector()
+    natasha, regex, ipv6 = base_detectors()
     chosen = [
         _from_detectors("pipeline", [natasha, regex, ipv6]),
         _from_detectors("natasha", [natasha]),
