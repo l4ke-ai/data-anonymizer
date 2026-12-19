@@ -9,6 +9,28 @@ from anonymizer.spans import Span
 _WORD = re.compile(r"[^\W\d_]{2,}")
 
 
+# Слова заголовков («ЗАЯВЛЕНИЕ», «АНКЕТА ЧЛЕНА ОБЩЕСТВА»): Natasha видит в них организации.
+_TITLE_WORDS = frozenset(
+    (
+        "заявление", "доверенность", "договор", "анкета", "справка", "расписка", "заявка",
+        "протокол", "акт", "письмо", "жалоба", "ходатайство", "обращение", "согласие",
+        "соглашение", "приказ", "уведомление", "члена", "общества",
+    )
+)  # fmt: skip
+_MIN_LOC_LENGTH = 3
+
+
+def _is_noise(text: str, span: Span) -> bool:
+    """Заведомо не персональные находки: «Эл.» как место, заголовок капсом как организация."""
+    value = text[span.start : span.end]
+    if span.label == "LOC":
+        return len(value.strip(". ")) < _MIN_LOC_LENGTH
+    if span.label == "ORG":
+        words = value.lower().split()
+        return value.isupper() and all(word in _TITLE_WORDS for word in words)
+    return False
+
+
 def title_odd_case(text: str) -> str:
     """«ИВАНОВ», «КАлАШНИКоВ» → «Иванов»: NER опирается на заглавную букву. Длина не меняется."""
 
@@ -47,6 +69,7 @@ class NatashaDetector:
                 for variant in dict.fromkeys((line, title_odd_case(line))):
                     found.extend(self._tag(variant, offset))
             offset += len(line)
+        found = [span for span in found if not _is_noise(text, span)]
         yield from found
         # Копии с заглавными буквами шумнее: там, где оригинал уже нашёл фрагмент, их ответ
         # не нужен (иначе имя «Иванов» расширяется до «Иванов просит»).
