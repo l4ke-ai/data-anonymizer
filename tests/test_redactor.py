@@ -57,6 +57,26 @@ class RulesTests(unittest.TestCase):
         self.assertNotIn("Иван", result)
 
 
+class CityAfterAbbreviationTests(unittest.TestCase):
+    def setUp(self):
+        self.clean = offline_redactor().clean
+
+    def test_city_after_g_is_masked(self):
+        for text, city in [
+            ("прописка г. Находка, бул. Речной", "Находка"),
+            ("ДОГОВОР № 646/24 г. Аргаяш 17.10.2024", "Аргаяш"),
+            ("Место жительства: г. Санкт-Петербург", "Петербург"),
+        ]:
+            with self.subTest(text=text):
+                self.assertNotIn(city, self.clean(text))
+
+    def test_year_before_g_is_not_a_city(self):
+        for text in ("в 2024 г. Иванов подписал акт", "от 12.05.24 г. Иванов", "в 2024г. Иванов"):
+            with self.subTest(text=text):
+                self.assertIn("[LOC]", self.clean("г. Тихвин " + text))
+                self.assertNotIn("[LOC]", self.clean(text))
+
+
 class MergeSpansTests(unittest.TestCase):
     def test_precise_label_wins_over_covered_id(self):
         cases = [
