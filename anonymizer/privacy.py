@@ -56,7 +56,7 @@ PRIVATE_KEYS: frozenset[str] = frozenset(
 
 def is_private_key(name: str) -> bool:
     """Значение поля с таким именем скрывается целиком."""
-    return name.casefold() in PRIVATE_KEYS
+    return name.strip().casefold() in PRIVATE_KEYS
 
 
 # Метка, которой заменяется значение приватного поля целиком.

@@ -3,7 +3,7 @@ from unittest import mock
 
 from anonymizer import labels
 from anonymizer.detectors import Ipv6Detector, RegexDetector
-from anonymizer.detectors.noise import title_odd_case
+from anonymizer.detectors.noise import title_all, title_odd_case
 from anonymizer.detectors.patterns import PATTERNS
 from anonymizer.spans import Span, merge_spans
 from tests.fakes import FakeNerDetector, offline_redactor
@@ -75,6 +75,12 @@ class MergeSpansTests(unittest.TestCase):
 
 
 class OddCaseTests(unittest.TestCase):
+    def test_title_all_keeps_length(self):
+        for source in ("ßX привет", "агата лукина", "ǆ ǆa"):
+            with self.subTest(source=source):
+                self.assertEqual(len(title_all(source)), len(source))
+        self.assertEqual(title_all("агата лукина"), "Агата Лукина")
+
     def test_title_odd_case_keeps_length_and_normal_words(self):
         cases = [
             ("ФИО ИВАНОВ Пётр", "Фио Иванов Пётр"),

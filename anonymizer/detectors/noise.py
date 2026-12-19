@@ -43,4 +43,11 @@ def title_odd_case(text: str) -> str:
 
 def title_all(text: str) -> str:
     """«пишет иван петров» → «Пишет Иван Петров»: имя строчными тоже находится; длина та же."""
-    return _WORD.sub(lambda match: match.group().title(), text)
+
+    def fix(match: re.Match[str]) -> str:
+        word = match.group()
+        fixed = word.title()
+        # «ß» → «Ss»: смена длины сдвинула бы спаны (Variant без правок), слово не трогаем.
+        return fixed if len(fixed) == len(word) else word
+
+    return _WORD.sub(fix, text)

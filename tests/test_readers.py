@@ -92,6 +92,27 @@ class FormatTests(unittest.TestCase):
         self.assertIn("Как подать заявление?", output)
         self.assertIn("[PII] | [PII]", output)
 
+    def test_csv_ragged_rows_rejected(self):
+        with self.assertRaises(ValueError):
+            self.process("data.csv", "password;note\nabcxyz;ok\nhelloworld;test;more\n")
+
+    def test_csv_undetected_delimiter_rejected(self):
+        with self.assertRaises(ValueError):
+            self.process("data.csv", "password\tnote\nabcxyz\n")
+
+    def test_csv_wrong_delimiter_in_later_header_cell_rejected(self):
+        with self.assertRaises(ValueError):
+            self.process("data.csv", "name;password,note\nSECRET_A,b;x\nSECRET_C,d;y\n")
+        self.assertIn("[PII]", self.process("data.csv", "name;note\nSECRET;x\n"))
+
+    def test_csv_header_with_spaces_is_private(self):
+        output = self.process("data.csv", " password ;note\nSECRET_PW;ok\nSECRET_PW2;ok2\n")
+        self.assertNotIn("SECRET_PW", output)
+
+    def test_json_key_with_spaces_is_private(self):
+        output = self.process("input.json", json.dumps({" password ": "SECRET_PW"}))
+        self.assertNotIn("SECRET_PW", output)
+
     @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx not installed")
     def test_docx_extract_paragraph_and_table_without_metadata(self):
         from docx import Document  # noqa: PLC0415
