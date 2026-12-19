@@ -116,6 +116,7 @@ DIALOGUES: tuple[tuple[Message, ...], ...] = (
 )
 
 MASK = re.compile(r"\[[A-Z_]+\]")
+ROLE = re.compile(r"(?m)^Участник \d+: ")
 
 
 def export_case(index: int, messages: tuple[Message, ...]) -> dict[str, object]:
@@ -177,21 +178,39 @@ def infer_spans(source: str, output: str) -> list[Span] | None:
     return [Span(*match.span(i), label[1:-1]) for i, label in enumerate(labels, 1)]
 
 
+def _clean_message_stats(doc: Document, spans: list[Span]) -> tuple[int, int]:
+    roles = list(ROLE.finditer(doc.text))
+    clean = modified = 0
+    for i, role in enumerate(roles):
+        start = role.end()
+        end = roles[i + 1].start() - 2 if i + 1 < len(roles) else len(doc.text)
+        if any(s.start < end and start < s.end for s in doc.gold):
+            continue
+        clean += 1
+        modified += any(s.start < end and start < s.end for s in spans)
+    return clean, modified
+
+
 def score_output(mode: str, docs: list[Document], outputs: list[str]) -> Row:
     """Метрики по фактическому TXT, а не по отдельному вызову NER."""
     if len(docs) != len(outputs):
         raise ValueError("Количество файлов результата не совпало с эталоном")
     predicted: dict[str, list[Span]] = {}
     order_errors = metadata_leaks = 0
+    clean_messages = clean_messages_modified = 0
     for doc, output in zip(docs, outputs, strict=True):
         spans = infer_spans(doc.text, output)
-        if spans is None:
+        if spans is None or ROLE.findall(doc.text) != ROLE.findall(output):
             order_errors += 1
             spans = []
         predicted[doc.text] = spans
+        clean, changed = _clean_message_stats(doc, spans)
+        clean_messages += clean
+        clean_messages_modified += changed
         metadata_leaks += bool(
             re.search(
-                r"MOCK_(?:AUTHOR|CHAT|FORWARDED)|user9999000|2026-01-01T12:34:56|9876500", output
+                r"MOCK_(?:AUTHOR|CHAT|FORWARDED)|user9999000|2026-01-01T12:34:56|9876500|\b10000[1-9]\b",
+                output,
             )
         )
     tally = evaluate(Candidate(mode, lambda text: predicted[text]), docs)
@@ -207,6 +226,11 @@ def score_output(mode: str, docs: list[Document], outputs: list[str]) -> Row:
     row["docs_per_sec"] = "n/a"  # измерение координат, не времени CLI
     row["structure_errors"] = order_errors
     row["metadata_leaks"] = metadata_leaks
+    row["clean_messages"] = clean_messages
+    row["clean_messages_modified"] = clean_messages_modified
+    row["leaks_by_type"] = (
+        "; ".join(f"{label}: {count}" for label, count in sorted(tally.leaked.items())) or "—"
+    )
     return row
 
 

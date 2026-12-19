@@ -104,3 +104,21 @@ class ReportTests(unittest.TestCase):
             write_csv(path, rows)
             self.assertEqual(path.read_text(encoding="utf-8").splitlines()[1], "a|b,0.5")
         self.assertIn("a\\|b", markdown_table(rows))
+
+
+class CleanDocTests(unittest.TestCase):
+    def test_clean_documents_and_characters_are_counted_separately(self):
+        result = summary_row(
+            "fixed",
+            "clean",
+            evaluate(
+                fixed(Span(0, 2, "NAME")),
+                [
+                    Document("a", "hello", ()),
+                    Document("b", "world", ()),
+                ],
+            ),
+        )
+        self.assertEqual(result["clean_docs"], 2)
+        self.assertEqual(result["clean_docs_modified"], 1.0)
+        self.assertEqual(result["clean_chars_masked"], 0.4)
