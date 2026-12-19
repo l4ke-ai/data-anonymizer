@@ -57,6 +57,8 @@ make eval
 | --- | --- | --- |
 | `pii_benchmark` | `curl -LO https://huggingface.co/datasets/redmadrobot-rnd/pii_benchmark/resolve/main/test.csv` (MIT): 2841 текст, 21 тип ПДн | `~/data/pii_benchmark/test.csv` |
 | `nerel` | `git clone --depth 1 https://github.com/nerel-ds/NEREL ~/data/nerel`, split test; берутся только PERSON, ORGANIZATION и типы мест | `~/data/nerel/NEREL-v1.1/test` |
+| `ru_pii_synthetic` | [Sanorian/ru-pii-synthetic](https://huggingface.co/datasets/Sanorian/ru-pii-synthetic) (MIT, без доступа по запросу): `synth_domain.json` и `synth_weak_v2.json`, 2223 документа. Скачать файлы `curl -L -o ~/data/hf/sanorian/<файл> https://huggingface.co/datasets/Sanorian/ru-pii-synthetic/resolve/main/<файл>`; флаг `--ru-pii-synthetic ~/data/hf/sanorian` | `~/data/hf/sanorian` |
+| `pii_synthetic_ru` | [alrosait/pii-synthetic-ru](https://huggingface.co/datasets/alrosait/pii-synthetic-ru) (MIT): `synthetic_pii.jsonl`, 4500 текстов, из них 1026 без ПДн; флаг `--pii-synthetic-ru ~/data/hf/alrosait/synthetic_pii.jsonl` | `~/data/hf/alrosait/synthetic_pii.jsonl` |
 | `synthetic` | `eval/synthetic.py`: Faker `ru_RU`, фиксированный seed 2026; 800 документов по 5 шаблонам (заявления, договоры, доверенности, переписка Telegram, анкеты) | генерируется |
 | `hard` | `eval/hard_cases.py`: 20 случаев из `doc/limitations.md`, а также ФИО, разорванное переносом строки, падежи ФИО и инициалы | генерируется |
 
@@ -138,3 +140,44 @@ DOCX с ПДн в колонтитулах и сноске собирается 
 0.027 с против 0.181 с на CPU, то же число найденных фрагментов.
 Окружение везде через `uv`: `uv pip install --python .venv/bin/python ...`.
 
+
+## Наборы Sanorian и alrosait
+
+Запуск (RuBERT на видеокарте: `ANONYMIZER_RUBERT_DEVICE=cuda`):
+
+```bash
+python -m eval --datasets ru_pii_synthetic pii_synthetic_ru \
+  --ru-pii-synthetic ~/data/hf/sanorian --pii-synthetic-ru ~/data/hf/alrosait/synthetic_pii.jsonl \
+  --candidates pipeline natasha regex rubert-pii pipeline+rubert
+```
+
+Кандидат `claude-opus-5-5` на этих наборах не запускается: внешние данные в LLM не отправляются.
+
+| Кандидат | Набор | leak | over_masking | precision_any | docs/s |
+| --- | --- | --- | --- | --- | --- |
+| pipeline | ru_pii_synthetic | 0.031 | 0.155 | 0.866 | 183 |
+| pipeline+rubert | ru_pii_synthetic | 0.0033 | 0.148 | 0.910 | 66 |
+| rubert-pii | ru_pii_synthetic | 0.054 | 0.015 | 0.980 | 141 |
+| natasha | ru_pii_synthetic | 0.817 | 0.594 | 0.484 | 166 |
+| regex | ru_pii_synthetic | 0.137 | 0.020 | 0.988 | 7001 |
+| pipeline | pii_synthetic_ru | 0.037 | 0.596 | 0.722 | 116 |
+| pipeline+rubert | pii_synthetic_ru | 0.0011 | 0.584 | 0.804 | 49 |
+| rubert-pii | pii_synthetic_ru | 0.0013 | 0.123 | 0.890 | 114 |
+| natasha | pii_synthetic_ru | 0.186 | 0.351 | 0.627 | 120 |
+| regex | pii_synthetic_ru | 0.593 | 0.721 | 0.852 | 3130 |
+
+Утечки `pipeline` по типам. Sanorian: DOC_NUMBER 0.073 (971 сущность), PASSPORT 0.028 (934),
+ORGANIZATION 0.050 (121); остальные типы 0. С RuBERT: DOC_NUMBER 0.001, PASSPORT 0.004,
+ORGANIZATION 0.050. alrosait: ADDRESS 0.053 (2551), PERSON 0.022 (2746); с RuBERT 0.002 и 0.0004.
+
+**Как читать.** Разметка в обоих наборах частичная, поэтому:
+- `leak` и recall относятся только к размеченным сущностям;
+- `over_masking` и precision показывают лишь долю масок вне разметки. В alrosait размечены
+  только NAME и ADDRESS, поэтому телефоны, e-mail и прочее считаются «лишней» маскировкой
+  (over_masking 0.58–0.72 отражает это, а не ошибки);
+- в Sanorian исходного текста нет: текст собирается из токенов эвристикой (`join_tokens`),
+  пробелы вокруг знаков могут отличаться от оригинала;
+- слабая разметка `synth_weak_v2` иногда включает в «номер документа» соседние слова;
+- «group code» (номер учебной группы) не считается ПДн и пропущен: 192 сущности;
+- в alrosait смещения не заданы, ищутся подстрокой после предыдущей сущности; не найдены
+  20 сущностей, они пропущены.

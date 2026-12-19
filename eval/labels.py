@@ -32,6 +32,7 @@ LABEL_MAP: dict[str, frozenset[str]] = {
     "INN": _DOC_NUMBER,
     "SNILS": _DOC_NUMBER,
     "OMS": _DOC_NUMBER,
+    "DOC_NUMBER": _DOC_NUMBER,
     "DRIVER_LICENSE": _DOC_NUMBER,
     "MILITARY_ID": _DOC_NUMBER,
     "BIRTH_CERTIFICATE": _DOC_NUMBER,

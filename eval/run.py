@@ -16,7 +16,12 @@ from eval.candidates import (
 )
 from eval.gate import check_baseline, write_baseline
 from eval.hard_cases import build_docx, docx_lost_values, hard_cases
-from eval.loaders import load_nerel, load_pii_benchmark
+from eval.loaders import (
+    load_nerel,
+    load_pii_benchmark,
+    load_pii_synthetic_ru,
+    load_ru_pii_synthetic,
+)
 from eval.metrics import Candidate, Document, Tally, evaluate
 from eval.report import (
     Row,
@@ -32,7 +37,7 @@ from eval.synthetic import generate
 OPUS = "claude-opus-5-5"
 OPUS_CACHE = Path(__file__).parent / "cache" / f"{OPUS}.jsonl"
 CANDIDATES = ("pipeline", "natasha", "regex", "rubert-pii", "pipeline+rubert", OPUS)
-DATASETS = ("synthetic", "hard", "pii_benchmark", "nerel")
+DATASETS = ("synthetic", "hard", "pii_benchmark", "nerel", "ru_pii_synthetic", "pii_synthetic_ru")
 # Примеры утечек в отчёте: внешние наборы не перепубликуем целиком.
 CSV_LEAKS, MD_LEAKS = 20, 5
 
@@ -47,6 +52,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--pii-benchmark", type=Path, help="test.csv из redmadrobot-rnd/pii_benchmark"
     )
     parser.add_argument("--nerel", type=Path, help="каталог NEREL-v1.1/test (brat .txt + .ann)")
+    parser.add_argument(
+        "--ru-pii-synthetic", type=Path, help="каталог с файлами Sanorian/ru-pii-synthetic"
+    )
+    parser.add_argument(
+        "--pii-synthetic-ru", type=Path, help="synthetic_pii.jsonl из alrosait/pii-synthetic-ru"
+    )
     parser.add_argument("--synthetic-count", type=int, default=800)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--candidates", nargs="+", choices=CANDIDATES, default=list(CANDIDATES))
@@ -66,7 +77,21 @@ def _datasets(args: argparse.Namespace) -> dict[str, Callable[[], list[Document]
         sources["pii_benchmark"] = lambda: _pii_benchmark(args.pii_benchmark)
     if args.nerel:
         sources["nerel"] = lambda: load_nerel(args.nerel)
+    if args.ru_pii_synthetic:
+        sources["ru_pii_synthetic"] = lambda: _counted(
+            "ru_pii_synthetic", *load_ru_pii_synthetic(args.ru_pii_synthetic)
+        )
+    if args.pii_synthetic_ru:
+        sources["pii_synthetic_ru"] = lambda: _counted(
+            "pii_synthetic_ru", *load_pii_synthetic_ru(args.pii_synthetic_ru)
+        )
     return {name: load for name, load in sources.items() if name in args.datasets}
+
+
+def _counted(name: str, docs: list[Document], skipped: int) -> list[Document]:
+    if skipped:
+        _note(f"{name}: пропущено {skipped} сущностей без смещений или с неподходящей меткой")
+    return docs
 
 
 def _pii_benchmark(path: Path) -> list[Document]:
