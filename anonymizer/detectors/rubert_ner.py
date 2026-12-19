@@ -1,11 +1,14 @@
 """Адаптер над моделью redmadrobot-rnd/rubert-base-pii-ner (transformers, CPU)."""
 
+import os
 from collections.abc import Callable, Iterator
 from typing import Any
 
 from anonymizer.spans import Span
 
 RUBERT_MODEL = "redmadrobot-rnd/rubert-base-pii-ner"
+# Устройство: `cpu` (по умолчанию), `cuda` или `cuda:1`; задаётся переменной окружения.
+DEVICE_ENV = "ANONYMIZER_RUBERT_DEVICE"
 
 # Метки модели -> метки остальных детекторов: одинаковая метка на пересечении не даёт [PII].
 _LABELS = {
@@ -33,12 +36,15 @@ _LABELS = {
 class RubertDetector:
     """Имена, адреса, контакты и номера документов. Модель работает локально."""
 
-    def __init__(self, model: str = RUBERT_MODEL) -> None:
+    def __init__(self, model: str = RUBERT_MODEL, device: str | None = None) -> None:
         # Импорт отложен: torch и transformers ставятся отдельно (requirements-rubert.txt).
         from transformers import pipeline  # noqa: PLC0415
 
         self._ner: Callable[..., Any] = pipeline(
-            "token-classification", model=model, aggregation_strategy="first", device=-1
+            "token-classification",
+            model=model,
+            aggregation_strategy="first",
+            device=device or os.environ.get(DEVICE_ENV, "cpu"),
         )
 
     def detect(self, text: str) -> Iterator[Span]:

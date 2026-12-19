@@ -5,8 +5,8 @@ NEREL ?= $(HOME)/data/nerel/NEREL-v1.1/test
 .PHONY: venv format lint types test audit check eval
 
 venv:
-	python3 -m venv .venv
-	$(PYTHON) -m pip install -r requirements-dev.txt
+	uv venv --allow-existing .venv
+	uv pip install --python $(PYTHON) -r requirements-dev.txt
 
 format:
 	$(PYTHON) -m ruff check --fix .
