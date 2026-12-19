@@ -18,10 +18,13 @@ from eval.candidates import (
 from eval.gate import check_baseline, write_baseline
 from eval.hard_cases import build_docx, docx_lost_values, hard_cases
 from eval.loaders import (
+    load_collection3,
+    load_factrueval,
     load_nerel,
     load_pii_benchmark,
     load_pii_synthetic_ru,
     load_ru_pii_synthetic,
+    load_runne,
 )
 from eval.metrics import Candidate, Document, Tally, evaluate
 from eval.report import (
@@ -38,7 +41,17 @@ from eval.synthetic import REFERENCE_DATE, generate
 OPUS = "claude-opus-5-5"
 OPUS_CACHE = Path(__file__).parent / "cache" / f"{OPUS}.jsonl"
 CANDIDATES = ("pipeline", "natasha", "regex", "rubert-pii", "pipeline+rubert", OPUS)
-DATASETS = ("synthetic", "hard", "pii_benchmark", "nerel", "ru_pii_synthetic", "pii_synthetic_ru")
+DATASETS = (
+    "synthetic",
+    "hard",
+    "pii_benchmark",
+    "nerel",
+    "ru_pii_synthetic",
+    "pii_synthetic_ru",
+    "runne",
+    "collection3",
+    "factrueval",
+)
 # Примеры утечек в отчёте: внешние наборы не перепубликуем целиком.
 CSV_LEAKS, MD_LEAKS = 20, 5
 
@@ -53,6 +66,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--pii-benchmark", type=Path, help="test.csv из redmadrobot-rnd/pii_benchmark"
     )
     parser.add_argument("--nerel", type=Path, help="каталог NEREL-v1.1/test (brat .txt + .ann)")
+    parser.add_argument(
+        "--runne",
+        type=Path,
+        help="каталог RuNNE/public_data (test.jsonl + test_with_answers.jsonl)",
+    )
+    parser.add_argument("--collection3", type=Path, help="каталог Collection3 (brat .txt + .ann)")
+    parser.add_argument(
+        "--factrueval",
+        type=Path,
+        help="каталог testset FactRuEval-2016 (book_N.txt, .spans, .objects)",
+    )
     parser.add_argument(
         "--ru-pii-synthetic", type=Path, help="каталог с файлами Sanorian/ru-pii-synthetic"
     )
@@ -78,6 +102,12 @@ def _datasets(args: argparse.Namespace) -> dict[str, Callable[[], list[Document]
         sources["pii_benchmark"] = lambda: _pii_benchmark(args.pii_benchmark)
     if args.nerel:
         sources["nerel"] = lambda: load_nerel(args.nerel)
+    if args.runne:
+        sources["runne"] = lambda: load_runne(args.runne)
+    if args.collection3:
+        sources["collection3"] = lambda: load_collection3(args.collection3)
+    if args.factrueval:
+        sources["factrueval"] = lambda: load_factrueval(args.factrueval)
     if args.ru_pii_synthetic:
         sources["ru_pii_synthetic"] = lambda: _counted(
             "ru_pii_synthetic", *load_ru_pii_synthetic(args.ru_pii_synthetic)
