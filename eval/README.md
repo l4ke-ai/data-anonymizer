@@ -66,6 +66,7 @@ make eval
 | `ru_pii_synthetic` | [Sanorian/ru-pii-synthetic](https://huggingface.co/datasets/Sanorian/ru-pii-synthetic) (MIT, без доступа по запросу): `synth_domain.json` и `synth_weak_v2.json`, 2223 документа. Скачать файлы `curl -L -o ~/data/hf/sanorian/<файл> https://huggingface.co/datasets/Sanorian/ru-pii-synthetic/resolve/main/<файл>`; флаг `--ru-pii-synthetic ~/data/hf/sanorian` | `~/data/hf/sanorian` |
 | `pii_synthetic_ru` | [alrosait/pii-synthetic-ru](https://huggingface.co/datasets/alrosait/pii-synthetic-ru) (MIT): `synthetic_pii.jsonl`, 4500 текстов, из них 1026 без ПДн; флаг `--pii-synthetic-ru ~/data/hf/alrosait/synthetic_pii.jsonl` | `~/data/hf/alrosait/synthetic_pii.jsonl` |
 | `synthetic` | `eval/synthetic.py`: Faker `ru_RU`, фиксированный seed 2026; 800 документов по 5 шаблонам (заявления, договоры, доверенности, переписка Telegram, анкеты) | генерируется |
+| `military` | [ai-forever/solyanka](https://huggingface.co/datasets/ai-forever/solyanka), конфиг `9111_questions_qa` (MIT, ревизия `deeac621d4142d2754fa28f0eb58502b966383c3`): `curl -L -o ~/data/hf/solyanka/9111_questions_qa.parquet https://huggingface.co/datasets/ai-forever/solyanka/resolve/deeac621d4142d2754fa28f0eb58502b966383c3/9111_questions_qa/train-00000-of-00001.parquet` (~205 МБ); нужен `pyarrow` (`requirements-eval.txt`); флаг `--military ~/data/hf/solyanka/9111_questions_qa.parquet` | `~/data/hf/solyanka/9111_questions_qa.parquet` |
 | `clean_context` | 24 вручную составленных отрицательных фразы без ПДн; отдельная оценка ложной маскировки | встроен |
 | `hard` | `eval/hard_cases.py`: 20 случаев из `doc/limitations.md`, а также ФИО, разорванное переносом строки, падежи ФИО и инициалы | генерируется |
 
@@ -225,3 +226,33 @@ ORGANIZATION 0.050. alrosait: ADDRESS 0.053 (2551), PERSON 0.022 (2746); с RuBE
 
 Для закрепления ревизии RuBERT задайте `ANONYMIZER_RUBERT_REVISION=<commit SHA>`;
 для измерения без сети после скачивания модели — `HF_HUB_OFFLINE=1`.
+
+## Военная выборка (#52)
+
+Реальные вопросы и ответы 9111 по призыву, мобилизации, отсрочкам и военным документам
+плюс **вымышленные** вставки ПДн (ФИО, дата рождения, адрес, телефон, e-mail, паспорт, военный билет).
+Эталон — только вставки; ПДн, уже присутствующие в исходном тексте, не размечены, поэтому
+`over_masking` и precision здесь завышены/занижены и не показывают реальную точность,
+а `leak_rate` и recall относятся лишь к вставленным значениям.
+
+Отбор (`eval/military.py`, seed 2026): регулярное выражение по теме (призыв, мобилизация,
+военкомат, военный билет, отсрочка, срочная служба, контракт с Минобороны…) в вопросе или ответе;
+повторы вопросов отбрасываются; длина 80–2000 символов у вопроса и ответа; перемешивание с seed;
+первые 400 пар; чётные документы берут вопрос, нечётные ответ. Идентификаторы записей
+не сохраняются (`military-0000`…), тексты и примеры утечек в отчёты не попадают
+(`leaks.csv` для этого набора пуст). Счётчики отбора и SHA-256 parquet-файла пишутся в
+`manifest.json` (`selections`). Запуск: `make eval` или `python -m eval --military <файл> --datasets military`.
+
+Первый прогон (main `e8702d7`, RuBERT на CUDA, 400 документов, 2492 вставленных значения;
+всего 298 608 пар, тематических 8707, повторов 110, неподходящей длины 225):
+
+| Кандидат | leak_rate | docs_with_leak | recall_full | docs/s |
+| --- | ---: | ---: | ---: | ---: |
+| `pipeline` | 0.0024 | 0.0075 | 0.9563 | 27.0 |
+| `pipeline+rubert` | 0.0 | 0.0 | 0.9587 | 17.2 |
+| `rubert-pii` | 0.0983 | 0.4975 | 0.7921 | 47.2 |
+| `regex` | 0.0835 | 0.2525 | 0.8748 | 690.5 |
+| `natasha` | 0.425 | 1.0 | 0.5048 | 28.2 |
+
+Пропуски `pipeline` — только имя и фамилия (по 0.75% вставок). Вставки шаблонные, поэтому
+результат оптимистичнее, чем на живых обращениях.

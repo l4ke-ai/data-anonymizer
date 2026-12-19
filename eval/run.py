@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Callable, Sequence
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,6 +36,7 @@ from eval.loaders import (
     load_runne,
 )
 from eval.metrics import Candidate, Document, Tally, evaluate
+from eval.military import file_sha256, load_military
 from eval.report import (
     Row,
     gold_rows,
@@ -56,6 +58,7 @@ DATASETS = (
     "nerel",
     "ru_pii_synthetic",
     "pii_synthetic_ru",
+    "military",
     "runne",
     "collection3",
     "factrueval",
@@ -91,6 +94,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--pii-synthetic-ru", type=Path, help="synthetic_pii.jsonl из alrosait/pii-synthetic-ru"
+    )
+    parser.add_argument(
+        "--military", type=Path, help="9111_questions_qa.parquet из ai-forever/solyanka"
     )
     parser.add_argument("--synthetic-count", type=int, default=800)
     parser.add_argument("--seed", type=int, default=2026)
@@ -132,12 +138,28 @@ def _datasets(args: argparse.Namespace) -> dict[str, Callable[[], list[Document]
         sources["pii_synthetic_ru"] = lambda: _counted(
             "pii_synthetic_ru", *load_pii_synthetic_ru(args.pii_synthetic_ru)
         )
+    if args.military:
+        sources["military"] = lambda: _military(args.military, args.seed)
     return {name: load for name, load in sources.items() if name in args.datasets}
 
 
 def _counted(name: str, docs: list[Document], skipped: int) -> list[Document]:
     if skipped:
         _note(f"{name}: пропущено {skipped} сущностей без смещений или с неподходящей меткой")
+    return docs
+
+
+SELECTIONS: dict[str, dict[str, object]] = {}
+
+
+def _military(path: Path, seed: int) -> list[Document]:
+    docs, picked = load_military(path, seed)
+    SELECTIONS["military"] = {**asdict(picked), "file_sha256": file_sha256(path), "seed": seed}
+    _note(
+        f"military: пар {picked.total}, тематических {picked.matched}, "
+        f"повторов {picked.duplicates}, неподходящей длины {picked.out_of_length}, "
+        f"взято {picked.taken}"
+    )
     return docs
 
 
@@ -349,6 +371,7 @@ def main(argv: Sequence[str] | None = None) -> int:  # noqa: C901, PLR0912, PLR0
             if dataset in EXTERNAL_ALLOWED:
                 leaks += leak_rows(candidate.name, dataset, tally)[:CSV_LEAKS]
         manifest["loaded_datasets"] = loaded
+        manifest["selections"] = SELECTIONS
         manifest["missing_datasets"] = missing
         manifest["cache_gaps"] = gaps
         manifest["pending_datasets"] = [

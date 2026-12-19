@@ -27,7 +27,7 @@ strict = true
 files = ["anonymize.py", "anonymizer", "eval", "tests"]
 
 [[tool.mypy.overrides]]
-module = ["natasha", "faker", "transformers"]
+module = ["natasha", "faker", "transformers", "pyarrow", "pyarrow.*"]
 ignore_missing_imports = true
 
 # Тесты на unittest не аннотируются.
