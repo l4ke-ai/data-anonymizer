@@ -36,6 +36,31 @@ class RealNERTests(unittest.TestCase):
         self.assertNotIn("ПЕТРОВА", output)
         self.assertIn("проживает в городе", output)
 
+    def test_real_ner_finds_lowercase_name(self):
+        output = self.redactor.clean("привет, пиши агата лукина в чат")
+        self.assertNotIn("агата", output)
+        self.assertNotIn("лукина", output)
+        self.assertIn("в чат", output)
+
+    def test_real_ner_finds_latin_name(self):
+        output = self.redactor.clean("Zayavitel Petrov Sergey Ivanovich called")
+        for value in ("Petrov", "Sergey", "Ivanovich"):
+            self.assertNotIn(value, output)
+        self.assertIn("called", output)
+
+    def test_real_ner_finds_caps_fio_label(self):
+        output = self.redactor.clean("ФИО ПОЛУЧАТЕЛЯ ВОЛКОВА ЕЛЕНА")
+        self.assertNotIn("ВОЛКОВА", output)
+        self.assertNotIn("ЕЛЕНА", output)
+
+    def test_real_ner_does_not_mask_plain_english(self):
+        text = "Please send the invoice to accounting by Friday"
+        self.assertEqual(self.redactor.clean(text), text)
+
+    def test_real_ner_variant_does_not_swallow_verb(self):
+        output = self.redactor.clean("Договор с Морозовым расторгнут.")
+        self.assertIn("расторгнут", output)
+
 
 if __name__ == "__main__":
     unittest.main()
