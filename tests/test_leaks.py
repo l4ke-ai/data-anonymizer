@@ -47,7 +47,25 @@ class LeakTests(unittest.TestCase):
             ("почта ivan.petrov@gmail . com,", "почта [EMAIL],"),
             ("почта тест@пример.рф", "почта [EMAIL]"),
             ("почта ivan..petrov@mail.ru", "почта [EMAIL]"),
-            ("почта ivan.@mail.ru", "почта [PII]"),  # «@mail» ещё и TELEGRAM
+            # Документы, контакты и адреса из doc/limitations.md (#22).
+            ("паспорт ab1234567", "паспорт [DOCUMENT]"),
+            ("Паспорт: ab 123456", "Паспорт: [DOCUMENT]"),
+            ("паспорт 88 15, номер 451234", "паспорт [DOCUMENT]"),
+            ("серия 88 15 номер 451234", "[DOCUMENT] номер [ID]"),
+            ("Серия у меня АВ", "[DOCUMENT]"),
+            ("name (at) example.com", "[EMAIL]"),
+            ("name[at]example[dot]com", "[EMAIL]"),
+            ("name (собака) example.com", "[EMAIL]"),
+            ("пр. 5", "[ADDRESS]"),
+            ("Дмитровское шоссе, дом 10", "[ADDRESS]"),
+            ("Ленинский проспект, д. 5", "[ADDRESS]"),
+            ("ул Жукова", "[ADDRESS]"),
+            ("ul. Abaya D. 10", "[ADDRESS]"),
+            ("в д. 200, оф. 18", "в [ADDRESS], [ADDRESS]"),
+            ("кв.5", "[ADDRESS]"),
+            ("сайт example.com/path?x=1", "сайт [URL]"),
+            ("пишите на mail.ru", "пишите на [URL]"),
+            ("почта ivan.@mail.ru", "почта [EMAIL]"),
             ("почта ivan@mail..ru", "почта [EMAIL]"),
             # Лишняя маскировка, а не утечка: см. doc/limitations.md.
             ("СНИЛС: 812-345-678 90", "СНИЛС: [PHONE]"),
@@ -80,10 +98,11 @@ class LeakTests(unittest.TestCase):
     def test_rules_are_fast_on_long_input(self):
         sources = ("a-" * 20000 + "@ b", "a." * 20000 + "@b", "a @ " + "b." * 20000)
         for label in ("EMAIL", "URL"):
-            rule = re.compile(dict(PATTERNS)[label])
+            rules = [re.compile(p) for name, p in PATTERNS if name == label]
             started = time.monotonic()
-            for source in sources:
-                list(rule.finditer(source))
+            for rule in rules:
+                for source in sources:
+                    list(rule.finditer(source))
             with self.subTest(label=label):
                 self.assertLess(time.monotonic() - started, 1.0)
 
@@ -102,6 +121,10 @@ class LeakTests(unittest.TestCase):
             "девятьсот девяносто девять рублей и пять копеек",
             "семь раз отмерь",
             "напиши @ в чат . Потом",
+            "в доме 5 этажей, на втором доме нет",
+            "версия 1.2.3 и файл report.txt",
+            "сайт, где точка в конце.Да",
+            "Серия у меня неплохая",
             "a@b . Потом",
             f"Москва{NBSP}{DASH} столица".replace("Москва", "Город"),
         ]
